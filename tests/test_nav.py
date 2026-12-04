@@ -641,3 +641,96 @@ def test_comparative_missing_reciprocal_same_raises(tmp_path: Path):
         match=r"expects reciprocal 'same as 1' on experiment 2",
     ):
         import_NAV_exps(csv_path)
+
+
+def test_weight_mode_imported_keeps_csv_weights(tmp_path: Path):
+    csv_path = _write(
+        tmp_path / "data.csv",
+        "ID,Score,Source,Perturbation,Observed node,Categorization,Provenance\n"
+        '1,0.25,A=1,,B,"0.0,0.0",P1\n'
+        '2,0.75,,,C,"1.0,1.0",P1\n',
+    )
+
+    exps = import_NAV_exps(csv_path, weight_mode="imported")
+    assert [exp.weight for exp in exps] == [0.25, 0.75]
+    assert not (tmp_path / "data_preprocessed.csv").exists()
+
+
+def test_provenance_triple_weights_mixed_and_writes_preprocessed(tmp_path: Path):
+    # Unique triples: (A=1,B), (A=0,B), (C=0,B), (A=1 C=1,B) → N=4
+    # Absolute: 1; comparative: 4; remaining = 3 → each comp gets 0.75
+    csv_path = _write(
+        tmp_path / "data.csv",
+        "ID,Score,Source,Perturbation,Observed node,Categorization,Provenance\n"
+        "1,9.0,A=1,,B,ON,Fig1\n"
+        "2,9.0,A=0,,B,higher than 3,Fig1\n"
+        "3,9.0,C=0,,B,lower than 2,Fig1\n"
+        "4,9.0,A=0,,B,higher than 5,Fig1\n"
+        "5,9.0,\"A=1,C=1\",,B,lower than 4,Fig1\n",
+    )
+    original = csv_path.read_bytes()
+
+    exps = import_NAV_exps(csv_path, weight_mode="provenance_triple")
+    assert [exp.weight for exp in exps] == pytest.approx([1.0, 0.75, 0.75, 0.75, 0.75])
+    assert sum(exp.weight for exp in exps) == pytest.approx(4.0)
+    assert csv_path.read_bytes() == original
+
+    preprocessed = tmp_path / "data_preprocessed.csv"
+    assert preprocessed.exists()
+    with preprocessed.open(newline="") as f:
+        rows = list(csv.reader(f))
+    assert rows[0][1] == "Score"
+    assert [row[1] for row in rows[1:]] == ["1", "0.75", "0.75", "0.75", "0.75"]
+
+
+def test_provenance_triple_weights_comparative_only(tmp_path: Path):
+    csv_path = _write(
+        tmp_path / "data.csv",
+        "ID,Score,Source,Perturbation,Observed node,Categorization,Provenance\n"
+        "1,0.0,A=1,,B,higher than 2,OnlyComp\n"
+        "2,0.0,A=0,,B,lower than 1,OnlyComp\n"
+        "3,0.0,C=1,,B,higher than 4,OnlyComp\n"
+        "4,0.0,C=0,,B,lower than 3,OnlyComp\n",
+    )
+
+    exps = import_NAV_exps(csv_path, weight_mode="provenance_triple")
+    # 4 unique triples, 0 absolute → each of 4 comps gets 1.0
+    assert [exp.weight for exp in exps] == pytest.approx([1.0, 1.0, 1.0, 1.0])
+
+
+def test_provenance_triple_missing_column_raises(tmp_path: Path):
+    csv_path = _write(
+        tmp_path / "data.csv",
+        "ID,Score,Source,Perturbation,Observed node,Categorization\n"
+        "1,1.0,,,N,OFF\n",
+    )
+
+    with pytest.raises(ValueError, match="No column found for 'provenance'"):
+        import_NAV_exps(csv_path, weight_mode="provenance_triple")
+
+
+def test_provenance_triple_on_preprocessed_input_skips_write(tmp_path: Path):
+    csv_path = _write(
+        tmp_path / "data_preprocessed.csv",
+        "ID,Score,Source,Perturbation,Observed node,Categorization,"
+        "Provenance,Outcome range\n"
+        '1,9.0,A=1,,B,ON,P,"1.0,1.0"\n'
+        '2,9.0,A=0,,B,higher than 3,P,"0.5,1.0"\n'
+        '3,9.0,,,B,lower than 2,P,"0.5,1.0"\n',
+    )
+
+    exps = import_NAV_exps(csv_path, weight_mode="provenance_triple")
+    # N=3 triples, 1 abs, 2 comps → comps share 2 → weight 1 each
+    assert [exp.weight for exp in exps] == pytest.approx([1.0, 1.0, 1.0])
+    assert not (tmp_path / "data_preprocessed_preprocessed.csv").exists()
+
+
+def test_unknown_weight_mode_raises(tmp_path: Path):
+    csv_path = _write(
+        tmp_path / "data.csv",
+        "ID,Score,Source,Perturbation,Observed node,Categorization\n"
+        "1,1.0,,,N,OFF\n",
+    )
+
+    with pytest.raises(ValueError, match="Unknown weight_mode"):
+        import_NAV_exps(csv_path, weight_mode="nope")  # type: ignore[arg-type]

@@ -469,10 +469,12 @@ def run_ga(
         weight_col: str | Sequence[str] | None = None,
         observed_col: str | Sequence[str] | None = None,
         outcome_col: str | Sequence[str] | None = None,
+        provenance_col: str | Sequence[str] | None = None,
         fixes_cols: Sequence[str] | None = None,
         context_cols: Sequence[str] | None = None,
         intervention_cols: Sequence[str] | None = None,
         fixes_allow_override: bool | None = None,
+        weight_mode: str | None = None,
         write_run_meta: bool = True,
         )-> tuple[Candidate, Candidate, GAOutcome]:
     """
@@ -525,11 +527,12 @@ def run_ga(
         if True, export models with the same score for the final generation
     core : int
         if larger than 1, model evaluation is done in parallel
-    id_col, weight_col, observed_col, outcome_col, fixes_cols,
-    context_cols, intervention_cols, fixes_allow_override
-        Optional NAV CSV column / merge options that override ``nav_columns``
-        in the JSON config. Leave as ``None`` to use the config block, or
-        ``import_NAV_exps`` defaults when the block is absent.
+    id_col, weight_col, observed_col, outcome_col, provenance_col, fixes_cols,
+    context_cols, intervention_cols, fixes_allow_override, weight_mode
+        Optional NAV CSV column / merge / weight options that override
+        ``nav_columns`` and top-level ``weight_mode`` in the JSON config.
+        Leave as ``None`` to use the config block, or ``import_NAV_exps``
+        defaults when the block is absent.
     write_run_meta : bool
         If True (default), write ``{run_name}_meta.json`` with git +
         environment provenance. ``run_batch`` sets this False and writes a
@@ -629,10 +632,12 @@ def run_ga(
             weight_col=weight_col,
             observed_col=observed_col,
             outcome_col=outcome_col,
+            provenance_col=provenance_col,
             fixes_cols=fixes_cols,
             context_cols=context_cols,
             intervention_cols=intervention_cols,
             fixes_allow_override=fixes_allow_override,
+            weight_mode=weight_mode,
         )
 
         # ---------- Evaluate and print base (same detail as START/FINAL) ----------

@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import csv
 import re
+from collections import defaultdict
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Literal
 
 from boolmore.evaluation.agreement import (
     _related_node_names,
@@ -25,8 +27,10 @@ _DEFAULT_ID_COL: tuple[str, ...] = ("ID",)
 _DEFAULT_WEIGHT_COL: tuple[str, ...] = ("Score", "Weight")
 _DEFAULT_OBSERVED_COL: tuple[str, ...] = ("Observed node",)
 _DEFAULT_OUTCOME_COL: tuple[str, ...] = ("Categorization", "Value")
+_DEFAULT_PROVENANCE_COL: tuple[str, ...] = ("Provenance",)
 _DEFAULT_FIXES_COLS: tuple[str, ...] = ("Source", "Perturbation", "Intervention")
 _OUTCOME_RANGE_HEADER = "Outcome range"
+_WEIGHT_MODES = frozenset({"imported", "provenance_triple"})
 _COMPARATIVE_INVERSE: dict[str, str] = {
     "higher": "lower",
     "lower": "higher",
@@ -292,6 +296,71 @@ def _valid_lines(file):
         yield line
 
 
+def _format_weight(weight: float) -> str:
+    """Format a weight for CSV without unnecessary trailing zeros."""
+    return format(weight, ".12g")
+
+
+def _with_weight(exp: NAVExperiment, weight: float) -> NAVExperiment:
+    """Return a copy of ``exp`` with a replaced weight."""
+    return NAVExperiment(
+        id=exp.id,
+        observed=exp.observed,
+        outcome=exp.outcome,
+        context=exp.context,
+        intervention=exp.intervention,
+        weight=weight,
+    )
+
+
+def _recalculate_weights_by_provenance_triples(
+    exps: list[NAVExperiment],
+    provenances: list[str],
+) -> list[float]:
+    """Assign weights from unique (context, intervention, observed) triples.
+
+    For each provenance group, the weight budget equals the number of unique
+    triples. Absolute statements each get weight ``1``; comparative statements
+    share the remainder evenly.
+    """
+    if len(exps) != len(provenances):
+        raise ValueError(
+            "Internal error: experiment and provenance lists differ in length"
+        )
+
+    groups: dict[str, list[int]] = defaultdict(list)
+    for index, provenance in enumerate(provenances):
+        groups[provenance].append(index)
+
+    weights = [0.0] * len(exps)
+    for provenance, indices in groups.items():
+        triples = {
+            (exps[i].context, exps[i].intervention, exps[i].observed)
+            for i in indices
+        }
+        n_triples = len(triples)
+        absolute_indices = [
+            i for i in indices if not isinstance(exps[i].outcome, ComparativeOutcome)
+        ]
+        comparative_indices = [
+            i for i in indices if isinstance(exps[i].outcome, ComparativeOutcome)
+        ]
+        remaining = n_triples - len(absolute_indices)
+        if remaining < 0:
+            raise ValueError(
+                f"Provenance {provenance!r} has {len(absolute_indices)} absolute "
+                f"statements but only {n_triples} unique "
+                f"(context, intervention, observed) triples"
+            )
+        for i in absolute_indices:
+            weights[i] = 1.0
+        if comparative_indices:
+            share = remaining / len(comparative_indices)
+            for i in comparative_indices:
+                weights[i] = share
+    return weights
+
+
 def import_NAV_exps(
     location: str | Path,
     *,
@@ -299,11 +368,13 @@ def import_NAV_exps(
     weight_col: str | Sequence[str] = _DEFAULT_WEIGHT_COL,
     observed_col: str | Sequence[str] = _DEFAULT_OBSERVED_COL,
     outcome_col: str | Sequence[str] = _DEFAULT_OUTCOME_COL,
+    provenance_col: str | Sequence[str] | None = None,
     fixes_cols: Sequence[str] | None = None,
     context_cols: Sequence[str] | None = None,
     intervention_cols: Sequence[str] | None = None,
     fixes_allow_override: bool | None = None,
     node_names: Sequence[str] | None = None,
+    weight_mode: Literal["imported", "provenance_triple"] = "imported",
 ) -> list[NAVExperiment]:
     """Import NAV experiments from a ``.tsv`` or ``.csv`` file.
 
@@ -317,6 +388,10 @@ def import_NAV_exps(
     id_col, weight_col, observed_col, outcome_col :
         Alias or aliases for each required single-column role. Exactly one
         header must match.
+    provenance_col :
+        Alias or aliases for the provenance column. Required when
+        ``weight_mode="provenance_triple"`` (defaults to ``Provenance``).
+        Ignored when weights are imported.
     fixes_cols :
         Legacy mode: columns concatenated into a single intervention with
         empty context. Defaults to Source / Perturbation / Intervention when
@@ -339,6 +414,13 @@ def import_NAV_exps(
         threshold ``1/(2k)`` from :func:`~boolmore.evaluation.agreement.entity_max_level`
         among ``observed`` / ``observed_<int>`` siblings. When omitted,
         Boolean ``k=1`` (``0.5``) is assumed.
+    weight_mode :
+        ``"imported"`` (default) keeps the CSV weight column.
+        ``"provenance_triple"`` recalculates weights per provenance from the
+        count of unique ``(context, intervention, observed)`` triples:
+        absolute statements get weight ``1``; comparative statements share the
+        remainder evenly. Recalculated weights are written to
+        ``{stem}_preprocessed.csv`` (input file is never modified).
 
     Notes
     -----
@@ -354,13 +436,21 @@ def import_NAV_exps(
     the range resolved from the outcome column; matching ranges are treated as
     already audited (no rewrite of outcomes). When the column is absent and
     outcomes are not already ``lo,hi`` strings, or when fixes need normalizing,
-    a ``{stem}_preprocessed.csv`` is written beside the input (always
-    overwritten). No file is written when preprocessing is unnecessary, or
-    when the input stem already ends with ``_preprocessed``.
+    or when ``weight_mode="provenance_triple"``, a ``{stem}_preprocessed.csv``
+    is written beside the input (always overwritten). No file is written when
+    preprocessing is unnecessary, or when the input stem already ends with
+    ``_preprocessed``.
     """
+    if weight_mode not in _WEIGHT_MODES:
+        raise ValueError(
+            f"Unknown weight_mode {weight_mode!r}; expected one of "
+            f"{sorted(_WEIGHT_MODES)}"
+        )
+
     path = Path(location)
     delimiter = _delimiter_for_path(path)
     node_name_list = list(node_names) if node_names is not None else None
+    recalculate_weights = weight_mode == "provenance_triple"
 
     split_mode = context_cols is not None or intervention_cols is not None
     if split_mode and fixes_cols is not None:
@@ -396,6 +486,16 @@ def import_NAV_exps(
         weight_header = _resolve_single_column(headers, weight_col, "weight")
         observed_header = _resolve_single_column(headers, observed_col, "observed")
         outcome_header = _resolve_single_column(headers, outcome_col, "outcome")
+        provenance_header: str | None = None
+        if recalculate_weights:
+            provenance_aliases = (
+                provenance_col
+                if provenance_col is not None
+                else _DEFAULT_PROVENANCE_COL
+            )
+            provenance_header = _resolve_single_column(
+                headers, provenance_aliases, "provenance"
+            )
 
         if split_mode:
             context_headers = _resolve_fixes_columns(headers, context_cols)
@@ -411,6 +511,7 @@ def import_NAV_exps(
 
         raw_rows: list[list[str]] = []
         outcome_range_strings: list[str] = []
+        provenances: list[str] = []
         exps: list[NAVExperiment] = []
         seen_ids: set[int] = set()
         needs_fixes_rewrite = False
@@ -439,6 +540,8 @@ def import_NAV_exps(
             raw_outcome = cell(outcome_header)
             outcome = parse_outcome(raw_outcome)
             weight = float(cell(weight_header))
+            if provenance_header is not None:
+                provenances.append(cell(provenance_header))
 
             if split_mode:
                 context = _merge_fixes(
@@ -575,21 +678,35 @@ def import_NAV_exps(
                     f"{expected_phrase!r} on experiment {other_id}"
                 )
 
+    if recalculate_weights:
+        new_weights = _recalculate_weights_by_provenance_triples(exps, provenances)
+        exps = [
+            _with_weight(exp, weight)
+            for exp, weight in zip(exps, new_weights, strict=True)
+        ]
+
     skip_write = path.stem.endswith("_preprocessed")
-    needs_write = (needs_fixes_rewrite or needs_outcome_ranges) and not skip_write
+    needs_write = (
+        needs_fixes_rewrite or needs_outcome_ranges or recalculate_weights
+    ) and not skip_write
     if needs_write:
         out_headers = list(headers)
         if existing_range_idx is None:
             out_headers.append(_OUTCOME_RANGE_HEADER)
 
+        weight_idx = header_index[weight_header]
         fixes_indices = {header_index[h] for h in rewrite_headers}
         rewritten_rows: list[list[str]] = []
-        for row, range_str in zip(raw_rows, outcome_range_strings, strict=True):
+        for row, range_str, exp in zip(
+            raw_rows, outcome_range_strings, exps, strict=True
+        ):
             new_row = list(row[: len(headers)])
             if len(new_row) < len(headers):
                 new_row = new_row + [""] * (len(headers) - len(new_row))
             for idx in fixes_indices:
                 new_row[idx] = _reformat_fixes_cell(new_row[idx])
+            if recalculate_weights:
+                new_row[weight_idx] = _format_weight(exp.weight)
             if existing_range_idx is None:
                 new_row.append(range_str)
             else:
