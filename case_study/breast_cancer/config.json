@@ -5,6 +5,7 @@
     "start": "case_study/breast_cancer/parsimonious.pkl",
     "hierarchy": true,
     "nav_method": "ldoi",
+    "weight_mode": "imported",
     "default_sources": {},
     "generate_defaults": false,
     "nav_columns": {
@@ -12,6 +13,7 @@
         "weight": "Weight",
         "observed": "Observed node",
         "outcome": "Value",
+        "provenance": "Provenance",
         "context": [
             "Culture Signals",
             "Cell-induced signals",
