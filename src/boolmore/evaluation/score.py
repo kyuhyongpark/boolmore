@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass
 from typing import Any, Literal
 
@@ -10,6 +10,7 @@ from boolmore.model import Model
 from boolmore.evaluation.metrics import get_model_complexity
 from boolmore.evaluation.constraint import check_model_constraints
 from boolmore.inference.prediction import get_NAV_upper_bound_prediction
+from boolmore.outcome import ComparativeOutcome
 from boolmore.types import Assignment, OutcomeType
 
 ItemKind = Literal["NAV", "Phenotype"]
@@ -232,6 +233,59 @@ class Evaluator:
         self.default_sources = dict(default_sources) if default_sources is not None else {}
         self.generate_defaults = generate_defaults
         self.nav_nodes = list(nav_nodes) if nav_nodes is not None else None
+
+    @staticmethod
+    def _validate_comparative_partners(experiments: Sequence[Any]) -> None:
+        """Raise if a comparative outcome references an id absent from ``experiments``."""
+        by_id = {exp.id: exp for exp in experiments}
+        for exp in experiments:
+            outcome = getattr(exp, "outcome", None)
+            if not isinstance(outcome, ComparativeOutcome):
+                continue
+            if outcome.other_id not in by_id:
+                raise ValueError(
+                    f"Comparative outcome for experiment {exp.id} references "
+                    f"missing id {outcome.other_id}"
+                )
+
+    def with_experiments(self, experiments: Sequence[Any]) -> Evaluator:
+        """Return a new evaluator that scores against ``experiments``.
+
+        Raises
+        ------
+        ValueError
+            If ``experiments`` is empty, or any comparative outcome references
+            an id not present in ``experiments``.
+        """
+        exps = list(experiments)
+        if not exps:
+            raise ValueError("experiments must be non-empty")
+        self._validate_comparative_partners(exps)
+        return Evaluator(
+            base=self.base,
+            experiments=exps,
+            prediction_fn=self.prediction_fn,
+            score_fn=self.score_fn,
+            constraints=self.constraints,
+            run_type=self.run_type,
+            hierarchy=self.hierarchy,
+            nav_method=self.nav_method,
+            ldoi_prune=self.ldoi_prune,
+            default_sources=self.default_sources,
+            generate_defaults=self.generate_defaults,
+            nav_nodes=self.nav_nodes,
+        )
+
+    def subset(self, experiment_ids: Collection[int]) -> Evaluator:
+        """Return an evaluator restricted to ``experiment_ids`` (stable order).
+
+        Does not recalculate weights. Raise if the filtered list is empty or
+        contains a comparative whose partner was dropped; clean ids first with
+        :func:`~boolmore.io.nav.ids_with_partners_in_subset` when needed.
+        """
+        keep = set(experiment_ids)
+        filtered = [exp for exp in self.experiments if exp.id in keep]
+        return self.with_experiments(filtered)
 
     def evaluate(
         self,

@@ -8,7 +8,16 @@ from pathlib import Path
 import pytest
 
 from boolmore.experiment import NAVExperiment, merge_assignments
-from boolmore.io.nav import import_NAV_exps
+from boolmore.io.nav import (
+    cross_group_comparative_ids,
+    experiment_group_by_id,
+    experiment_ids_by_column,
+    experiment_ids_where,
+    experiment_provenance_by_id,
+    ids_with_partners_in_subset,
+    import_NAV_exps,
+    reweight_by_provenance_triples,
+)
 from boolmore.outcome import ComparativeOutcome
 
 
@@ -734,3 +743,114 @@ def test_unknown_weight_mode_raises(tmp_path: Path):
 
     with pytest.raises(ValueError, match="Unknown weight_mode"):
         import_NAV_exps(csv_path, weight_mode="nope")  # type: ignore[arg-type]
+
+
+def test_experiment_id_column_helpers(tmp_path: Path):
+    csv_path = _write(
+        tmp_path / "data.csv",
+        "id,Weight,Cell line,Provenance,Observed node,Value,"
+        "Culture Signals,Drug treatment/intervention\n"
+        "1,1.0,BT474,P1,AKT,1,EGF=1,\n"
+        "2,1.0,MCF7,P1,AKT,1,EGF=1,\n"
+        "3,1.0,BT474,P2,ERK_1,0,EGF=1,Erlotinib=1\n",
+    )
+
+    assert experiment_ids_where(csv_path, "Cell line", "BT474", id_col="id") == [1, 3]
+    assert experiment_ids_by_column(csv_path, "Cell line", id_col="id") == {
+        "BT474": [1, 3],
+        "MCF7": [2],
+    }
+    assert experiment_group_by_id(csv_path, "Cell line", id_col="id") == {
+        1: "BT474",
+        2: "MCF7",
+        3: "BT474",
+    }
+    assert experiment_provenance_by_id(csv_path, id_col="id") == {
+        1: "P1",
+        2: "P1",
+        3: "P2",
+    }
+
+
+def test_cross_group_and_dangling_comparative_helpers():
+    exps = [
+        NAVExperiment(id=1, observed="B", outcome="ON", weight=1.0, fixes=(("A", 1),)),
+        NAVExperiment(
+            id=2,
+            observed="B",
+            outcome=ComparativeOutcome("higher", 3),
+            weight=1.0,
+            fixes=(("A", 0),),
+        ),
+        NAVExperiment(
+            id=3,
+            observed="B",
+            outcome=ComparativeOutcome("lower", 2),
+            weight=1.0,
+            fixes=(("C", 0),),
+        ),
+        NAVExperiment(
+            id=4,
+            observed="B",
+            outcome=ComparativeOutcome("higher", 5),
+            weight=1.0,
+            fixes=(("D", 1),),
+        ),
+        NAVExperiment(
+            id=5,
+            observed="B",
+            outcome=ComparativeOutcome("lower", 4),
+            weight=1.0,
+            fixes=(("D", 0),),
+        ),
+    ]
+    id_to_group = {1: "X", 2: "X", 3: "Y", 4: "X", 5: "X"}
+
+    assert cross_group_comparative_ids(exps, id_to_group) == {2, 3}
+    assert ids_with_partners_in_subset(exps, [1, 2, 4, 5]) == [1, 4, 5]
+    assert ids_with_partners_in_subset(exps, [1, 4, 5]) == [1, 4, 5]
+    assert ids_with_partners_in_subset(exps, [2, 3]) == [2, 3]
+
+
+def test_reweight_by_provenance_triples_after_filter():
+    # Same setup as mixed provenance test: drop one comparative pair (4,5).
+    # Remaining: triples (A=1,B), (A=0,B), (C=0,B) → N=3; 1 abs, 2 comps → share 1.
+    exps = [
+        NAVExperiment(id=1, observed="B", outcome="ON", weight=9.0, fixes=(("A", 1),)),
+        NAVExperiment(
+            id=2,
+            observed="B",
+            outcome=ComparativeOutcome("higher", 3),
+            weight=9.0,
+            fixes=(("A", 0),),
+        ),
+        NAVExperiment(
+            id=3,
+            observed="B",
+            outcome=ComparativeOutcome("lower", 2),
+            weight=9.0,
+            fixes=(("C", 0),),
+        ),
+        NAVExperiment(
+            id=4,
+            observed="B",
+            outcome=ComparativeOutcome("higher", 5),
+            weight=9.0,
+            fixes=(("A", 0),),
+        ),
+        NAVExperiment(
+            id=5,
+            observed="B",
+            outcome=ComparativeOutcome("lower", 4),
+            weight=9.0,
+            fixes=(("A", 1), ("C", 1)),
+        ),
+    ]
+    provenances = ["Fig1"] * 5
+    full = reweight_by_provenance_triples(exps, provenances)
+    assert [e.weight for e in full] == pytest.approx([1.0, 0.75, 0.75, 0.75, 0.75])
+
+    kept = [exps[0], exps[1], exps[2]]
+    subset = reweight_by_provenance_triples(kept, ["Fig1", "Fig1", "Fig1"])
+    assert [e.weight for e in subset] == pytest.approx([1.0, 1.0, 1.0])
+    assert subset[0].outcome == "ON"

@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import re
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Literal
 
@@ -325,7 +325,8 @@ def _recalculate_weights_by_provenance_triples(
     """
     if len(exps) != len(provenances):
         raise ValueError(
-            "Internal error: experiment and provenance lists differ in length"
+            "experiment and provenance lists differ in length "
+            f"({len(exps)} vs {len(provenances)})"
         )
 
     groups: dict[str, list[int]] = defaultdict(list)
@@ -359,6 +360,166 @@ def _recalculate_weights_by_provenance_triples(
             for i in comparative_indices:
                 weights[i] = share
     return weights
+
+
+def reweight_by_provenance_triples(
+    experiments: Sequence[NAVExperiment],
+    provenances: Sequence[str],
+) -> list[NAVExperiment]:
+    """Return copies of ``experiments`` with provenance-triple weights.
+
+    Same semantics as ``import_NAV_exps(..., weight_mode="provenance_triple")``,
+    applied to an arbitrary experiment list. ``provenances`` must align 1:1
+    with ``experiments``.
+    """
+    exps = list(experiments)
+    weights = _recalculate_weights_by_provenance_triples(exps, list(provenances))
+    return [_with_weight(exp, weight) for exp, weight in zip(exps, weights, strict=True)]
+
+
+def _iter_csv_id_rows(
+    path: Path,
+    *,
+    id_col: str | Sequence[str],
+    extra_roles: Mapping[str, str | Sequence[str]],
+) -> Iterable[tuple[int, dict[str, str]]]:
+    """Yield ``(id, {role: cell})`` for each data row of a NAV CSV/TSV."""
+    delimiter = _delimiter_for_path(path)
+    with path.open("r", newline="") as file:
+        reader = csv.reader(_valid_lines(file), delimiter=delimiter)
+        try:
+            headers = next(reader)
+        except StopIteration as exc:
+            raise ValueError(f"Empty NAV data file: {path}") from exc
+        headers = [h.strip() for h in headers]
+        id_header = _resolve_single_column(headers, id_col, "id")
+        role_headers = {
+            role: _resolve_single_column(headers, aliases, role)
+            for role, aliases in extra_roles.items()
+        }
+        header_index = {name: i for i, name in enumerate(headers)}
+        for row in reader:
+            if len(row) < len(headers):
+                row = row + [""] * (len(headers) - len(row))
+
+            def cell(name: str) -> str:
+                return row[header_index[name]].strip()
+
+            exp_id = int(cell(id_header))
+            values = {role: cell(header) for role, header in role_headers.items()}
+            yield exp_id, values
+
+
+def experiment_ids_where(
+    location: str | Path,
+    column: str,
+    value: str,
+    *,
+    id_col: str | Sequence[str] = _DEFAULT_ID_COL,
+) -> list[int]:
+    """Return experiment ids whose ``column`` cell equals ``value``."""
+    path = Path(location)
+    return [
+        exp_id
+        for exp_id, cells in _iter_csv_id_rows(
+            path, id_col=id_col, extra_roles={"column": column}
+        )
+        if cells["column"] == value
+    ]
+
+
+def experiment_ids_by_column(
+    location: str | Path,
+    column: str,
+    *,
+    id_col: str | Sequence[str] = _DEFAULT_ID_COL,
+) -> dict[str, list[int]]:
+    """Group experiment ids by the distinct values of ``column``."""
+    path = Path(location)
+    grouped: dict[str, list[int]] = defaultdict(list)
+    for exp_id, cells in _iter_csv_id_rows(
+        path, id_col=id_col, extra_roles={"column": column}
+    ):
+        grouped[cells["column"]].append(exp_id)
+    return dict(grouped)
+
+
+def experiment_group_by_id(
+    location: str | Path,
+    column: str,
+    *,
+    id_col: str | Sequence[str] = _DEFAULT_ID_COL,
+) -> dict[int, str]:
+    """Return a mapping from experiment id to the value of ``column``."""
+    path = Path(location)
+    return {
+        exp_id: cells["column"]
+        for exp_id, cells in _iter_csv_id_rows(
+            path, id_col=id_col, extra_roles={"column": column}
+        )
+    }
+
+
+def experiment_provenance_by_id(
+    location: str | Path,
+    *,
+    id_col: str | Sequence[str] = _DEFAULT_ID_COL,
+    provenance_col: str | Sequence[str] = _DEFAULT_PROVENANCE_COL,
+) -> dict[int, str]:
+    """Return a mapping from experiment id to provenance label."""
+    path = Path(location)
+    return {
+        exp_id: cells["provenance"]
+        for exp_id, cells in _iter_csv_id_rows(
+            path, id_col=id_col, extra_roles={"provenance": provenance_col}
+        )
+    }
+
+
+def cross_group_comparative_ids(
+    experiments: Sequence[NAVExperiment],
+    id_to_group: Mapping[int, str],
+) -> set[int]:
+    """Return ids of comparative experiments that compare across groups.
+
+    Both sides of a cross-group comparative pair are included when both ids
+    appear in ``id_to_group`` with different labels.
+    """
+    cross: set[int] = set()
+    for exp in experiments:
+        if not isinstance(exp.outcome, ComparativeOutcome):
+            continue
+        group = id_to_group.get(exp.id)
+        other_group = id_to_group.get(exp.outcome.other_id)
+        if group is None or other_group is None:
+            continue
+        if group != other_group:
+            cross.add(exp.id)
+            cross.add(exp.outcome.other_id)
+    return cross
+
+
+def ids_with_partners_in_subset(
+    experiments: Sequence[NAVExperiment],
+    keep_ids: Collection[int],
+) -> list[int]:
+    """Return ids from ``keep_ids`` whose comparative partners are also kept.
+
+    Walks ``experiments`` in order. Absolute experiments in ``keep_ids`` are
+    always kept. A comparative experiment is kept only when its ``other_id``
+    is also in ``keep_ids``. Ids in ``keep_ids`` that are absent from
+    ``experiments`` are ignored.
+    """
+    keep = set(keep_ids)
+    kept: list[int] = []
+    for exp in experiments:
+        if exp.id not in keep:
+            continue
+        if isinstance(exp.outcome, ComparativeOutcome):
+            if exp.outcome.other_id not in keep:
+                continue
+        kept.append(exp.id)
+    return kept
 
 
 def import_NAV_exps(

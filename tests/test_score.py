@@ -189,3 +189,62 @@ def test_evaluate_detail_false_keeps_scalars_drops_items():
     assert compact.score == detailed.score
     assert compact.max_score == detailed.max_score
     assert compact.n_prime_implicants == detailed.n_prime_implicants
+
+
+def test_evaluator_subset_and_with_experiments():
+    from boolmore.outcome import ComparativeOutcome
+
+    model = Model.from_primes(bnet_text2primes("A, !A\nB, A\n"))
+    experiments = [
+        NAVExperiment(id=1, fixes=(), observed="A", outcome="ON", weight=1.0),
+        NAVExperiment(
+            id=2,
+            fixes=(("B", 1),),
+            observed="A",
+            outcome=ComparativeOutcome("higher", 3),
+            weight=0.5,
+        ),
+        NAVExperiment(
+            id=3,
+            fixes=(("B", 0),),
+            observed="A",
+            outcome=ComparativeOutcome("lower", 2),
+            weight=0.5,
+        ),
+    ]
+
+    def fake_full(primes_arg, experiments_arg):
+        return {
+            (): NAVPrediction(fixes=(), average_values={"A": 1.0, "B": 0.0}),
+            (("B", 1),): NAVPrediction(
+                fixes=(("B", 1),), average_values={"A": 1.0, "B": 1.0}
+            ),
+            (("B", 0),): NAVPrediction(
+                fixes=(("B", 0),), average_values={"A": 0.0, "B": 0.0}
+            ),
+        }
+
+    evaluator = Evaluator(
+        base=model,
+        experiments=experiments,
+        prediction_fn=fake_full,
+        score_fn=partial(get_NAV_scores, default_sources={}, hierarchy=False),
+        constraints=_EMPTY_CONSTRAINTS,
+        run_type="NAV",
+        hierarchy=False,
+        nav_method="min_traps",
+        ldoi_prune=False,
+    )
+
+    sub = evaluator.subset([1, 2, 3])
+    assert [e.id for e in sub.experiments] == [1, 2, 3]
+
+    only_abs = evaluator.subset([1])
+    assert [e.id for e in only_abs.experiments] == [1]
+    assert only_abs.evaluate(model).max_score == 1.0
+
+    with pytest.raises(ValueError, match="missing id 3"):
+        evaluator.subset([1, 2])
+
+    with pytest.raises(ValueError, match="non-empty"):
+        evaluator.with_experiments([])
