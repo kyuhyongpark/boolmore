@@ -24,6 +24,24 @@ pip install git+https://github.com/kyuhyongpark/boolmore.git@v0.1.2
 pip install git+https://github.com/kyuhyongpark/boolmore
 ```
 
+### Optional Cython extensions
+
+Boolmore can build two optional Cython kernels (`_get_uni_rr`, `_ldoi_closure`) for faster rule rewriting and LDOI. They need **Cython** and a **C compiler** available when boolmore is installed/built.
+
+```bash
+pip install Cython
+# then install or reinstall boolmore, e.g.:
+pip install -e .
+```
+
+If Cython is missing at build time, install still succeeds with pure-Python fallbacks; `setup.py` prints a warning. After install, check:
+
+```bash
+python -c "from boolmore.boolean_functions import _UNI_RR_CYTHON; from boolmore.inference.ldoi import _LDOI_CYTHON; print('uni_rr', _UNI_RR_CYTHON, 'ldoi', _LDOI_CYTHON)"
+```
+
+Both flags should be `True` when the extensions built successfully.
+
 Installation of boolmore also installs [PyBoolNet](https://github.com/hklarner/pyboolnet).
 Prediction, scoring, and trap-space features call PyBoolNet's ASP solvers (`gringo` + `clasp`), which ship as binaries under `pyboolnet/binaries/`.
 They are separate from the Python `clingo` package; installing `pip install clingo` does not configure PyBoolNet.
