@@ -7,32 +7,29 @@ For each seed's best ``*_score.csv`` in a batch run folder, computes group Δs
     Δ = mean(group agreement) − batch mean agreement
 
 where batch mean agreement is the average of each seed's overall mean
-agreement (equal weight per seed). Unlike ``analyze_score.py``, deltas are
-not centered on each model's own mean.
+agreement (equal weight per seed). Unlike ``scripts/analyze_score.py``,
+deltas are not centered on each model's own mean.
 
 Stacks those vectors into a models × features signature, prints consensus
-tables (median Δ, spread, sign agreement), and writes:
+tables (median Δ, spread, sign agreement), and writes under
+``analysis/models/logs/<batch_run_id>/`` (time-tagged):
 
+* console log
+* long CSV of every (seed, facet, group) Δ
+* consensus CSV
 * strip overview — Δ across seeds for observed / cell / intervened
 * heatmap overview — seed × group Δ for the same three facets
-* optional long CSV of every (seed, facet, group) Δ
 
 Higher ``n`` is used to rank which groups matter and to weight signature
 distance; group ``n`` is typically identical across seeds (shared data.csv).
 
 Edit the knobs below, then::
 
-    python boolmore/scripts/analyze_score_batch.py
-
-Or pass a batch folder on the CLI::
-
-    python boolmore/scripts/analyze_score_batch.py \\
-        case_study/breast_cancer/runs/20261119T130225Z
+    python boolmore/analysis/models/analyze_score_batch.py
 """
 
 from __future__ import annotations
 
-import argparse
 import csv
 import importlib.util
 import math
@@ -43,6 +40,7 @@ import sys
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib
@@ -58,14 +56,30 @@ from matplotlib.colors import TwoSlopeNorm
 from boolmore.io.paths import project_root
 
 # --- edit these to analyze a different batch ---
-# RUN_DIR = "case_study/breast_cancer/runs/20261118T231453Z"
-# RUN_DIR = "case_study/breast_cancer/runs/20261119T130225Z"
-RUN_DIR = "case_study/breast_cancer/runs/20261123T163416Z"
+RUN_DIR = "case_study/breast_cancer/runs/20261205T002101Z"
 DATA = None  # None → batch data.csv / analyze_score default
 MIN_N = 10
 TOP = 0  # 0 = all groups (pass min_n); N = cap tables / strip / heatmap columns
 PLOT = True
 # ------------------------------------------------
+
+
+class Tee:
+    """Write to stdout and a log file."""
+
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, data: str) -> int:
+        for stream in self.streams:
+            stream.write(data)
+            stream.flush()
+        return len(data)
+
+    def flush(self) -> None:
+        for stream in self.streams:
+            stream.flush()
+
 
 _SEED_DIR_RE = re.compile(r"^seed_(\d+)$")
 _EPS = 1e-12
@@ -102,8 +116,8 @@ def _delta_scatter_kwargs(
 
 
 def _load_analyze_score():
-    """Import sibling ``analyze_score.py`` without requiring package install."""
-    path = Path(__file__).resolve().parent / "analyze_score.py"
+    """Import ``scripts/analyze_score.py`` without requiring package install."""
+    path = project_root() / "scripts" / "analyze_score.py"
     spec = importlib.util.spec_from_file_location("analyze_score", path)
     if spec is None or spec.loader is None:
         raise SystemExit(f"cannot load analyze_score from {path}")
@@ -151,54 +165,6 @@ class ConsensusRow:
     significance: float  # |median| · log10(n+1)
 
 
-def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(
-        description=(
-            "Compare per-group agreement Δ across seeds in a batch run folder."
-        )
-    )
-    p.add_argument(
-        "run_dir",
-        nargs="?",
-        type=Path,
-        default=None,
-        help=f"Batch run folder (default: RUN_DIR knob ({RUN_DIR!r})).",
-    )
-    p.add_argument(
-        "--data",
-        type=Path,
-        default=None,
-        help="Path to data.csv (default: batch data.csv if present).",
-    )
-    p.add_argument(
-        "--min-n",
-        type=int,
-        default=None,
-        help=f"Drop groups with n < this (default: {MIN_N}).",
-    )
-    p.add_argument(
-        "--top",
-        type=int,
-        default=None,
-        help=(
-            "Cap groups in tables / strips / heatmaps "
-            f"(0 = all; default: {TOP})."
-        ),
-    )
-    p.add_argument(
-        "--no-plot",
-        action="store_true",
-        help="Skip writing figures.",
-    )
-    p.add_argument(
-        "--out-csv",
-        type=Path,
-        default=None,
-        help="Optional long-form CSV of every (seed, facet, group) Δ.",
-    )
-    return p.parse_args(argv)
-
-
 def _resolve_run_dir(raw: Path | str) -> Path:
     p = Path(raw)
     if p.is_absolute():
@@ -217,9 +183,7 @@ def _resolve_run_dir(raw: Path | str) -> Path:
     return path
 
 
-def _resolve_data(run_dir: Path, cli: Path | None) -> Path:
-    if cli is not None:
-        return ascore._resolve_path(cli)
+def _resolve_data(run_dir: Path) -> Path:
     batch = run_dir / "data.csv"
     if batch.is_file():
         return batch.resolve()
@@ -818,16 +782,23 @@ def write_overview_strip(
     return path
 
 
-def main(argv: list[str] | None = None) -> None:
-    args = parse_args(argv)
-    run_dir = _resolve_run_dir(args.run_dir if args.run_dir is not None else RUN_DIR)
-    data_path = _resolve_data(run_dir, args.data)
-    min_n = MIN_N if args.min_n is None else args.min_n
-    top = TOP if args.top is None else args.top
-    do_plot = PLOT and not args.no_plot
+def main() -> None:
+    run_dir = _resolve_run_dir(RUN_DIR)
+    data_path = _resolve_data(run_dir)
+    min_n = MIN_N
+    top = TOP
+    do_plot = PLOT
+
+    log_dir = Path(__file__).resolve().parent / "logs" / run_dir.name
+    log_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    log_path = log_dir / f"analyze_score_batch_{stamp}.log"
+    log_file = open(log_path, "w", encoding="utf-8")
+    sys.stdout = Tee(sys.__stdout__, log_file)
 
     print(f"run_dir: {run_dir}")
     print(f"data:    {data_path}")
+    print(f"log:     {log_path}")
     print(f"min_n={min_n}  top={top if top > 0 else 'all'}")
 
     seeds = find_seed_scores(run_dir)
@@ -863,18 +834,10 @@ def main(argv: list[str] | None = None) -> None:
         print_consensus(titles[f], by_facet[f], top)
         print_seed_similarity(entries, f, seeds)
 
-    out_dir = run_dir / "score_batch_analysis"
-    if args.out_csv is not None:
-        out_csv = args.out_csv
-        if not out_csv.is_absolute():
-            out_csv = (Path.cwd() / out_csv).resolve()
-    else:
-        out_csv = out_dir / "delta_long.csv"
+    out_csv = log_dir / f"delta_long_{stamp}.csv"
     write_long_csv(out_csv, entries)
 
-    # Consensus CSV (all facets).
-    cons_path = out_dir / "consensus.csv"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    cons_path = log_dir / f"consensus_{stamp}.csv"
     with cons_path.open("w", newline="", encoding="utf-8") as f:
         fields = [
             "facet",
@@ -898,21 +861,21 @@ def main(argv: list[str] | None = None) -> None:
 
     if do_plot:
         overview = write_overview_strip(
-            out_dir / "delta_strips.png",
+            log_dir / f"delta_strips_{stamp}.png",
             entries,
             by_facet,
             top=top,
         )
         print(f"wrote strip overview: {overview}")
         heat = write_overview_heatmap(
-            out_dir / "delta_heatmaps.png",
+            log_dir / f"delta_heatmaps_{stamp}.png",
             entries,
             by_facet,
             seeds,
             top=top,
         )
         print(f"wrote heatmap overview: {heat}")
-        print(f"\nfigures in {out_dir}")
+        print(f"\noutputs in {log_dir}")
 
 
 if __name__ == "__main__":
