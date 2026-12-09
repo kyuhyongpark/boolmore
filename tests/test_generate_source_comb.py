@@ -70,6 +70,23 @@ class TestGenerateSourceMasks(unittest.TestCase):
 
         self.assertEqual(masks, [0b10])
 
+    def test_random_order_covers_all_once(self):
+        source_order = ["a", "b", "c", "d"]
+        sources_partial = {"b": 0, "c": 1}
+
+        deterministic = list(
+            generate_source_masks(source_order, sources_partial, random_order=False)
+        )
+        randomized = list(
+            generate_source_masks(
+                source_order, sources_partial, random_order=True, seed=7
+            )
+        )
+        self.assertEqual(sorted(randomized), sorted(deterministic))
+        self.assertEqual(len(randomized), len(set(randomized)))
+        # Seeded shuffle should differ from deterministic order for this case.
+        self.assertNotEqual(randomized, deterministic)
+
 class TestMaskToSources(unittest.TestCase):
     def test_basic_decoding(self):
         source_order = ["a", "b", "c", "d"]
