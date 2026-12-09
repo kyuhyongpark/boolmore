@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -82,9 +83,9 @@ def test_best_from_evals_and_exported_model(tmp_path: Path):
     newer = seed_dir / "seed_001_bar_gen2.bnet"
     older.write_text("targets,\tfactors\n", encoding="utf-8")
     newer.write_text("targets,\tfactors\n", encoding="utf-8")
-    # Ensure mtime ordering is deterministic.
-    older.touch()
-    newer.touch()
+    # Force distinct mtimes (touch alone can collide on fast FS / coarse clocks).
+    os.utime(older, (1_000_000_000, 1_000_000_000))
+    os.utime(newer, (1_000_000_100, 1_000_000_100))
     assert best_exported_model(seed_dir, 1) == newer
     assert best_exported_model(tmp_path / "empty", 1) is None
 
