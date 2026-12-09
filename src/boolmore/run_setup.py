@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from functools import partial
 from pathlib import Path
 
+from boolmore.batch_summary import best_model_paths_from_batch
 from boolmore.evaluation.agreement import (
     build_related_nodes,
     flatten_related_nodes,
@@ -20,6 +21,60 @@ from boolmore.inference.prediction import (
 from boolmore.io.load import import_NAV_exps, import_phenotypes, load_json_config, load_model
 from boolmore.io.paths import project_root
 from boolmore.outcome import ComparativeOutcome
+
+
+def start_top_n_from_config(config: dict) -> int:
+    """Return ``start_top_n``, defaulting to ``parameters.keep``."""
+    params = config.get("parameters") or {}
+    if "start_top_n" in config and config["start_top_n"] is not None:
+        top_n = int(config["start_top_n"])
+    elif "start_top_n" in params and params["start_top_n"] is not None:
+        top_n = int(params["start_top_n"])
+    else:
+        top_n = int(params.get("keep", 1))
+    if top_n < 1:
+        raise ValueError(f"start_top_n must be >= 1, got {top_n}")
+    return top_n
+
+
+def resolve_starts(config: dict) -> list[str]:
+    """Normalize config start sources to a non-empty list of path strings.
+
+    Accepts either ``start`` (string or list of strings) or
+    ``start_from_batch`` (path to a prior batch directory). The two keys are
+    mutually exclusive. ``start_top_n`` (default ``parameters.keep``) limits
+    how many models are taken from a batch.
+    """
+    has_start = "start" in config and config["start"] is not None
+    has_batch = "start_from_batch" in config and config["start_from_batch"]
+    if has_start and has_batch:
+        raise ValueError("config cannot set both 'start' and 'start_from_batch'")
+
+    top_n = start_top_n_from_config(config)
+
+    if has_batch:
+        batch = Path(str(config["start_from_batch"]))
+        if not batch.is_absolute():
+            batch = project_root() / batch
+        paths = best_model_paths_from_batch(batch, top_n)
+        return [str(p) for p in paths]
+
+    if not has_start:
+        raise ValueError("config must set 'start' or 'start_from_batch'")
+
+    raw = config["start"]
+    if isinstance(raw, str):
+        paths = [raw]
+    elif isinstance(raw, (list, tuple)):
+        paths = [str(p) for p in raw]
+    else:
+        raise TypeError(
+            f"config['start'] must be a string or list of strings, got {type(raw)}"
+        )
+    paths = [p for p in paths if p]
+    if not paths:
+        raise ValueError("config['start'] must be a non-empty path or list of paths")
+    return paths
 
 
 def build_run_config(

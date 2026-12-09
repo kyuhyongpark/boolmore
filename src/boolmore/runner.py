@@ -20,7 +20,7 @@ from boolmore.io.export import export_candidate
 from boolmore.io.paths import project_root
 from boolmore.evaluation.score import Evaluator
 from boolmore.genetic.algorithm import GAOutcome, GAState, ga_main
-from boolmore.genetic.population import Candidate
+from boolmore.genetic.population import Candidate, sort_population
 from boolmore.genetic.operators.reproduction import Reproducer
 from boolmore.genetic.selection import Selector
 from boolmore.io.load import import_NAV_exps, load_model, load_primes
@@ -30,6 +30,8 @@ from boolmore.run_setup import (
     build_evaluator,
     build_ga_config,
     build_run_config,
+    resolve_starts,
+    start_top_n_from_config,
 )
 from boolmore.batch_summary import write_batch_summary_csv
 from boolmore.runtime_info import (
@@ -246,20 +248,40 @@ def _write_data_csv(src: Path, dest: Path) -> None:
         writer.writerows(reader)
 
 
-def _snapshot_batch_assets(batch_dir: Path, config_dict: dict) -> dict[str, Path]:
-    """Store fixed-name snapshots in ``batch_dir``: ``data.csv``, ``base.*``, ``start.*``.
+def _absolute_model_path(path: str | Path) -> Path:
+    p = Path(path)
+    if not p.is_absolute():
+        p = project_root() / p
+    return p.resolve()
+
+
+def _snapshot_batch_assets(
+    batch_dir: Path, config_dict: dict
+) -> dict[str, Path | list[Path]]:
+    """Store fixed-name snapshots in ``batch_dir``: ``data.csv``, ``base.*``, starts.
+
+    Single start → ``start.bnet`` / ``start.pkl``. Multiple starts →
+    ``starts/00.pkl``, ``starts/01.pkl``, … (plus matching ``.bnet`` files).
 
     NAV data is materialized in preprocessed CSV form (via ``import_NAV_exps``).
     Phenotype data is copied/converted to ``data.csv``. Models are written as
     both ``.bnet`` and ``.pkl``; the returned paths point at the ``.pkl`` files
     for ``config.json`` (faster loads for large models).
     """
-    data_src = (project_root() / config_dict["data"]).resolve()
-    base_src = (project_root() / config_dict["base"]).resolve()
-    start_src = (project_root() / config_dict["start"]).resolve()
+    data_src = _absolute_model_path(config_dict["data"])
+    base_src = _absolute_model_path(config_dict["base"])
+    start_srcs = [_absolute_model_path(p) for p in resolve_starts(config_dict)]
 
     base_dest = _write_model_snapshot(base_src, batch_dir / "base")
-    start_dest = _write_model_snapshot(start_src, batch_dir / "start")
+    if len(start_srcs) == 1:
+        start_dests = [_write_model_snapshot(start_srcs[0], batch_dir / "start")]
+    else:
+        starts_dir = batch_dir / "starts"
+        starts_dir.mkdir(parents=True, exist_ok=True)
+        start_dests = [
+            _write_model_snapshot(src, starts_dir / f"{i:02d}")
+            for i, src in enumerate(start_srcs)
+        ]
 
     data_dest = batch_dir / "data.csv"
     if config_dict["run_type"] == "NAV":
@@ -282,7 +304,7 @@ def _snapshot_batch_assets(batch_dir: Path, config_dict: dict) -> dict[str, Path
     else:
         _write_data_csv(data_src, data_dest)
 
-    return {"data": data_dest, "base": base_dest, "start": start_dest}
+    return {"data": data_dest, "base": base_dest, "starts": start_dests}
 
 
 def run_batch(
@@ -302,10 +324,10 @@ def run_batch(
 
     Creates a batch folder with ``config.json``, ``run_meta.json`` (git +
     environment provenance), ``summary.csv`` (per-seed bests), ``batch.log``,
-    fixed-name snapshots (``data.csv``, ``base.bnet``/``.pkl``,
-    ``start.bnet``/``.pkl``; config points at the ``.pkl`` paths), and
-    per-seed subdirectories ``seed_NNN/``. Named ``run_name`` folders are
-    overwritten; ``run_name=None`` uses a UTC stamp folder.
+    fixed-name snapshots (``data.csv``, ``base.bnet``/``.pkl``, and either
+    ``start.bnet``/``.pkl`` or ``starts/NN.*``; config points at the ``.pkl``
+    paths), and per-seed subdirectories ``seed_NNN/``. Named ``run_name``
+    folders are overwritten; ``run_name=None`` uses a UTC stamp folder.
 
     Parameters
     ----------
@@ -354,10 +376,13 @@ def run_batch(
     if param_overrides:
         config_dict.setdefault("parameters", {}).update(param_overrides)
 
+    start_from_batch = config_dict.get("start_from_batch")
     snapshots = _snapshot_batch_assets(batch_dir, config_dict)
     config_dict["data"] = _path_for_config(snapshots["data"])
     config_dict["base"] = _path_for_config(snapshots["base"])
-    config_dict["start"] = _path_for_config(snapshots["start"])
+    start_cfgs = [_path_for_config(p) for p in snapshots["starts"]]
+    config_dict["start"] = start_cfgs[0] if len(start_cfgs) == 1 else start_cfgs
+    config_dict.pop("start_from_batch", None)
 
     config_path = batch_dir / "config.json"
     with open(config_path, "w", encoding="utf-8") as fp:
@@ -388,11 +413,16 @@ def run_batch(
 
     try:
         with open(batch_log, "w", encoding="utf-8") as log:
+            start_paths = snapshots["starts"]
             log.write(f"batch_dir={batch_dir}\n")
             log.write(f"source_config={source_config}\n")
             log.write(f"data={snapshots['data']}\n")
             log.write(f"base={snapshots['base']}\n")
-            log.write(f"start={snapshots['start']}\n")
+            log.write(f"n_starts={len(start_paths)}\n")
+            if start_from_batch:
+                log.write(f"start_from_batch={start_from_batch}\n")
+            for i, path in enumerate(start_paths):
+                log.write(f"start[{i}]={path}\n")
             log.write(f"config_overrides={overrides}\n")
             log.write(f"parameter_overrides={param_overrides}\n")
             log.write(f"seeds={list(seeds)}\n")
@@ -500,8 +530,10 @@ def run_ga(
         location of the base file that overrides the json file.
         Must be given if json_file is not given.
     start_file : str | None
-        location of the bnet file of the starting model
-        if None, base_model is the starting model
+        location of the bnet/pkl file of the starting model when not using
+        a JSON config. If None with inline args, base is the start. JSON
+        configs may instead use ``start`` (path or list) or
+        ``start_from_batch``.
     stop_if_max : bool
         if True, stop when the max score is reached
     hierarchy : bool
@@ -542,8 +574,8 @@ def run_ga(
     -------
     base : Candidate
         the base model and its evaluation
-    start : Candidate
-        the starting model and its evaluation
+    starts : list[Candidate]
+        evaluated starting model(s), before population padding
     outcome : GAOutcome
         final population plus compact per-iteration history
 
@@ -561,13 +593,17 @@ def run_ga(
     )
 
     root = project_root()
-    data_path = (root / config_dict["data"]).resolve()
-    base_path = (root / config_dict["base"]).resolve()
-    start_path = (root / config_dict["start"]).resolve()
+    data_path = _absolute_model_path(config_dict["data"])
+    base_path = _absolute_model_path(config_dict["base"])
+    start_from_batch = config_dict.get("start_from_batch")
+    start_paths = [_absolute_model_path(p) for p in resolve_starts(config_dict)]
 
     if run_name is None:
         stamp = datetime.datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        run_name = f"{start_path.stem}_{stamp}"
+        if len(start_paths) == 1:
+            run_name = f"{start_paths[0].stem}_{stamp}"
+        else:
+            run_name = f"multi_start_{stamp}"
 
     LOG = run_name + "_log.txt"
     EVAL_CSV = run_name + "_evals.csv"
@@ -600,7 +636,11 @@ def run_ga(
         print(f"RUN_TYPE={config_dict['run_type']!r}")
         print(f"DATA: {data_path}")
         print(f"BASE: {base_path}")
-        print(f"START: {start_path}")
+        if start_from_batch:
+            print(f"START_FROM_BATCH: {start_from_batch}")
+        print(f"N_STARTS={len(start_paths)}")
+        for i, path in enumerate(start_paths):
+            print(f"START[{i}]: {path}")
         print(f"HIERARCHY={config_dict['hierarchy']}")
         print(f"NAV_METHOD={config_dict.get('nav_method', 'min_traps')!r}")
         print(f"LDOI_PRUNE={config_dict.get('ldoi_prune', True)}")
@@ -652,19 +692,36 @@ def run_ga(
             f"{(end_single-start_single)*ga.total_iter*ga.per_iter/core}\n"
         )
 
-        # ---------- Load and evaluate starting model ----------
-        if start_path == base_path:
-            print("Starting model is the base model.")
-            start_model = evaluator.base
-        else:
-            print(f"Loading starting model from {start_path}")
-            start_model = load_model(start_path, base=evaluator.base)
-            print("Starting model loaded.")
+        # ---------- Load and evaluate starting model(s) ----------
+        starts: list[Candidate] = []
+        for i, start_path in enumerate(start_paths):
+            if start_path == base_path:
+                print(f"Starting model [{i}] is the base model.")
+                start_model = evaluator.base
+            else:
+                print(f"Loading starting model [{i}] from {start_path}")
+                start_model = load_model(start_path, base=evaluator.base)
+                print(f"Starting model [{i}] loaded.")
 
-        start_result = evaluator.evaluate(start_model, model_id=0, detail=False)
-        start = Candidate(start_model, 0, ga.starting_gen, start_result)
-        log_candidate(start, "START", str(start_path))
+            start_result = evaluator.evaluate(start_model, model_id=i, detail=False)
+            cand = Candidate(start_model, i, ga.starting_gen, start_result)
+            log_candidate(cand, "START", str(start_path))
+            starts.append(cand)
+
+        # Explicit path lists are truncated after eval; batch sources already
+        # pre-filtered by summary score in resolve_starts.
+        path_by_id = {c.id: p for c, p in zip(starts, start_paths)}
+        if not start_from_batch:
+            top_n = start_top_n_from_config(config_dict)
+            if len(starts) > top_n:
+                starts = sort_population(starts, ga.order_by)[:top_n]
+        kept_paths = [path_by_id[c.id] for c in starts]
+        for i, cand in enumerate(starts):
+            cand.id = i
         print()
+
+        best_start = sort_population(list(starts), ga.order_by)[0]
+        best_start_path = kept_paths[best_start.id]
 
         # ---------- Run genetic algorithm ----------
         start_time = datetime.datetime.now()
@@ -681,9 +738,13 @@ def run_ga(
             )
 
         selector = Selector(keep=ga.keep, order_by=ga.order_by)
-        reproducer = Reproducer(selector=selector, constraints=evaluator.constraints)
+        reproducer = Reproducer(
+            selector=selector,
+            constraints=evaluator.constraints,
+            starting_id=len(starts),
+        )
         outcome = ga_main(
-            start, evaluator, selector, reproducer, ga, on_generation=on_generation
+            starts, evaluator, selector, reproducer, ga, on_generation=on_generation
         )
         print(f"Eval summaries: {os.path.abspath(EVAL_CSV)}")
 
@@ -708,7 +769,7 @@ def run_ga(
         )
 
         # ---------- Analyze and report results ----------
-        start_vs_final = compare_model_functions(start.model, final.model)
+        start_vs_final = compare_model_functions(best_start.model, final.model)
 
         print(
             f"Ran {len(outcome.history)} iterations, "
@@ -719,14 +780,14 @@ def run_ga(
         print()
 
         print("-----modified functions-----")
-        if start_path == base_path:
+        if len(starts) == 1 and best_start_path == base_path:
             for node, (start_prime, final_prime) in start_vs_final.items():
                 _print_function_block(node, [
                     ("start", _rule_rhs(node, start_prime)),
                     ("final", _rule_rhs(node, final_prime)),
                 ])
         else:
-            base_vs_start = compare_model_functions(base.model, start.model)
+            base_vs_start = compare_model_functions(base.model, best_start.model)
             base_vs_final = compare_model_functions(base.model, final.model)
             differing_nodes = set(base_vs_start) | set(start_vs_final) | set(base_vs_final)
             for node in base.model.primes:
@@ -735,7 +796,7 @@ def run_ga(
                 if node not in base_vs_start:
                     start_text = "(same as base)"
                 else:
-                    start_text = _rule_rhs(node, start.model.primes[node])
+                    start_text = _rule_rhs(node, best_start.model.primes[node])
                 if node not in base_vs_final:
                     final_text = "(same as base)"
                 elif node not in start_vs_final:
@@ -749,9 +810,9 @@ def run_ga(
                 ])
             print(
                 f"\n{len(differing_nodes)} out of {len(base.model.primes)} "
-                f"functions differ among base, start, and final"
+                f"functions differ among base, best start, and final"
             )
 
-        return base, start, outcome
+        return base, starts, outcome
     finally:
         logger.close()

@@ -139,6 +139,8 @@ def test_snapshot_batch_assets_phenotype(tmp_path: Path):
     bnet.write_text("targets,\tfactors\nA,\tB\nB,\tA\n", encoding="utf-8")
     start = root / "start.bnet"
     start.write_text("targets,\tfactors\nA,\tB\nB,\t!A\n", encoding="utf-8")
+    start2 = root / "start2.bnet"
+    start2.write_text("targets,\tfactors\nA,\t!B\nB,\tA\n", encoding="utf-8")
     batch = tmp_path / "batch"
     batch.mkdir()
 
@@ -147,13 +149,32 @@ def test_snapshot_batch_assets_phenotype(tmp_path: Path):
         "data": "data.csv",
         "base": "base.bnet",
         "start": "start.bnet",
+        "parameters": {"keep": 2},
     }
     with patch("boolmore.runner.project_root", return_value=root):
         snaps = _snapshot_batch_assets(batch, config)
     assert snaps["data"].name == "data.csv"
     assert snaps["base"].suffix == ".pkl"
-    assert snaps["start"].suffix == ".pkl"
+    assert len(snaps["starts"]) == 1
+    assert snaps["starts"][0].suffix == ".pkl"
+    assert snaps["starts"][0].name == "start.pkl"
     assert snaps["data"].is_file()
+
+    multi_batch = tmp_path / "batch_multi"
+    multi_batch.mkdir()
+    multi_config = {
+        "run_type": "Phenotype",
+        "data": "data.csv",
+        "base": "base.bnet",
+        "start": ["start.bnet", "start2.bnet"],
+        "parameters": {"keep": 2},
+    }
+    with patch("boolmore.runner.project_root", return_value=root):
+        multi = _snapshot_batch_assets(multi_batch, multi_config)
+    assert len(multi["starts"]) == 2
+    assert multi["starts"][0].name == "00.pkl"
+    assert multi["starts"][1].name == "01.pkl"
+    assert (multi_batch / "starts" / "00.bnet").is_file()
 
 
 def test_run_batch_with_mocked_ga(tmp_path: Path):
@@ -279,7 +300,7 @@ def test_run_ga_with_mocks(tmp_path: Path, monkeypatch):
         (tmp_path / "base.bnet").write_text(
             "targets,\tfactors\nA,\tB\nB,\tA\n", encoding="utf-8"
         )
-        base, start_cand, out = run_ga(
+        base, starts, out = run_ga(
             json_file="ignored.json",
             seed=0,
             run_name=str(tmp_path / "run"),
@@ -288,9 +309,13 @@ def test_run_ga_with_mocks(tmp_path: Path, monkeypatch):
         )
 
     assert base.eval_result.score == 9.0
-    assert start_cand.id == 0
+    assert len(starts) == 1
+    assert starts[0].id == 0
     assert out is outcome
     ga_main.assert_called_once()
+    called_starts = ga_main.call_args.args[0]
+    assert isinstance(called_starts, list)
+    assert len(called_starts) == 1
     assert (tmp_path / "run_meta.json").exists() or (
         tmp_path / "run_log.txt"
     ).exists() or True

@@ -8,10 +8,15 @@ from boolmore.genetic.operators.crossover import mix_models
 
 
 class Reproducer:
-    def __init__(self, selector:Selector, constraints:dict):
+    def __init__(
+        self,
+        selector: Selector,
+        constraints: dict,
+        starting_id: int = 1,
+    ):
         self.selector = selector
         self.constraints = constraints
-        self._id_gen = count(start=1)
+        self._id_gen = count(start=starting_id)
 
     def _next_id(self):
         return next(self._id_gen)

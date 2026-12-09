@@ -11,6 +11,7 @@ from boolmore.batch_summary import (
     SUMMARY_CSV_NAME,
     best_exported_model,
     best_from_evals,
+    best_model_paths_from_batch,
     collect_seed_summaries,
     elapsed_to_seconds,
     load_run_meta,
@@ -129,3 +130,39 @@ def test_start_score_and_collect_summaries(tmp_path: Path, capsys):
     assert write_batch_summary_csv(empty) is None
     write_summary_csv([], empty / "summary.csv")
     assert (empty / "summary.csv").is_file()
+
+
+def test_best_model_paths_from_batch(tmp_path: Path):
+    for seed, score, name in (
+        (0, 10.0, "seed_000_1_gen1.bnet"),
+        (1, 30.0, "seed_001_2_gen2.bnet"),
+        (2, 20.0, "seed_002_3_gen3.bnet"),
+    ):
+        seed_dir = tmp_path / f"seed_{seed:03d}"
+        seed_dir.mkdir()
+        (seed_dir / name).write_text("targets,\tfactors\n", encoding="utf-8")
+
+    (tmp_path / SUMMARY_CSV_NAME).write_text(
+        "seed,score,max_score,pct,generation,model_id,n_extra_edges,"
+        "n_eff_self_edges,n_eff_edges,n_prime_implicants,iterations,"
+        "n_evaluated,elapsed,best_model,evals_csv\n"
+        "0,10.0,100.0,10.0,1,1,0,0,1,1,1,1,,seed_000_1_gen1.bnet,seed_000/e.csv\n"
+        "1,30.0,100.0,30.0,2,2,0,0,1,1,1,1,,seed_001_2_gen2.bnet,seed_001/e.csv\n"
+        "2,20.0,100.0,20.0,3,3,0,0,1,1,1,1,,seed_002_3_gen3.bnet,seed_002/e.csv\n",
+        encoding="utf-8",
+    )
+
+    paths = best_model_paths_from_batch(tmp_path, top_n=2)
+    assert [p.name for p in paths] == [
+        "seed_001_2_gen2.bnet",
+        "seed_002_3_gen3.bnet",
+    ]
+    assert all(p.is_file() for p in paths)
+
+    with pytest.raises(ValueError, match="top_n"):
+        best_model_paths_from_batch(tmp_path, top_n=0)
+
+    missing = tmp_path / "seed_001" / "seed_001_2_gen2.bnet"
+    missing.unlink()
+    with pytest.raises(FileNotFoundError, match="best model missing"):
+        best_model_paths_from_batch(tmp_path, top_n=1)

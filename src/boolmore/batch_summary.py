@@ -253,3 +253,84 @@ def write_batch_summary_csv(run_dir: Path | str) -> Path | None:
     if not summaries:
         return None
     return write_summary_csv(summaries, run_dir / SUMMARY_CSV_NAME)
+
+
+def _summaries_from_summary_csv(run_dir: Path) -> list[SeedSummary] | None:
+    """Load ``SeedSummary`` rows from an existing ``summary.csv``, or ``None``."""
+    path = run_dir / SUMMARY_CSV_NAME
+    if not path.is_file():
+        return None
+    with open(path, encoding="utf-8", newline="") as fp:
+        reader = csv.DictReader(fp)
+        if not reader.fieldnames:
+            return None
+        rows = list(reader)
+    if not rows:
+        return []
+    summaries: list[SeedSummary] = []
+    for row in rows:
+        best_model = row.get("best_model") or None
+        if best_model == "":
+            best_model = None
+        elapsed = row.get("elapsed") or None
+        if elapsed == "":
+            elapsed = None
+        summaries.append(
+            SeedSummary(
+                seed=int(row["seed"]),
+                score=float(row["score"]),
+                max_score=float(row["max_score"]),
+                pct=float(row["pct"]),
+                generation=int(row["generation"]),
+                model_id=int(row["model_id"]),
+                n_extra_edges=int(row["n_extra_edges"]),
+                n_eff_self_edges=int(row["n_eff_self_edges"]),
+                n_eff_edges=int(row["n_eff_edges"]),
+                n_prime_implicants=int(row["n_prime_implicants"]),
+                iterations=int(row["iterations"]),
+                n_evaluated=int(row["n_evaluated"]),
+                elapsed=elapsed,
+                best_model=best_model,
+                evals_csv=row.get("evals_csv") or "",
+            )
+        )
+    return summaries
+
+
+def best_model_paths_from_batch(
+    run_dir: Path | str,
+    top_n: int,
+) -> list[Path]:
+    """Return absolute paths to the top-scoring exported models in a batch.
+
+    Prefers an existing ``summary.csv``; otherwise collects summaries from
+    seed folders. Rows are sorted by ``score`` descending and truncated to
+    ``top_n``. Each path is ``run_dir/seed_NNN/<best_model>``.
+    """
+    if top_n < 1:
+        raise ValueError(f"top_n must be >= 1, got {top_n}")
+
+    run_dir = Path(run_dir)
+    if not run_dir.is_absolute():
+        run_dir = run_dir.resolve()
+    if not run_dir.is_dir():
+        raise FileNotFoundError(f"batch directory not found: {run_dir}")
+
+    summaries = _summaries_from_summary_csv(run_dir)
+    if summaries is None:
+        summaries = collect_seed_summaries(run_dir, warn=False)
+    if not summaries:
+        raise ValueError(f"no seed summaries found in {run_dir}")
+
+    ranked = sorted(summaries, key=lambda s: s.score, reverse=True)[:top_n]
+    paths: list[Path] = []
+    for s in ranked:
+        if not s.best_model:
+            raise FileNotFoundError(
+                f"summary for seed {s.seed} has no best_model in {run_dir}"
+            )
+        path = run_dir / f"seed_{s.seed:03d}" / s.best_model
+        if not path.is_file():
+            raise FileNotFoundError(f"best model missing for seed {s.seed}: {path}")
+        paths.append(path.resolve())
+    return paths

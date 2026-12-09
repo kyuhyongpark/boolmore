@@ -14,6 +14,8 @@ from boolmore.run_setup import (
     build_evaluator,
     build_ga_config,
     build_run_config,
+    resolve_starts,
+    start_top_n_from_config,
 )
 
 
@@ -56,6 +58,56 @@ def test_build_run_config_inline_defaults():
     assert cfg["parameters"]["stop_if_max"] is False
     assert cfg["parameters"]["keep"] == 2
     assert cfg["constraints"]["fixed"] == []
+
+
+def test_resolve_starts_scalar_list_and_batch(tmp_path: Path):
+    assert resolve_starts({"start": "a.bnet", "parameters": {"keep": 3}}) == [
+        "a.bnet"
+    ]
+    assert resolve_starts(
+        {"start": ["a.bnet", "b.bnet"], "parameters": {"keep": 3}}
+    ) == ["a.bnet", "b.bnet"]
+    assert start_top_n_from_config({"parameters": {"keep": 5}}) == 5
+    assert start_top_n_from_config({"start_top_n": 2, "parameters": {"keep": 5}}) == 2
+
+    with pytest.raises(ValueError, match="both"):
+        resolve_starts(
+            {
+                "start": "a.bnet",
+                "start_from_batch": str(tmp_path),
+                "parameters": {"keep": 1},
+            }
+        )
+    with pytest.raises(ValueError, match="must set"):
+        resolve_starts({"parameters": {"keep": 1}})
+    with pytest.raises(ValueError, match="non-empty"):
+        resolve_starts({"start": [], "parameters": {"keep": 1}})
+
+    for seed, score, name in (
+        (0, 1.0, "seed_000_a_gen1.bnet"),
+        (1, 9.0, "seed_001_b_gen1.bnet"),
+    ):
+        seed_dir = tmp_path / f"seed_{seed:03d}"
+        seed_dir.mkdir()
+        (seed_dir / name).write_text("targets,\tfactors\n", encoding="utf-8")
+    (tmp_path / "summary.csv").write_text(
+        "seed,score,max_score,pct,generation,model_id,n_extra_edges,"
+        "n_eff_self_edges,n_eff_edges,n_prime_implicants,iterations,"
+        "n_evaluated,elapsed,best_model,evals_csv\n"
+        "0,1.0,10.0,10.0,1,1,0,0,1,1,1,1,,seed_000_a_gen1.bnet,e.csv\n"
+        "1,9.0,10.0,90.0,1,2,0,0,1,1,1,1,,seed_001_b_gen1.bnet,e.csv\n",
+        encoding="utf-8",
+    )
+    with patch("boolmore.run_setup.project_root", return_value=tmp_path):
+        paths = resolve_starts(
+            {
+                "start_from_batch": str(tmp_path),
+                "start_top_n": 1,
+                "parameters": {"keep": 2},
+            }
+        )
+    assert len(paths) == 1
+    assert paths[0].endswith("seed_001_b_gen1.bnet")
 
 
 def test_nav_column_kwargs_overrides():

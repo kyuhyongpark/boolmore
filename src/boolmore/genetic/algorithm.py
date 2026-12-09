@@ -205,11 +205,24 @@ class GeneticAlgorithm:
         self.selector = selector
         self.reproducer = reproducer
     
-    def initialize_population(self, population: list[Candidate], start:Candidate):
-        # this ensures that models worse than the start are not carried on.
-        # also ensures that same number of models are generated in the first iteration as in the other iterations.
+    def initialize_population(
+        self,
+        population: list[Candidate],
+        starts: list[Candidate],
+    ) -> list[Candidate]:
+        """Seed the population from one or more evaluated starting models.
+
+        Truncates to the top ``keep`` (by ``order_by``) when there are more
+        starts than ``keep``. Cycle-pads when there are fewer, so iteration 1
+        still generates exactly ``per_iter`` offspring.
+        """
+        if not starts:
+            raise ValueError("starts must be a non-empty list of Candidates")
+        ranked = sort_population(list(starts), self.config.order_by)
+        if len(ranked) > self.config.keep:
+            ranked = ranked[: self.config.keep]
         for i in range(self.config.keep):
-            population.append(start)
+            population.append(ranked[i % len(ranked)])
         return population
 
     def new_candidates(
@@ -381,7 +394,7 @@ class GeneticAlgorithm:
 
 
 def ga_main(
-        start:Candidate,
+        starts: list[Candidate] | Candidate,
         evaluator:Evaluator,
         selector:Selector,
         reproducer:Reproducer,
@@ -393,8 +406,9 @@ def ga_main(
 
     Parameters
     ----------
-    start : Candidate
-        the starting model and its evaluation
+    starts : list[Candidate] | Candidate
+        evaluated starting model(s). A single ``Candidate`` is treated as a
+        one-element list.
     evaluator : Evaluator
         evaluator to get predictions and scores
     selector : Selector
@@ -412,6 +426,11 @@ def ga_main(
         Final population plus compact per-iteration history. Past
         populations are not retained in memory.
     """
+    if isinstance(starts, Candidate):
+        starts = [starts]
+    if not starts:
+        raise ValueError("starts must be a non-empty list of Candidates")
+
     if config.seed is not None:
         random.seed(config.seed)
         np.random.seed(config.seed)
@@ -425,7 +444,7 @@ def ga_main(
 
     state = GAState(
         iteration=0,
-        population=ga.initialize_population([], start)
+        population=ga.initialize_population([], starts)
         )
     history: list[GenerationSummary] = []
 

@@ -212,4 +212,17 @@ Constraints limit the searchspace, and also ensures that only reasonable models 
 
 
 ### 4. Starting model
-The genetic algorithm starts from this model. If the start model is not given, the base model is taken as the start model. *Note that any edge that is present in the starting model but not in the base model should be included in the pool of extra edges.*
+The genetic algorithm starts from one or more models. Config options:
+
+- `"start"`: a single path (string) or a list of `.bnet`/`.pkl` paths
+- `"start_from_batch"`: path to a prior batch run directory; loads each seed’s best model via `summary.csv` (mutually exclusive with `"start"`)
+- `"start_top_n"`: how many starts to keep (default: `parameters.keep`). For a batch source this truncates by prior batch score before loading; for an explicit list it truncates by freshly evaluated score after loading.
+
+If neither start source is given when building an inline config, the base model is used. *Note that any edge that is present in a starting model but not in the base model should be included in the pool of extra edges.*
+
+Example (continue from a previous breast-cancer batch):
+
+```json
+"start_from_batch": "case_study/breast_cancer/runs/20261205T002101Z",
+"start_top_n": 20
+```

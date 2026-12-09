@@ -110,9 +110,42 @@ def test_initialize_population_and_summaries():
         core=1,
     )
     ga = GeneticAlgorithm(cfg, MagicMock(), Selector(2, ["n_extra_edges"]), MagicMock())
-    pop = ga.initialize_population([], start)
+    pop = ga.initialize_population([], [start])
     assert len(pop) == 2
     assert all(c is start for c in pop)
+
+    hi = Candidate(model, 1, 0, _result(9.0, n_extra_edges=2))
+    lo = Candidate(model, 2, 0, _result(3.0, n_extra_edges=0))
+    mid = Candidate(model, 3, 0, _result(6.0, n_extra_edges=1))
+    truncated = ga.initialize_population([], [lo, hi, mid])
+    assert len(truncated) == 2
+    assert truncated[0] is hi
+    assert truncated[1] is mid
+
+    pad_cfg = GAConfig(
+        stop_if_max=False,
+        starting_gen=0,
+        total_iter=1,
+        per_iter=1,
+        keep=3,
+        mix=0,
+        prob=0.1,
+        edge_prob=0.0,
+        order_by=["n_extra_edges"],
+        seed=0,
+        core=1,
+    )
+    pad_ga = GeneticAlgorithm(
+        pad_cfg, MagicMock(), Selector(3, ["n_extra_edges"]), MagicMock()
+    )
+    padded = pad_ga.initialize_population([], [hi, lo])
+    assert len(padded) == 3
+    assert padded[0] is hi
+    assert padded[1] is lo
+    assert padded[2] is hi
+
+    with pytest.raises(ValueError, match="non-empty"):
+        ga.initialize_population([], [])
 
     state = GAState(iteration=1, population=[start], generated=3, n_evaluated=3)
     summary = _generation_summary(state, ["n_extra_edges"])
@@ -248,3 +281,33 @@ def test_ga_main_short_run_with_mocks():
     assert len(outcome.history) >= 1
     assert seen
     assert outcome.final.population[0].eval_result.score == 10.0
+
+    second = Candidate(model, 1, 0, _result(8.0, max_score=10.0))
+    multi_cfg = GAConfig(
+        stop_if_max=False,
+        starting_gen=0,
+        total_iter=1,
+        per_iter=1,
+        keep=2,
+        mix=0,
+        prob=0.0,
+        edge_prob=0.0,
+        order_by=["n_extra_edges"],
+        seed=0,
+        core=1,
+    )
+    multi_selector = Selector(keep=2, order_by=["n_extra_edges"])
+    multi_reproducer = Reproducer(multi_selector, constraints, starting_id=2)
+    with patch(
+        "boolmore.genetic.algorithm.mutate_model",
+        return_value=model,
+    ):
+        multi = ga_main(
+            [start, second],
+            evaluator,
+            multi_selector,
+            multi_reproducer,
+            multi_cfg,
+        )
+    assert len(multi.final.population) >= 1
+    assert multi.final.generated >= 1
