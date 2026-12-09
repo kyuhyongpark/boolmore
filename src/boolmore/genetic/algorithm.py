@@ -7,6 +7,7 @@ from joblib import Parallel, delayed
 import numpy as np
 
 from boolmore.evaluation.score import Evaluator
+from boolmore.genetic.pareto import select_pareto_survivors, sort_population_mo
 from boolmore.genetic.population import Candidate, sort_population
 from boolmore.genetic.operators.crossover import mix_models
 from boolmore.genetic.operators.mutation import mutate_model
@@ -46,6 +47,9 @@ class GAConfig:
         seed for the random number generator
     core : int
         number of cores to use
+    multi_objective : bool
+        when True, use Pareto carry / dual-score stop and fixed ``per_iter``
+        offspring counts (see multi_objective config on the run config)
     """
     stop_if_max: bool
 
@@ -63,6 +67,8 @@ class GAConfig:
 
     seed: int | None
     core: int
+
+    multi_objective: bool = False
 
     def __post_init__(self):
         if type(self.prob) == float:
@@ -84,6 +90,11 @@ class GAConfig:
                     prob_list.append(prob_list[-1])
         
         self.prob_list = prob_list
+        if self.multi_objective and self.mix > self.per_iter:
+            raise ValueError(
+                f"multi_objective requires mix <= per_iter, got mix={self.mix}, "
+                f"per_iter={self.per_iter}"
+            )
 
 @dataclass
 class GAState:
@@ -109,6 +120,9 @@ class GenerationSummary:
     best_score: float
     best_max_score: float
     order_by_values: dict[str, float | int]
+    best_partial_score: float | None = None
+    best_partial_max_score: float | None = None
+    front0_size: int | None = None
 
 
 @dataclass
@@ -133,11 +147,21 @@ class _ReproduceJob:
     seed: int | None = None
 
 
-def _generation_summary(state: GAState, order_by: list[str]) -> GenerationSummary:
+def _generation_summary(
+    state: GAState,
+    order_by: list[str],
+    *,
+    multi_objective: bool = False,
+) -> GenerationSummary:
     best = state.population[0]
     result = best.eval_result
     if result is None:
         raise ValueError("best candidate has no evaluation result")
+    front0_size = None
+    if multi_objective:
+        from boolmore.genetic.pareto import first_front
+
+        front0_size = len(first_front(state.population, order_by))
     return GenerationSummary(
         iteration=state.iteration,
         generated=state.generated,
@@ -149,6 +173,9 @@ def _generation_summary(state: GAState, order_by: list[str]) -> GenerationSummar
         best_score=result.score,
         best_max_score=result.max_score,
         order_by_values={attr: getattr(result, attr) for attr in order_by},
+        best_partial_score=result.partial_score,
+        best_partial_max_score=result.partial_max_score,
+        front0_size=front0_size,
     )
 
 
@@ -164,6 +191,7 @@ def _reproduce_and_evaluate(
     constraints: dict,
     evaluator: Evaluator,
     score_threshold: float | None,
+    mo_ref_points: list[tuple[float, float]] | None = None,
 ) -> Candidate:
     """Reproduce one offspring then evaluate it (pickle-friendly worker)."""
     if job.kind == "sexual":
@@ -188,6 +216,7 @@ def _reproduce_and_evaluate(
         job.model_id,
         score_threshold,
         detail=False,
+        mo_ref_points=mo_ref_points,
     )
     return Candidate(model, job.model_id, job.generation, result)
 
@@ -212,17 +241,26 @@ class GeneticAlgorithm:
     ) -> list[Candidate]:
         """Seed the population from one or more evaluated starting models.
 
-        Truncates to the top ``keep`` (by ``order_by``) when there are more
-        starts than ``keep``. Cycle-pads when there are fewer, so iteration 1
+        Single-objective: truncates to the top ``keep`` (by ``order_by``).
+        Multi-objective: Pareto-front carry (may exceed ``keep``).
+        Cycle-pads when there are fewer starts than ``keep``, so iteration 1
         still generates exactly ``per_iter`` offspring.
         """
         if not starts:
             raise ValueError("starts must be a non-empty list of Candidates")
-        ranked = sort_population(list(starts), self.config.order_by)
-        if len(ranked) > self.config.keep:
-            ranked = ranked[: self.config.keep]
-        for i in range(self.config.keep):
-            population.append(ranked[i % len(ranked)])
+        if self.config.multi_objective:
+            ranked = select_pareto_survivors(
+                list(starts), self.config.keep, self.config.order_by
+            )
+        else:
+            ranked = sort_population(list(starts), self.config.order_by)
+            if len(ranked) > self.config.keep:
+                ranked = ranked[: self.config.keep]
+        if len(ranked) < self.config.keep:
+            for i in range(self.config.keep):
+                population.append(ranked[i % len(ranked)])
+        else:
+            population.extend(ranked)
         return population
 
     def new_candidates(
@@ -230,6 +268,7 @@ class GeneticAlgorithm:
         offsprings: list[Candidate],
         evaluator: Evaluator,
         score_threshold: float | None = None,
+        mo_ref_points: list[tuple[float, float]] | None = None,
     ) -> list[Candidate]:
         """Evaluate already-built offsprings (legacy two-phase path / benches)."""
         if self.config.core > 1:
@@ -239,6 +278,7 @@ class GeneticAlgorithm:
                     candidate.id,
                     score_threshold,
                     detail=False,
+                    mo_ref_points=mo_ref_points,
                 )
                 for candidate in offsprings
             )
@@ -258,6 +298,7 @@ class GeneticAlgorithm:
                     candidate.id,
                     score_threshold,
                     detail=False,
+                    mo_ref_points=mo_ref_points,
                 )
                 candidate.eval_result = result
                 new_candidates.append(candidate)
@@ -267,6 +308,7 @@ class GeneticAlgorithm:
         self,
         jobs: list[_ReproduceJob],
         score_threshold: float | None,
+        mo_ref_points: list[tuple[float, float]] | None = None,
     ) -> list[Candidate]:
         """Run reproduce+evaluate jobs serially or with ``batch_size=1`` Parallel."""
         if not jobs:
@@ -276,12 +318,14 @@ class GeneticAlgorithm:
         if self.config.core > 1:
             return Parallel(n_jobs=self.config.core, batch_size=1)(
                 delayed(_reproduce_and_evaluate)(
-                    job, constraints, evaluator, score_threshold
+                    job, constraints, evaluator, score_threshold, mo_ref_points
                 )
                 for job in jobs
             )
         return [
-            _reproduce_and_evaluate(job, constraints, evaluator, score_threshold)
+            _reproduce_and_evaluate(
+                job, constraints, evaluator, score_threshold, mo_ref_points
+            )
             for job in jobs
         ]
 
@@ -330,26 +374,51 @@ class GeneticAlgorithm:
         generated = state.generated
         pruned_ids: list[int] = []
         n_evaluated = 0
+        mo = self.config.multi_objective
 
         score_threshold = None
+        mo_ref_points: list[tuple[float, float]] | None = None
         if (
             self.evaluator.ldoi_prune
             and self.evaluator.nav_method == "min_traps"
             and population
         ):
-            survivor_scores = [
-                c.eval_result.score
-                for c in population
-                if c.eval_result is not None
-            ]
-            if survivor_scores:
-                score_threshold = min(survivor_scores)
+            if mo:
+                points: list[tuple[float, float]] = []
+                for c in population:
+                    result = c.eval_result
+                    if (
+                        result is not None
+                        and result.partial_score is not None
+                        and not result.is_upper_bound
+                    ):
+                        points.append((result.score, result.partial_score))
+                mo_ref_points = points or None
+            else:
+                survivor_scores = [
+                    c.eval_result.score
+                    for c in population
+                    if c.eval_result is not None
+                ]
+                if survivor_scores:
+                    score_threshold = min(survivor_scores)
 
-        if iteration > 1:
+        if mo:
+            n_mix = self.config.mix if iteration > 1 else 0
+            n_asexual = self.config.per_iter - n_mix
+        else:
+            n_mix = self.config.mix if iteration > 1 else 0
+            # total population should be keep + per_iter
+            n_asexual = self.config.keep + self.config.per_iter - (
+                len(population) + n_mix
+            )
+
+        if n_mix:
             # mix the good ones (select on main; reproduce+evaluate in parallel)
             candidates = self._run_jobs(
-                self._sexual_jobs(population, self.config.mix),
+                self._sexual_jobs(population, n_mix),
                 score_threshold,
+                mo_ref_points,
             )
             population.extend(candidates)
             generated += len(candidates)
@@ -360,8 +429,6 @@ class GeneticAlgorithm:
                 if c.eval_result is not None and c.eval_result.is_upper_bound
             )
 
-        # total population should be keep + per_iter
-        n_asexual = self.config.keep + self.config.per_iter - len(population)
         candidates = self._run_jobs(
             self._asexual_jobs(
                 population,
@@ -370,6 +437,7 @@ class GeneticAlgorithm:
                 self.config.edge_prob,
             ),
             score_threshold,
+            mo_ref_points,
         )
         population.extend(candidates)
         generated += len(candidates)
@@ -381,7 +449,10 @@ class GeneticAlgorithm:
         )
 
         # Rank the population
-        population = sort_population(population, self.config.order_by)
+        if mo:
+            population = sort_population_mo(population, self.config.order_by)
+        else:
+            population = sort_population(population, self.config.order_by)
 
         return GAState(
             iteration=iteration,
@@ -450,7 +521,11 @@ def ga_main(
 
     for _ in range(config.total_iter):
         state = ga.next_state(state)
-        history.append(_generation_summary(state, config.order_by))
+        history.append(
+            _generation_summary(
+                state, config.order_by, multi_objective=config.multi_objective
+            )
+        )
 
         print(
             format_iteration_summary(
@@ -459,18 +534,30 @@ def ga_main(
                 total_iter=config.total_iter,
                 per_iter=config.per_iter,
                 starting_gen=config.starting_gen,
+                multi_objective=config.multi_objective,
             )
         )
 
         if on_generation is not None:
             on_generation(state)
 
-        if (
-            config.stop_if_max
-            and state.population[0].eval_result.score == state.population[0].eval_result.max_score
-            ):
-            print("max score reached")
-            break
+        if config.stop_if_max:
+            best_result = state.population[0].eval_result
+            if best_result is None:
+                raise ValueError("best candidate has no evaluation result")
+            if config.multi_objective:
+                hit_both = (
+                    best_result.score == best_result.max_score
+                    and best_result.partial_score is not None
+                    and best_result.partial_max_score is not None
+                    and best_result.partial_score == best_result.partial_max_score
+                )
+                if hit_both:
+                    print("max score reached (whole and partial)")
+                    break
+            elif best_result.score == best_result.max_score:
+                print("max score reached")
+                break
 
     return GAOutcome(final=state, history=history)
 
@@ -482,6 +569,7 @@ def format_iteration_summary(
     total_iter: int,
     per_iter: int,
     starting_gen: int = 0,
+    multi_objective: bool = False,
 ) -> str:
     """One-line console summary for a finished GA iteration."""
     best = state.population[0]
@@ -507,7 +595,7 @@ def format_iteration_summary(
 
     if state.score_threshold is not None or state.pruned_ids:
         if state.score_threshold is None:
-            thresh = "n/a"
+            thresh = "mo" if multi_objective else "n/a"
         else:
             thresh = f"{state.score_threshold:.2f}"
         parts.append(
@@ -521,6 +609,20 @@ def format_iteration_summary(
         f"gen {best.generation:>{generation_w}}",
         f"score {round(result.score, 1)}/{result.max_score:g} ({pct}%)",
     ])
+    if (
+        multi_objective
+        and result.partial_score is not None
+        and result.partial_max_score is not None
+    ):
+        ppct = (
+            round(result.partial_score / result.partial_max_score * 100, 1)
+            if result.partial_max_score
+            else 0.0
+        )
+        parts.append(
+            f"partial {round(result.partial_score, 1)}/"
+            f"{result.partial_max_score:g} ({ppct}%)"
+        )
     for attr in order_by:
         parts.append(f"{attr} {getattr(result, attr)}")
 

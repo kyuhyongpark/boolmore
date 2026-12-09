@@ -20,6 +20,7 @@ from boolmore.io.export import export_candidate
 from boolmore.io.paths import project_root
 from boolmore.evaluation.score import Evaluator
 from boolmore.genetic.algorithm import GAOutcome, GAState, ga_main
+from boolmore.genetic.pareto import first_front, pareto_rank_map, select_pareto_survivors, sort_population_mo
 from boolmore.genetic.population import Candidate, sort_population
 from boolmore.genetic.operators.reproduction import Reproducer
 from boolmore.genetic.selection import Selector
@@ -48,6 +49,9 @@ _EVAL_CSV_FIELDS = (
     "generation",
     "score",
     "max_score",
+    "partial_score",
+    "partial_max_score",
+    "pareto_rank",
     "is_upper_bound",
     "n_prime_implicants",
     "n_eff_edges",
@@ -114,8 +118,20 @@ def init_eval_csv(path: str) -> None:
         csv.DictWriter(fp, fieldnames=_EVAL_CSV_FIELDS).writeheader()
 
 
-def append_generation_evals(path: str, state: GAState) -> None:
+def append_generation_evals(
+    path: str,
+    state: GAState,
+    *,
+    order_by: list[str] | None = None,
+    multi_objective: bool = False,
+) -> None:
     """Append one summary row per model in ``state.population`` (no item_scores)."""
+    ranks: dict[int, int] = {}
+    if multi_objective and state.population:
+        try:
+            ranks = pareto_rank_map(state.population, order_by or [])
+        except ValueError:
+            ranks = {}
     rows = []
     for candidate in state.population:
         result = candidate.eval_result
@@ -127,6 +143,9 @@ def append_generation_evals(path: str, state: GAState) -> None:
             "generation": candidate.generation,
             "score": result.score,
             "max_score": result.max_score,
+            "partial_score": result.partial_score,
+            "partial_max_score": result.partial_max_score,
+            "pareto_rank": ranks.get(candidate.id, ""),
             "is_upper_bound": result.is_upper_bound,
             "n_prime_implicants": result.n_prime_implicants,
             "n_eff_edges": result.n_eff_edges,
@@ -161,23 +180,38 @@ def export_models(
         run_name: str,
         evaluator: Evaluator,
         export_same: bool = False,
+        *,
+        multi_objective: bool = False,
+        order_by: list[str] | None = None,
         ):
-    """Export the final best model (and optional score ties) from ``final_state``."""
+    """Export the final best model (and optional ties / Pareto front).
+
+    When ``export_same`` and ``multi_objective``, export the entire first
+    Pareto front. Otherwise export models with the same whole ``score``.
+    """
     final = final_state.population[0]
 
     # Always export the final best model
     export_candidate(final, run_name, evaluator=evaluator)
 
-    # Export all models tied with the best model in the final generation
-    if export_same:
-        for candidate in final_state.population:
-            if (
-                candidate is not final
-                and candidate.eval_result is not None
-                and final.eval_result is not None
-                and candidate.eval_result.score == final.eval_result.score
-            ):
+    if not export_same:
+        return
+
+    if multi_objective:
+        for candidate in first_front(final_state.population, order_by or []):
+            if candidate is not final:
                 export_candidate(candidate, run_name, evaluator=evaluator)
+        return
+
+    # Export all models tied with the best model in the final generation
+    for candidate in final_state.population:
+        if (
+            candidate is not final
+            and candidate.eval_result is not None
+            and final.eval_result is not None
+            and candidate.eval_result.score == final.eval_result.score
+        ):
+            export_candidate(candidate, run_name, evaluator=evaluator)
 
 
 def _utc_now() -> datetime.datetime:
@@ -659,6 +693,9 @@ def run_ga(
         print(f"prob: {ga.prob}")
         print(f"edge prob: {ga.edge_prob}")
         print(f"order by: {ga.order_by}")
+        print(f"multi_objective: {ga.multi_objective}")
+        if ga.multi_objective:
+            print(f"multi_objective config: {config_dict.get('multi_objective')}")
         print(f"{core=}")
         if write_run_meta:
             print(format_meta_oneline(git=git, environment=environment))
@@ -714,13 +751,19 @@ def run_ga(
         if not start_from_batch:
             top_n = start_top_n_from_config(config_dict)
             if len(starts) > top_n:
-                starts = sort_population(starts, ga.order_by)[:top_n]
+                if ga.multi_objective:
+                    starts = select_pareto_survivors(starts, top_n, ga.order_by)
+                else:
+                    starts = sort_population(starts, ga.order_by)[:top_n]
         kept_paths = [path_by_id[c.id] for c in starts]
         for i, cand in enumerate(starts):
             cand.id = i
         print()
 
-        best_start = sort_population(list(starts), ga.order_by)[0]
+        if ga.multi_objective:
+            best_start = sort_population_mo(list(starts), ga.order_by)[0]
+        else:
+            best_start = sort_population(list(starts), ga.order_by)[0]
         best_start_path = kept_paths[best_start.id]
 
         # ---------- Run genetic algorithm ----------
@@ -728,7 +771,12 @@ def run_ga(
         print(f"start_time: {start_time}\n")
 
         def on_generation(state: GAState) -> None:
-            append_generation_evals(EVAL_CSV, state)
+            append_generation_evals(
+                EVAL_CSV,
+                state,
+                order_by=ga.order_by,
+                multi_objective=ga.multi_objective,
+            )
             export_generation_top(
                 state,
                 run_name,
@@ -737,7 +785,11 @@ def run_ga(
                 export_thresh=export_thresh,
             )
 
-        selector = Selector(keep=ga.keep, order_by=ga.order_by)
+        selector = Selector(
+            keep=ga.keep,
+            order_by=ga.order_by,
+            multi_objective=ga.multi_objective,
+        )
         reproducer = Reproducer(
             selector=selector,
             constraints=evaluator.constraints,
@@ -758,7 +810,12 @@ def run_ga(
 
         print()
         export_models(
-            outcome.final, run_name, evaluator, export_same=export_same
+            outcome.final,
+            run_name,
+            evaluator,
+            export_same=export_same,
+            multi_objective=ga.multi_objective,
+            order_by=ga.order_by,
         )
 
         final = outcome.final.population[0]

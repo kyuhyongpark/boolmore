@@ -129,6 +129,10 @@ class EvaluationResult:
     kind : ``"NAV"``, ``"Phenotype"``, or ``"Mixed"``, or None
         Aggregate modality. When ``None`` at init, derived from
         ``item_scores``; pass explicitly when discarding ``item_scores``.
+    partial_score : float or None
+        Score on the multi-objective subset evaluator, if configured.
+    partial_max_score : float or None
+        Max score on the multi-objective subset evaluator, if configured.
     """
 
     model_id: int
@@ -142,6 +146,8 @@ class EvaluationResult:
     item_scores: list[EvaluationItemScore]
     is_upper_bound: bool = False
     kind: ResultKind | None = None
+    partial_score: float | None = None
+    partial_max_score: float | None = None
 
     def __post_init__(self) -> None:
         if self.kind is None:
@@ -220,6 +226,7 @@ class Evaluator:
         default_sources: dict[str, int] | None = None,
         generate_defaults: bool = False,
         nav_nodes: list[str] | None = None,
+        partial_evaluator: Evaluator | None = None,
     ):
         self.base = base
         self.experiments = experiments
@@ -233,6 +240,12 @@ class Evaluator:
         self.default_sources = dict(default_sources) if default_sources is not None else {}
         self.generate_defaults = generate_defaults
         self.nav_nodes = list(nav_nodes) if nav_nodes is not None else None
+        self.partial_evaluator = partial_evaluator
+
+    @property
+    def multi_objective(self) -> bool:
+        """True when a partial (subset) evaluator is attached."""
+        return self.partial_evaluator is not None
 
     @staticmethod
     def _validate_comparative_partners(experiments: Sequence[Any]) -> None:
@@ -250,6 +263,9 @@ class Evaluator:
 
     def with_experiments(self, experiments: Sequence[Any]) -> Evaluator:
         """Return a new evaluator that scores against ``experiments``.
+
+        The returned evaluator does not inherit ``partial_evaluator`` (subset
+        evaluators are leaves used for the partial objective only).
 
         Raises
         ------
@@ -287,6 +303,30 @@ class Evaluator:
         filtered = [exp for exp in self.experiments if exp.id in keep]
         return self.with_experiments(filtered)
 
+    def _score_experiments(
+        self,
+        model: Model,
+        experiments: Sequence[Any],
+    ) -> tuple[float, float, list[EvaluationItemScore], ResultKind]:
+        """Full prediction + score for ``experiments``."""
+        predictions = self.prediction_fn(model.primes, experiments)
+        item_scores = self.score_fn(experiments, predictions)
+        max_score, score = get_model_score(item_scores)
+        return max_score, score, item_scores, get_result_kind(item_scores)
+
+    def _upper_bound_experiments(
+        self,
+        model: Model,
+        experiments: Sequence[Any],
+    ) -> tuple[float, float, list[EvaluationItemScore]]:
+        """LDOI optimistic upper bound for ``experiments``."""
+        ub_predictions = get_NAV_upper_bound_prediction(
+            model.primes, experiments, nodes=self.nav_nodes
+        )
+        ub_item_scores = self.score_fn(experiments, ub_predictions)
+        max_score, upper_bound = get_model_score(ub_item_scores)
+        return max_score, upper_bound, ub_item_scores
+
     def evaluate(
         self,
         model: Model,
@@ -294,6 +334,7 @@ class Evaluator:
         score_threshold: float | None = None,
         *,
         detail: bool = True,
+        mo_ref_points: Sequence[tuple[float, float]] | None = None,
     ) -> EvaluationResult:
         """Score ``model`` and return an aggregated :class:`EvaluationResult`.
 
@@ -302,16 +343,20 @@ class Evaluator:
         model : Model
             Model to evaluate.
         model_id : int, default -1
-            Identifier stored on the result (e.g. GA candidate id).
+            Identifier stored on the result (e.g. candidate id).
         score_threshold : float or None, default None
-            When set, ``nav_method`` is ``"min_traps"``, and
-            ``ldoi_prune`` is True, compute an LDOI optimistic upper
-            bound first. If that bound is strictly below the threshold,
-            skip full ``min_traps`` evaluation and return the bound.
+            Single-objective LDOI prune gate: when set, ``nav_method`` is
+            ``"min_traps"``, and ``ldoi_prune`` is True, compute an LDOI
+            optimistic upper bound first. If that bound is strictly below the
+            threshold, skip full ``min_traps`` evaluation and return the bound.
         detail : bool, default True
             When False, discard per-experiment ``item_scores`` after
             aggregation (``kind`` and scalar fields are preserved). Use
             during GA selection to avoid retaining large result payloads.
+        mo_ref_points : sequence of (whole, partial) pairs, optional
+            Multi-objective LDOI prune: when ``partial_evaluator`` is set and
+            ``ldoi_prune`` applies, prune if some reference point score-dominates
+            the dual upper-bound vector.
 
         Returns
         -------
@@ -323,19 +368,43 @@ class Evaluator:
         if not satisfies_constraints:
             print("ERROR: model does not follow constraints")
 
-        if (
-            self.ldoi_prune
-            and self.nav_method == "min_traps"
-            and score_threshold is not None
-        ):
-            ub_predictions = get_NAV_upper_bound_prediction(
-                model.primes, self.experiments, nodes=self.nav_nodes
-            )
-            ub_item_scores = self.score_fn(self.experiments, ub_predictions)
-            max_score, upper_bound = get_model_score(ub_item_scores)
+        partial = self.partial_evaluator
+        can_prune = self.ldoi_prune and self.nav_method == "min_traps"
 
+        if can_prune and partial is not None and mo_ref_points is not None:
+            max_score, ub_whole, ub_items = self._upper_bound_experiments(
+                model, self.experiments
+            )
+            partial_max, ub_partial, _ = partial._upper_bound_experiments(
+                model, partial.experiments
+            )
+            if any(
+                ref_s >= ub_whole
+                and ref_p >= ub_partial
+                and (ref_s > ub_whole or ref_p > ub_partial)
+                for ref_s, ref_p in mo_ref_points
+            ):
+                return EvaluationResult(
+                    model_id=model_id,
+                    max_score=max_score,
+                    score=ub_whole,
+                    n_eff_edges=complexity["n_eff_edges"],
+                    n_eff_self_edges=complexity["n_eff_self_edges"],
+                    n_prime_implicants=complexity["n_prime_implicants"],
+                    n_extra_edges=complexity["n_extra_edges"],
+                    satisfies_constraints=satisfies_constraints,
+                    item_scores=ub_items if detail else [],
+                    is_upper_bound=True,
+                    kind=get_result_kind(ub_items),
+                    partial_score=ub_partial,
+                    partial_max_score=partial_max,
+                )
+
+        if can_prune and partial is None and score_threshold is not None:
+            max_score, upper_bound, ub_item_scores = self._upper_bound_experiments(
+                model, self.experiments
+            )
             if upper_bound < score_threshold:
-                kind = get_result_kind(ub_item_scores)
                 return EvaluationResult(
                     model_id=model_id,
                     max_score=max_score,
@@ -347,13 +416,19 @@ class Evaluator:
                     satisfies_constraints=satisfies_constraints,
                     item_scores=ub_item_scores if detail else [],
                     is_upper_bound=True,
-                    kind=kind,
+                    kind=get_result_kind(ub_item_scores),
                 )
 
-        predictions = self.prediction_fn(model.primes, self.experiments)
-        item_scores = self.score_fn(self.experiments, predictions)
-        max_score, score = get_model_score(item_scores)
-        kind = get_result_kind(item_scores)
+        max_score, score, item_scores, kind = self._score_experiments(
+            model, self.experiments
+        )
+
+        partial_score = None
+        partial_max_score = None
+        if partial is not None:
+            partial_max_score, partial_score, _, _ = partial._score_experiments(
+                model, partial.experiments
+            )
 
         return EvaluationResult(
             model_id=model_id,
@@ -367,6 +442,8 @@ class Evaluator:
             item_scores=item_scores if detail else [],
             is_upper_bound=False,
             kind=kind,
+            partial_score=partial_score,
+            partial_max_score=partial_max_score,
         )
 
 
@@ -380,10 +457,21 @@ def format_score(result: EvaluationResult) -> str:
     Returns
     -------
     str
-        e.g. ``"score: 12.5 / 20 (62.5%)"``.
+        e.g. ``"score: 12.5 / 20 (62.5%)"``; appends partial when present.
     """
     pct = result.score / result.max_score * 100 if result.max_score else 0.0
-    return (
+    text = (
         f"score: {round(result.score, 2)} / {result.max_score} "
         f"({round(pct, 1)}%)"
     )
+    if result.partial_score is not None and result.partial_max_score is not None:
+        ppct = (
+            result.partial_score / result.partial_max_score * 100
+            if result.partial_max_score
+            else 0.0
+        )
+        text += (
+            f"; partial: {round(result.partial_score, 2)} / "
+            f"{result.partial_max_score} ({round(ppct, 1)}%)"
+        )
+    return text

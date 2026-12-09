@@ -8,11 +8,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from boolmore.experiment import NAVExperiment
 from boolmore.genetic.algorithm import GAConfig
+from boolmore.outcome import ComparativeOutcome
 from boolmore.run_setup import (
     _nav_column_kwargs,
     build_evaluator,
     build_ga_config,
+    build_partial_evaluator,
     build_run_config,
     resolve_starts,
     start_top_n_from_config,
@@ -126,6 +129,46 @@ def test_nav_column_kwargs_overrides():
         _nav_column_kwargs({"nav_columns": ["bad"]})
 
 
+def test_build_partial_evaluator_drops_cross_group_and_reweights(tmp_path: Path):
+    csv_path = tmp_path / "data.csv"
+    csv_path.write_text(
+        "id,Cell line,Provenance\n"
+        "1,MCF7,P1\n"
+        "2,MCF7,P1\n"
+        "3,T47D,P1\n"
+        "4,MCF7,P2\n",
+        encoding="utf-8",
+    )
+    exps = [
+        NAVExperiment(id=1, observed="A", outcome="ON", weight=1.0),
+        NAVExperiment(
+            id=2,
+            observed="A",
+            outcome=ComparativeOutcome("higher", 3),
+            weight=1.0,
+        ),
+        NAVExperiment(id=3, observed="A", outcome="ON", weight=1.0),
+        NAVExperiment(id=4, observed="B", outcome="OFF", weight=1.0),
+    ]
+    evaluator = MagicMock()
+    evaluator.experiments = exps
+    evaluator.with_experiments.side_effect = lambda experiments: MagicMock(
+        experiments=list(experiments)
+    )
+
+    partial = build_partial_evaluator(
+        evaluator, csv_path, column="Cell line", value="MCF7"
+    )
+    # cross-group comparative id=2 dropped; keep 1 and 4
+    kept_ids = {e.id for e in partial.experiments}
+    assert kept_ids == {1, 4}
+    evaluator.with_experiments.assert_called_once()
+    passed = evaluator.with_experiments.call_args.args[0]
+    assert {e.id for e in passed} == {1, 4}
+    # provenance-triple reweight within remaining set
+    assert all(isinstance(e.weight, float) for e in passed)
+
+
 def test_build_ga_config():
     config = {
         "parameters": {
@@ -145,6 +188,12 @@ def test_build_ga_config():
     assert ga.seed == 7
     assert ga.core == 2
     assert ga.prob_list == [0.1, 0.1, 0.1]
+    assert ga.multi_objective is False
+
+    mo_config = dict(config)
+    mo_config["multi_objective"] = {"column": "Cell line", "value": "MCF7"}
+    ga_mo = build_ga_config(mo_config, seed=1, core=1)
+    assert ga_mo.multi_objective is True
 
 
 def test_build_evaluator_nav_and_phenotype(tmp_path: Path):

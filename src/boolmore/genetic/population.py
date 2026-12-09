@@ -48,6 +48,16 @@ class Candidate:
             f"score {round(result.score, 1)}/{result.max_score} "
             f"({round(result.score / result.max_score * 100, 1)}%)"
         ]
+        if result.partial_score is not None and result.partial_max_score is not None:
+            ppct = (
+                round(result.partial_score / result.partial_max_score * 100, 1)
+                if result.partial_max_score
+                else 0.0
+            )
+            items.append(
+                f"partial {round(result.partial_score, 1)}/"
+                f"{result.partial_max_score} ({ppct}%)"
+            )
 
         for attr in order_by:
             items.append(f"{attr} {getattr(result, attr)}")

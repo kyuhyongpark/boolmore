@@ -1,4 +1,5 @@
 from functools import partial
+from unittest.mock import patch
 
 import pytest
 from pyboolnet.external.bnet2primes import bnet_text2primes
@@ -248,3 +249,66 @@ def test_evaluator_subset_and_with_experiments():
 
     with pytest.raises(ValueError, match="non-empty"):
         evaluator.with_experiments([])
+
+
+def test_evaluate_fills_partial_scores_and_mo_prune():
+    model = Model.from_primes(bnet_text2primes("A, !A\nB, A\n"))
+    whole = [
+        NAVExperiment(id=1, fixes=(), observed="A", outcome="ON", weight=2.0),
+        NAVExperiment(id=2, fixes=(), observed="B", outcome="ON", weight=1.0),
+    ]
+    partial_exps = [
+        NAVExperiment(id=1, fixes=(), observed="A", outcome="ON", weight=3.0),
+    ]
+
+    def fake_full(primes_arg, experiments_arg):
+        return {
+            (): NAVPrediction(fixes=(), average_values={"A": 1.0, "B": 1.0}),
+        }
+
+    whole_ev = Evaluator(
+        base=model,
+        experiments=whole,
+        prediction_fn=fake_full,
+        score_fn=partial(get_NAV_scores, default_sources={}, hierarchy=False),
+        constraints=_EMPTY_CONSTRAINTS,
+        run_type="NAV",
+        hierarchy=False,
+        nav_method="min_traps",
+        ldoi_prune=False,
+    )
+    partial_ev = Evaluator(
+        base=model,
+        experiments=partial_exps,
+        prediction_fn=fake_full,
+        score_fn=partial(get_NAV_scores, default_sources={}, hierarchy=False),
+        constraints=_EMPTY_CONSTRAINTS,
+        run_type="NAV",
+        hierarchy=False,
+        nav_method="min_traps",
+        ldoi_prune=False,
+    )
+    whole_ev.partial_evaluator = partial_ev
+
+    result = whole_ev.evaluate(model, detail=False)
+    assert result.score == 3.0
+    assert result.max_score == 3.0
+    assert result.partial_score == 3.0
+    assert result.partial_max_score == 3.0
+    assert result.item_scores == []
+
+    # MO prune: survivor dominates optimistic UB → upper-bound result
+    whole_ev.ldoi_prune = True
+    with patch(
+        "boolmore.evaluation.score.get_NAV_upper_bound_prediction",
+        return_value={
+            (): NAVPrediction(fixes=(), average_values={"A": 0.0, "B": 0.0}),
+        },
+    ):
+        pruned = whole_ev.evaluate(
+            model,
+            detail=False,
+            mo_ref_points=[(3.0, 3.0)],
+        )
+    assert pruned.is_upper_bound is True
+    assert pruned.partial_score is not None

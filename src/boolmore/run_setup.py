@@ -19,6 +19,14 @@ from boolmore.inference.prediction import (
     get_phenotype_prediction,
 )
 from boolmore.io.load import import_NAV_exps, import_phenotypes, load_json_config, load_model
+from boolmore.io.nav import (
+    cross_group_comparative_ids,
+    experiment_group_by_id,
+    experiment_ids_where,
+    experiment_provenance_by_id,
+    ids_with_partners_in_subset,
+    reweight_by_provenance_triples,
+)
 from boolmore.io.paths import project_root
 from boolmore.outcome import ComparativeOutcome
 
@@ -324,7 +332,7 @@ def build_evaluator(
             print(f"comparative outcomes: {n_comparative}")
         print()
 
-    return Evaluator(
+    evaluator = Evaluator(
         base=base_model,
         experiments=exps,
         prediction_fn=prediction_fn,
@@ -339,6 +347,74 @@ def build_evaluator(
         nav_nodes=nav_nodes,
     )
 
+    mo = config.get("multi_objective")
+    if mo:
+        if run_type != "NAV":
+            raise ValueError("multi_objective requires run_type 'NAV'")
+        if not isinstance(mo, dict):
+            raise ValueError("config['multi_objective'] must be a dict")
+        column = mo.get("column")
+        value = mo.get("value")
+        if column is None or value is None:
+            raise ValueError(
+                "config['multi_objective'] must set 'column' and 'value'"
+            )
+        id_col = nav_kwargs.get("id_col", "id")
+        partial_evaluator = build_partial_evaluator(
+            evaluator,
+            data_path,
+            column=str(column),
+            value=str(value),
+            id_col=id_col,
+        )
+        evaluator.partial_evaluator = partial_evaluator
+        if verbose:
+            print(
+                f"multi_objective: {column}={value!r} "
+                f"({len(partial_evaluator.experiments)} experiments, "
+                f"weight {sum(e.weight for e in partial_evaluator.experiments)})"
+            )
+            print()
+
+    return evaluator
+
+
+def build_partial_evaluator(
+    evaluator: Evaluator,
+    data_path: Path | str,
+    *,
+    column: str,
+    value: str,
+    id_col: str | Sequence[str] = "id",
+) -> Evaluator:
+    """Build a cell-line (or group) evaluator: filter, drop cross-group, reweight.
+
+    Mirrors ``analysis/models/score_cell_line_batch.py``: keep experiments whose
+    ``column`` equals ``value``, drop dangling/cross-group comparatives, then
+    recompute provenance-triple weights on the remainder.
+    """
+    path = Path(data_path)
+    candidate_ids = experiment_ids_where(path, column, value, id_col=id_col)
+    if not candidate_ids:
+        raise ValueError(f"No experiments with {column}={value!r} in {path}")
+
+    id_to_group = experiment_group_by_id(path, column, id_col=id_col)
+    provenance_by_id = experiment_provenance_by_id(path, id_col=id_col)
+    cross = cross_group_comparative_ids(evaluator.experiments, id_to_group)
+    keep = ids_with_partners_in_subset(evaluator.experiments, candidate_ids)
+    keep = [exp_id for exp_id in keep if exp_id not in cross]
+    if not keep:
+        raise ValueError(
+            f"No usable experiments for {column}={value!r} after dropping "
+            f"cross-group / dangling comparatives"
+        )
+
+    keep_set = set(keep)
+    exps = [exp for exp in evaluator.experiments if exp.id in keep_set]
+    provenances = [provenance_by_id[exp.id] for exp in exps]
+    reweighted = reweight_by_provenance_triples(exps, provenances)
+    return evaluator.with_experiments(reweighted)
+
 
 def build_ga_config(
     config: dict,
@@ -348,5 +424,11 @@ def build_ga_config(
 ) -> GAConfig:
     """Build ``GAConfig`` from the ``parameters`` section of a run config."""
     parameters = dict(config["parameters"])
-    return GAConfig(**parameters, seed=seed, core=core)
+    multi_objective = bool(config.get("multi_objective"))
+    return GAConfig(
+        **parameters,
+        seed=seed,
+        core=core,
+        multi_objective=multi_objective,
+    )
 
