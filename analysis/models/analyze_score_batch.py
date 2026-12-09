@@ -1,27 +1,22 @@
 #!/usr/bin/env python3
-"""Batch consensus view of per-group agreement Δ across seeds.
+"""Batch consensus view of per-group agreement across seeds.
 
-For each seed's best ``*_score.csv`` in a batch run folder, computes group Δs
-(observed node, cell line, intervened node) against a shared batch baseline:
-
-    Δ = mean(group agreement) − batch mean agreement
-
-where batch mean agreement is the average of each seed's overall mean
-agreement (equal weight per seed). Unlike ``scripts/analyze_score.py``,
-deltas are not centered on each model's own mean.
+For each seed's best ``*_score.csv`` in a batch run folder, computes mean
+agreement on the absolute [0, 1] scale for three facets (observed node, cell
+line, intervened node).
 
 Stacks those vectors into a models × features signature, prints consensus
-tables (median Δ, spread, sign agreement), and writes under
-``analysis/models/logs/<batch_run_id>/`` (time-tagged):
+tables (median, spread), and writes under
+``analysis/models/logs/analyze_score_batch/<batch_run_id>/`` (time-tagged):
 
 * console log
-* long CSV of every (seed, facet, group) Δ
+* long CSV of every (seed, facet, group) agreement
 * consensus CSV
-* strip overview — Δ across seeds for observed / cell / intervened
-* heatmap overview — seed × group Δ for the same three facets
+* strip overview — agreement across seeds for observed / cell / intervened
+* heatmap overview — seed × group agreement for the same three facets
 
-Higher ``n`` is used to rank which groups matter and to weight signature
-distance; group ``n`` is typically identical across seeds (shared data.csv).
+Higher ``n`` is used to weight signature distance; group ``n`` is typically
+identical across seeds (shared data.csv).
 
 Edit the knobs below, then::
 
@@ -84,32 +79,16 @@ class Tee:
 _SEED_DIR_RE = re.compile(r"^seed_(\d+)$")
 _EPS = 1e-12
 
-# Shared diverging Δ palette (ColorBrewer RdBu): red = below batch mean / worse,
-# blue = above batch mean / better. Strips and heatmaps both use this cmap.
-DELTA_CMAP = "RdBu"
+# Diverging [0, 1] palette: red (0) → white (0.5) → blue (1).
+VALUE_CMAP = "RdBu"
+VALUE_NORM = TwoSlopeNorm(vmin=0.0, vcenter=0.5, vmax=1.0)
 
 
-def _delta_norm(values: Sequence[float]) -> TwoSlopeNorm:
-    finite = [v for v in values if not math.isnan(v)]
-    vmax = max((abs(v) for v in finite), default=0.05)
-    vmax = max(vmax, 0.05)
-    return TwoSlopeNorm(vmin=-vmax, vcenter=0.0, vmax=vmax)
-
-
-def _delta_scatter_kwargs(
-    deltas: Sequence[float],
-    *,
-    norm: TwoSlopeNorm | None = None,
-) -> dict:
-    """Face colors from the shared RdBu scale (red − / blue +).
-
-    Near-zero points are pale; a thin dark edge keeps them visible.
-    """
-    nrm = norm if norm is not None else _delta_norm(deltas)
+def _value_scatter_kwargs(values: Sequence[float]) -> dict:
     return {
-        "c": list(deltas),
-        "cmap": DELTA_CMAP,
-        "norm": nrm,
+        "c": list(values),
+        "cmap": VALUE_CMAP,
+        "norm": VALUE_NORM,
         "edgecolors": "#333333",
         "linewidths": 0.55,
     }
@@ -146,8 +125,6 @@ class FacetEntry:
     group: str
     n: int
     mean_agreement: float
-    delta_agreement: float  # mean_agreement − batch mean agreement
-    overall_mean: float  # batch mean agreement (shared across seeds)
 
 
 @dataclass
@@ -156,13 +133,9 @@ class ConsensusRow:
     group: str
     n: int  # rows in data (same across seeds when data is shared)
     n_seeds: int
-    median_delta: float
-    mean_delta: float
-    stdev_delta: float
-    frac_pos: float
-    frac_neg: float
-    frac_same_sign: float  # max(frac_pos, frac_neg); ties → 0.5
-    significance: float  # |median| · log10(n+1)
+    median: float
+    mean: float
+    stdev: float
 
 
 def _resolve_run_dir(raw: Path | str) -> Path:
@@ -250,13 +223,9 @@ def collect_entries(
     seeds: Sequence[SeedRef],
     data_by_id: dict,
     min_n: int,
-) -> tuple[list[FacetEntry], dict[int, float], float]:
-    """Load every seed score; return long entries, per-seed means, batch mean.
-
-    Deltas use the batch mean agreement (average of per-seed overall means),
-    not each seed's own overall mean.
-    """
-    loaded: list[tuple[SeedRef, Sequence, float]] = []
+) -> tuple[list[FacetEntry], dict[int, float]]:
+    """Load every seed score; return long entries and per-seed overall means."""
+    entries: list[FacetEntry] = []
     overall_by_seed: dict[int, float] = {}
     for ref in seeds:
         rows = ascore.load_score_rows(ref.score_path, data_by_id)
@@ -265,25 +234,13 @@ def collect_entries(
             continue
         mean_a, mean_h = _overall_means(rows)
         overall_by_seed[ref.seed] = mean_a
-        loaded.append((ref, rows, mean_h))
         print(
             f"  {ref.label}: overall agree={ascore._fmt(mean_a)}  "
             f"rows={len(rows)}  file={ref.score_path.name}"
         )
-
-    if not overall_by_seed:
-        return [], {}, float("nan")
-
-    batch_mean = statistics.fmean(overall_by_seed.values())
-    print(
-        f"  batch mean agreement (Δ baseline): {ascore._fmt(batch_mean)}  "
-        f"(mean of {len(overall_by_seed)} seed overalls)"
-    )
-
-    entries: list[FacetEntry] = []
-    for ref, rows, mean_h in loaded:
-        # Agreement Δ vs batch mean; hierarchy baseline stays per-seed (unused).
-        for facet, stats in _facet_stats(rows, batch_mean, mean_h, min_n).items():
+        # mean_a / mean_h only feed analyze_score's unused delta fields;
+        # we keep absolute mean_agreement on [0, 1].
+        for facet, stats in _facet_stats(rows, mean_a, mean_h, min_n).items():
             for s in stats:
                 entries.append(
                     FacetEntry(
@@ -293,23 +250,9 @@ def collect_entries(
                         group=s.label,
                         n=s.n,
                         mean_agreement=s.mean_agreement,
-                        delta_agreement=s.delta_agreement,
-                        overall_mean=batch_mean,
                     )
                 )
-    return entries, overall_by_seed, batch_mean
-
-
-def _sign_fracs(deltas: Sequence[float]) -> tuple[float, float, float]:
-    n = len(deltas)
-    if n == 0:
-        return float("nan"), float("nan"), float("nan")
-    n_pos = sum(1 for d in deltas if d > _EPS)
-    n_neg = sum(1 for d in deltas if d < -_EPS)
-    frac_pos = n_pos / n
-    frac_neg = n_neg / n
-    frac_same = max(frac_pos, frac_neg) if (n_pos + n_neg) else 0.5
-    return frac_pos, frac_neg, frac_same
+    return entries, overall_by_seed
 
 
 def consensus_table(entries: Sequence[FacetEntry], facet: str) -> list[ConsensusRow]:
@@ -320,39 +263,35 @@ def consensus_table(entries: Sequence[FacetEntry], facet: str) -> list[Consensus
 
     rows: list[ConsensusRow] = []
     for group, members in by_group.items():
-        deltas = [m.delta_agreement for m in members]
+        vals = [m.mean_agreement for m in members]
         ns = {m.n for m in members}
         n_rep = members[0].n
         if len(ns) > 1:
             # Rare: different score row subsets; take median n.
             n_rep = int(statistics.median(m.n for m in members))
-        frac_pos, frac_neg, frac_same = _sign_fracs(deltas)
-        med = statistics.median(deltas)
+        med = statistics.median(vals)
         rows.append(
             ConsensusRow(
                 facet=facet,
                 group=group,
                 n=n_rep,
                 n_seeds=len(members),
-                median_delta=med,
-                mean_delta=statistics.fmean(deltas),
-                stdev_delta=(
-                    statistics.stdev(deltas) if len(deltas) >= 2 else float("nan")
+                median=med,
+                mean=statistics.fmean(vals),
+                stdev=(
+                    statistics.stdev(vals) if len(vals) >= 2 else float("nan")
                 ),
-                frac_pos=frac_pos,
-                frac_neg=frac_neg,
-                frac_same_sign=frac_same,
-                significance=abs(med) * math.log10(n_rep + 1.0),
             )
         )
-    rows.sort(key=lambda r: (-r.significance, -abs(r.median_delta), r.group))
+    # Most heterogeneous across seeds first; break ties by median then name.
+    rows.sort(
+        key=lambda r: (
+            -(0.0 if math.isnan(r.stdev) else r.stdev),
+            -r.median,
+            r.group,
+        )
+    )
     return rows
-
-
-def _fmt_pct(x: float) -> str:
-    if math.isnan(x):
-        return "n/a"
-    return f"{100.0 * x:.0f}%"
 
 
 def _take_groups(rows: Sequence[ConsensusRow], top: int) -> list[ConsensusRow]:
@@ -363,15 +302,12 @@ def _take_groups(rows: Sequence[ConsensusRow], top: int) -> list[ConsensusRow]:
 
 
 def print_consensus(title: str, rows: Sequence[ConsensusRow], top: int) -> None:
-    print(f"\n=== {title} (ordered by |median Δ|·log10(n+1)) ===")
-    print(
-        "− / + = share of seeds with Δ<0 / Δ>0; "
-        "σ = stdev of Δ across seeds"
-    )
+    print(f"\n=== {title} (ordered by σ across seeds) ===")
+    print("σ = stdev of mean agreement across seeds")
     width = 28
     header = (
-        f"{'group':<{width}} {'n':>5} {'seeds':>5} {'medΔ':>7} {'meanΔ':>7} "
-        f"{'σΔ':>7} {'−':>4} {'+':>4} {'sig':>6}"
+        f"{'group':<{width}} {'n':>5} {'seeds':>5} {'median':>7} "
+        f"{'mean':>7} {'σ':>7}"
     )
     print(header)
     print("-" * len(header))
@@ -379,10 +315,8 @@ def print_consensus(title: str, rows: Sequence[ConsensusRow], top: int) -> None:
         label = r.group if len(r.group) <= width else r.group[: width - 3] + "..."
         print(
             f"{label:<{width}} {r.n:5d} {r.n_seeds:5d} "
-            f"{ascore._fmt(r.median_delta):>7} {ascore._fmt(r.mean_delta):>7} "
-            f"{ascore._fmt(r.stdev_delta):>7} "
-            f"{_fmt_pct(r.frac_neg):>4} {_fmt_pct(r.frac_pos):>4} "
-            f"{ascore._fmt(r.significance):>6}"
+            f"{ascore._fmt(r.median):>7} {ascore._fmt(r.mean):>7} "
+            f"{ascore._fmt(r.stdev):>7}"
         )
 
 
@@ -391,7 +325,7 @@ def print_seed_similarity(
     facet: str,
     seeds: Sequence[SeedRef],
 ) -> None:
-    """n-weighted pairwise correlation of Δ vectors; print mean off-diagonal r."""
+    """n-weighted pairwise correlation of agreement vectors; print mean off-diag r."""
     groups = sorted({e.group for e in entries if e.facet == facet})
     if len(groups) < 2 or len(seeds) < 2:
         return
@@ -404,7 +338,7 @@ def print_seed_similarity(
 
     vectors: dict[int, list[float]] = {}
     lookup = {
-        (e.seed, e.group): e.delta_agreement
+        (e.seed, e.group): e.mean_agreement
         for e in entries
         if e.facet == facet
     }
@@ -441,7 +375,7 @@ def print_seed_similarity(
     if not rs:
         return
     print(
-        f"\n=== {facet}: n-weighted Δ signature correlation across seeds ==="
+        f"\n=== {facet}: n-weighted agreement signature correlation across seeds ==="
     )
     print(
         f"pairwise r: median={ascore._fmt(statistics.median(rs))}  "
@@ -460,8 +394,6 @@ def write_long_csv(path: Path, entries: Sequence[FacetEntry]) -> None:
         "group",
         "n",
         "mean_agreement",
-        "delta_agreement",
-        "overall_mean",
     ]
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -475,8 +407,6 @@ def write_long_csv(path: Path, entries: Sequence[FacetEntry]) -> None:
                     "group": e.group,
                     "n": e.n,
                     "mean_agreement": e.mean_agreement,
-                    "delta_agreement": e.delta_agreement,
-                    "overall_mean": e.overall_mean,
                 }
             )
     print(f"\nwrote long CSV: {path}")
@@ -567,9 +497,9 @@ def _build_clustered_heatmaps(
 
     seed_ids = [s.seed for s in seeds]
     seed_labels_all = [s.label for s in seeds]
-    lookup = {(e.facet, e.seed, e.group): e.delta_agreement for e in entries}
+    lookup = {(e.facet, e.seed, e.group): e.mean_agreement for e in entries}
 
-    # Keep seeds that have at least one finite Δ somewhere.
+    # Keep seeds that have at least one finite value somewhere.
     keep: list[int] = []
     weighted_rows: list[list[float]] = []
     for i, sid in enumerate(seed_ids):
@@ -599,7 +529,7 @@ def _build_clustered_heatmaps(
         if not groups:
             panels.append(None)
             continue
-        # Cluster groups on their across-seed Δ vectors (per facet).
+        # Cluster groups on their across-seed agreement vectors (per facet).
         group_vectors = [
             [lookup.get((facet, sid, g), float("nan")) for sid in ordered_seeds]
             for g in groups
@@ -631,18 +561,9 @@ def write_overview_heatmap(
     seed_labels, panels = _build_clustered_heatmaps(
         entries, by_facet, seeds, top=top, facets=facets
     )
-    all_vals = [
-        v
-        for payload in panels
-        if payload is not None
-        for row in payload[2]
-        for v in row
-        if not math.isnan(v)
-    ]
 
     fig_h = max(5.5, 0.18 * max(len(seed_labels), 1) + 2.2)
     fig, axes = plt.subplots(1, 3, figsize=(16, fig_h), constrained_layout=True)
-    norm = _delta_norm(all_vals)
     last_im = None
 
     for ax, payload in zip(axes, panels):
@@ -651,8 +572,7 @@ def write_overview_heatmap(
             ax.text(0.5, 0.5, "(no groups)", ha="center", va="center", transform=ax.transAxes)
             continue
         title, groups, matrix = payload
-        # RdBu: red = negative Δ (worse), blue = positive Δ (better).
-        last_im = ax.imshow(matrix, aspect="auto", cmap=DELTA_CMAP, norm=norm)
+        last_im = ax.imshow(matrix, aspect="auto", cmap=VALUE_CMAP, norm=VALUE_NORM)
         ax.set_xticks(range(len(groups)))
         ax.set_xticklabels(
             [_short(g, 14) for g in groups], rotation=55, ha="right", fontsize=6.5
@@ -675,12 +595,12 @@ def write_overview_heatmap(
 
     if last_im is not None:
         cbar = fig.colorbar(last_im, ax=axes, fraction=0.02, pad=0.02)
-        cbar.set_label("Δ agreement  (red − / blue +)")
+        cbar.set_label("mean agreement  (red = 0 / blue = 1)")
 
     fig.suptitle(
-        "Batch signature heatmap: seed × group Δ\n"
-        "red = below batch mean (worse), blue = above (better); "
-        "rows = seeds clustered on joint n-weighted Δ signature (shared); "
+        "Batch signature heatmap: seed × group agreement\n"
+        "red = 0, white = 0.5, blue = 1; "
+        "rows = seeds clustered on joint n-weighted agreement signature (shared); "
         "columns = groups clustered within each facet",
         fontsize=11,
     )
@@ -697,7 +617,7 @@ def write_overview_strip(
     *,
     top: int,
 ) -> Path:
-    """2×2-ish: three facets as strip panels (observed / cell / intervened)."""
+    """Three facets as strip panels (observed / cell / intervened)."""
     panels = (
         ("observed", "Observed node"),
         ("cell_line", "Cell line"),
@@ -705,8 +625,6 @@ def write_overview_strip(
     )
     fig, axes = plt.subplots(1, 3, figsize=(16, 7), constrained_layout=True)
 
-    # Shared color scale across the three panels.
-    overview_deltas: list[float] = []
     panel_data: list[tuple] = []
     for facet, title in panels:
         consensus = _take_groups(by_facet[facet], top)
@@ -715,9 +633,7 @@ def write_overview_strip(
         for e in entries:
             if e.facet == facet and e.group in {r.group for r in consensus}:
                 by_group[e.group].append(e)
-                overview_deltas.append(e.delta_agreement)
         panel_data.append((facet, title, consensus, groups, by_group))
-    overview_norm = _delta_norm(overview_deltas)
 
     for ax, (_facet, title, consensus, groups, by_group) in zip(axes, panel_data):
         if not groups:
@@ -728,7 +644,7 @@ def write_overview_strip(
         rng = random.Random(title)
         for g in groups:
             members = by_group[g]
-            xs = [m.delta_agreement for m in members]
+            xs = [m.mean_agreement for m in members]
             ys = [y_pos[g] + rng.uniform(-0.15, 0.15) for _ in members]
             sizes = _marker_sizes([m.n for m in members])
             ax.scatter(
@@ -737,9 +653,9 @@ def write_overview_strip(
                 s=sizes,
                 alpha=0.85,
                 zorder=2,
-                **_delta_scatter_kwargs(xs, norm=overview_norm),
+                **_value_scatter_kwargs(xs),
             )
-            med = next(r.median_delta for r in consensus if r.group == g)
+            med = next(r.median for r in consensus if r.group == g)
             ax.plot(
                 [med],
                 [y_pos[g]],
@@ -750,30 +666,21 @@ def write_overview_strip(
                 zorder=3,
             )
 
-        ax.axvline(0.0, color="#888", lw=0.8, ls="--", zorder=0)
+        ax.set_xlim(-0.05, 1.05)
         ax.set_yticks([y_pos[g] for g in groups])
         n_by_group = {r.group: r.n for r in consensus}
         ax.set_yticklabels(
             [f"{_short(g, 18)} (n={n_by_group[g]})" for g in groups],
             fontsize=7,
         )
-        ax.set_xlabel("Δ agreement")
+        ax.set_xlabel("mean agreement")
         ax.set_title(title)
         ax.grid(True, axis="x", alpha=0.25)
 
-    # Shared x range so panel widths are comparable.
-    if overview_deltas:
-        half = max(abs(min(overview_deltas)), abs(max(overview_deltas)))
-        pad = max(0.02, 0.06 * half)
-        xlim = (-half - pad, half + pad)
-        for ax in axes:
-            ax.set_xlim(xlim)
-
     fig.suptitle(
-        "Batch signature: Δ across seeds\n"
-        "red = below batch mean (worse), blue = above (better); "
-        "black tick = median; size ∝ log(n); "
-        "y-label shows group n; ordered by |median Δ|·log10(n+1)",
+        "Batch signature: agreement across seeds\n"
+        "color: red = 0, white = 0.5, blue = 1; black tick = median; "
+        "size ∝ log(n); y-label shows group n; ordered by σ across seeds",
         fontsize=11,
     )
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -789,7 +696,9 @@ def main() -> None:
     top = TOP
     do_plot = PLOT
 
-    log_dir = Path(__file__).resolve().parent / "logs" / run_dir.name
+    log_dir = (
+        Path(__file__).resolve().parent / "logs" / "analyze_score_batch" / run_dir.name
+    )
     log_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     log_path = log_dir / f"analyze_score_batch_{stamp}.log"
@@ -807,10 +716,8 @@ def main() -> None:
     print(f"seeds with scores: {len(seeds)}")
 
     data_by_id = ascore.load_data_by_id(data_path)
-    print("loading per-seed group Δs …")
-    entries, overall_by_seed, batch_mean = collect_entries(
-        seeds, data_by_id, min_n
-    )
+    print("loading per-seed group agreements …")
+    entries, overall_by_seed = collect_entries(seeds, data_by_id, min_n)
     if not entries:
         raise SystemExit("no group entries collected")
 
@@ -818,10 +725,9 @@ def main() -> None:
     print(
         f"\nper-seed overall agreement: "
         f"median={ascore._fmt(statistics.median(overalls))}  "
-        f"mean={ascore._fmt(batch_mean)}  "
+        f"mean={ascore._fmt(statistics.fmean(overalls))}  "
         f"σ={ascore._fmt(statistics.stdev(overalls) if len(overalls) >= 2 else float('nan'))}"
     )
-    print(f"Δ baseline = batch mean agreement: {ascore._fmt(batch_mean)}")
 
     facets = ("observed", "cell_line", "intervened")
     titles = {
@@ -834,7 +740,7 @@ def main() -> None:
         print_consensus(titles[f], by_facet[f], top)
         print_seed_similarity(entries, f, seeds)
 
-    out_csv = log_dir / f"delta_long_{stamp}.csv"
+    out_csv = log_dir / f"agreement_long_{stamp}.csv"
     write_long_csv(out_csv, entries)
 
     cons_path = log_dir / f"consensus_{stamp}.csv"
@@ -844,13 +750,9 @@ def main() -> None:
             "group",
             "n",
             "n_seeds",
-            "median_delta",
-            "mean_delta",
-            "stdev_delta",
-            "frac_pos",
-            "frac_neg",
-            "frac_same_sign",
-            "significance",
+            "median",
+            "mean",
+            "stdev",
         ]
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -861,14 +763,14 @@ def main() -> None:
 
     if do_plot:
         overview = write_overview_strip(
-            log_dir / f"delta_strips_{stamp}.png",
+            log_dir / f"agreement_strips_{stamp}.png",
             entries,
             by_facet,
             top=top,
         )
         print(f"wrote strip overview: {overview}")
         heat = write_overview_heatmap(
-            log_dir / f"delta_heatmaps_{stamp}.png",
+            log_dir / f"agreement_heatmaps_{stamp}.png",
             entries,
             by_facet,
             seeds,
