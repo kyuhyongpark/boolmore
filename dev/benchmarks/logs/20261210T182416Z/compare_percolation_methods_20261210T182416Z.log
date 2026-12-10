@@ -1,0 +1,283 @@
+log dir: /home/kyuhyongpark/Boolmore/boolmore/dev/benchmarks/logs/20261210T182416Z
+log file: /home/kyuhyongpark/Boolmore/boolmore/dev/benchmarks/logs/20261210T182416Z/compare_percolation_methods_20261210T182416Z.log
+started (UTC): 2026-12-10T18:24:16.442149+00:00
+warmup=1  repeats=3  max_seeds=None  networks=['CAD', 'RA_243']
+
+========================================================================
+network: CAD
+  bnet: /home/kyuhyongpark/Boolmore/boolmore/demo/CAD.bnet
+  data: /home/kyuhyongpark/Boolmore/boolmore/demo/CAD_data.csv
+  pyboolnet timeout: 60.0s
+  nodes: 5
+  seeds: 24
+
+-- seed 1/24: fixes_ids=[1, 2, 3, 4, 5] --
+  |seed|=0
+  correctness: OK  n_fixed=0
+  Arm A (pyboolnet): mean=0.000020s  stdev=0.000002s  min=0.000018s  max=0.000023s  (n=3)
+  Arm B (ldoi+primer): mean=0.002992s  stdev=0.000192s  min=0.002847s  max=0.003211s  (n=3)
+  speedup A/B mean: 0.01x
+  Arm B stages mean: t_ldoi=0.000028s  t_rewrite=0.000026s  t_primer=0.002936s  t_strip=0.000002s  t_total=0.002992s
+
+-- seed 2/24: fixes_ids=[6, 7, 8] --
+  |seed|=1
+  correctness: OK  n_fixed=2
+  Arm A (pyboolnet): mean=0.007441s  stdev=0.000783s  min=0.006940s  max=0.008344s  (n=3)
+  Arm B (ldoi+primer): mean=0.001652s  stdev=0.000323s  min=0.001279s  max=0.001842s  (n=3)
+  speedup A/B mean: 4.50x
+  Arm B stages mean: t_ldoi=0.000025s  t_rewrite=0.000025s  t_primer=0.001600s  t_strip=0.000002s  t_total=0.001652s
+
+-- seed 3/24: fixes_ids=[36] --
+  |seed|=2
+  correctness: OK  n_fixed=2
+  Arm A (pyboolnet): mean=0.007109s  stdev=0.000137s  min=0.007008s  max=0.007264s  (n=3)
+  Arm B (ldoi+primer): mean=0.001794s  stdev=0.000234s  min=0.001526s  max=0.001956s  (n=3)
+  speedup A/B mean: 3.96x
+  Arm B stages mean: t_ldoi=0.000025s  t_rewrite=0.000026s  t_primer=0.001741s  t_strip=0.000002s  t_total=0.001794s
+
+-- seed 4/24: fixes_ids=[27, 28] --
+  |seed|=2
+  correctness: OK  n_fixed=3
+  Arm A (pyboolnet): mean=0.004469s  stdev=0.000131s  min=0.004392s  max=0.004619s  (n=3)
+  Arm B (ldoi+primer): mean=0.001221s  stdev=0.000208s  min=0.001019s  max=0.001434s  (n=3)
+  speedup A/B mean: 3.66x
+  Arm B stages mean: t_ldoi=0.000023s  t_rewrite=0.000020s  t_primer=0.001175s  t_strip=0.000002s  t_total=0.001221s
+
+-- seed 5/24: fixes_ids=[49, 50] --
+  |seed|=2
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.000035s  stdev=0.000010s  min=0.000027s  max=0.000046s  (n=3)
+  Arm B (ldoi+primer): mean=0.000014s  stdev=0.000006s  min=0.000010s  max=0.000020s  (n=3)
+  speedup A/B mean: 2.49x
+  Arm B stages mean: t_ldoi=0.000009s  t_rewrite=0.000004s  t_primer=0.000000s  t_strip=0.000001s  t_total=0.000014s
+
+-- seed 6/24: fixes_ids=[21, 23, 24] --
+  |seed|=1
+  correctness: OK  n_fixed=2
+  Arm A (pyboolnet): mean=0.005345s  stdev=0.000352s  min=0.004947s  max=0.005616s  (n=3)
+  Arm B (ldoi+primer): mean=0.002129s  stdev=0.000352s  min=0.001774s  max=0.002478s  (n=3)
+  speedup A/B mean: 2.51x
+  Arm B stages mean: t_ldoi=0.000019s  t_rewrite=0.000023s  t_primer=0.002083s  t_strip=0.000002s  t_total=0.002129s
+
+-- seed 7/24: fixes_ids=[51] --
+  |seed|=2
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.002424s  stdev=0.000137s  min=0.002299s  max=0.002571s  (n=3)
+  Arm B (ldoi+primer): mean=0.000029s  stdev=0.000003s  min=0.000025s  max=0.000031s  (n=3)
+  speedup A/B mean: 84.71x
+  Arm B stages mean: t_ldoi=0.000019s  t_rewrite=0.000009s  t_primer=0.000000s  t_strip=0.000001s  t_total=0.000029s
+
+-- seed 8/24: fixes_ids=[37] --
+  |seed|=3
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.000025s  stdev=0.000002s  min=0.000023s  max=0.000028s  (n=3)
+  Arm B (ldoi+primer): mean=0.000010s  stdev=0.000002s  min=0.000009s  max=0.000012s  (n=3)
+  speedup A/B mean: 2.45x
+  Arm B stages mean: t_ldoi=0.000006s  t_rewrite=0.000004s  t_primer=0.000000s  t_strip=0.000000s  t_total=0.000010s
+
+-- seed 9/24: fixes_ids=[44] --
+  |seed|=3
+  correctness: OK  n_fixed=4
+  Arm A (pyboolnet): mean=0.002379s  stdev=0.000249s  min=0.002190s  max=0.002662s  (n=3)
+  Arm B (ldoi+primer): mean=0.000644s  stdev=0.000052s  min=0.000604s  max=0.000703s  (n=3)
+  speedup A/B mean: 3.69x
+  Arm B stages mean: t_ldoi=0.000019s  t_rewrite=0.000017s  t_primer=0.000606s  t_strip=0.000002s  t_total=0.000644s
+
+-- seed 10/24: fixes_ids=[9, 10, 11, 12] --
+  |seed|=1
+  correctness: OK  n_fixed=1
+  Arm A (pyboolnet): mean=0.007435s  stdev=0.000383s  min=0.007147s  max=0.007870s  (n=3)
+  Arm B (ldoi+primer): mean=0.002259s  stdev=0.000058s  min=0.002195s  max=0.002306s  (n=3)
+  speedup A/B mean: 3.29x
+  Arm B stages mean: t_ldoi=0.000028s  t_rewrite=0.000029s  t_primer=0.002199s  t_strip=0.000002s  t_total=0.002259s
+
+-- seed 11/24: fixes_ids=[48] --
+  |seed|=2
+  correctness: OK  n_fixed=2
+  Arm A (pyboolnet): mean=0.004846s  stdev=0.000220s  min=0.004593s  max=0.004991s  (n=3)
+  Arm B (ldoi+primer): mean=0.001644s  stdev=0.000302s  min=0.001365s  max=0.001965s  (n=3)
+  speedup A/B mean: 2.95x
+  Arm B stages mean: t_ldoi=0.000025s  t_rewrite=0.000022s  t_primer=0.001594s  t_strip=0.000002s  t_total=0.001644s
+
+-- seed 12/24: fixes_ids=[25, 26] --
+  |seed|=1
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.000035s  stdev=0.000003s  min=0.000033s  max=0.000039s  (n=3)
+  Arm B (ldoi+primer): mean=0.000010s  stdev=0.000002s  min=0.000009s  max=0.000012s  (n=3)
+  speedup A/B mean: 3.39x
+  Arm B stages mean: t_ldoi=0.000006s  t_rewrite=0.000004s  t_primer=0.000000s  t_strip=0.000000s  t_total=0.000010s
+
+-- seed 13/24: fixes_ids=[29, 30] --
+  |seed|=2
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.000029s  stdev=0.000003s  min=0.000027s  max=0.000032s  (n=3)
+  Arm B (ldoi+primer): mean=0.000010s  stdev=0.000002s  min=0.000009s  max=0.000012s  (n=3)
+  speedup A/B mean: 2.83x
+  Arm B stages mean: t_ldoi=0.000006s  t_rewrite=0.000004s  t_primer=0.000000s  t_strip=0.000000s  t_total=0.000010s
+
+-- seed 14/24: fixes_ids=[46, 47] --
+  |seed|=2
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.000029s  stdev=0.000002s  min=0.000028s  max=0.000032s  (n=3)
+  Arm B (ldoi+primer): mean=0.000010s  stdev=0.000002s  min=0.000009s  max=0.000012s  (n=3)
+  speedup A/B mean: 2.95x
+  Arm B stages mean: t_ldoi=0.000006s  t_rewrite=0.000004s  t_primer=0.000000s  t_strip=0.000000s  t_total=0.000010s
+
+-- seed 15/24: fixes_ids=[40, 41, 42] --
+  |seed|=1
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.002635s  stdev=0.000205s  min=0.002516s  max=0.002872s  (n=3)
+  Arm B (ldoi+primer): mean=0.000027s  stdev=0.000001s  min=0.000025s  max=0.000028s  (n=3)
+  speedup A/B mean: 99.26x
+  Arm B stages mean: t_ldoi=0.000017s  t_rewrite=0.000008s  t_primer=0.000000s  t_strip=0.000001s  t_total=0.000027s
+
+-- seed 16/24: fixes_ids=[31] --
+  |seed|=3
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.000025s  stdev=0.000003s  min=0.000023s  max=0.000028s  (n=3)
+  Arm B (ldoi+primer): mean=0.000011s  stdev=0.000001s  min=0.000009s  max=0.000012s  (n=3)
+  speedup A/B mean: 2.39x
+  Arm B stages mean: t_ldoi=0.000006s  t_rewrite=0.000004s  t_primer=0.000000s  t_strip=0.000000s  t_total=0.000011s
+
+-- seed 17/24: fixes_ids=[16] --
+  |seed|=2
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.002796s  stdev=0.000191s  min=0.002592s  max=0.002971s  (n=3)
+  Arm B (ldoi+primer): mean=0.000029s  stdev=0.000001s  min=0.000028s  max=0.000030s  (n=3)
+  speedup A/B mean: 96.54x
+  Arm B stages mean: t_ldoi=0.000019s  t_rewrite=0.000009s  t_primer=0.000000s  t_strip=0.000001s  t_total=0.000029s
+
+-- seed 18/24: fixes_ids=[35] --
+  |seed|=1
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.002557s  stdev=0.000388s  min=0.002295s  max=0.003003s  (n=3)
+  Arm B (ldoi+primer): mean=0.000026s  stdev=0.000001s  min=0.000025s  max=0.000027s  (n=3)
+  speedup A/B mean: 98.99x
+  Arm B stages mean: t_ldoi=0.000016s  t_rewrite=0.000008s  t_primer=0.000000s  t_strip=0.000001s  t_total=0.000026s
+
+-- seed 19/24: fixes_ids=[43] --
+  |seed|=2
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.000033s  stdev=0.000007s  min=0.000027s  max=0.000041s  (n=3)
+  Arm B (ldoi+primer): mean=0.000011s  stdev=0.000003s  min=0.000009s  max=0.000014s  (n=3)
+  speedup A/B mean: 2.97x
+  Arm B stages mean: t_ldoi=0.000006s  t_rewrite=0.000004s  t_primer=0.000000s  t_strip=0.000001s  t_total=0.000011s
+
+-- seed 20/24: fixes_ids=[38, 39] --
+  |seed|=1
+  correctness: OK  n_fixed=1
+  Arm A (pyboolnet): mean=0.002656s  stdev=0.000216s  min=0.002514s  max=0.002904s  (n=3)
+  Arm B (ldoi+primer): mean=0.002461s  stdev=0.000135s  min=0.002311s  max=0.002575s  (n=3)
+  speedup A/B mean: 1.08x
+  Arm B stages mean: t_ldoi=0.000019s  t_rewrite=0.000023s  t_primer=0.002416s  t_strip=0.000002s  t_total=0.002461s
+
+-- seed 21/24: fixes_ids=[17, 18, 19, 20] --
+  |seed|=1
+  correctness: OK  n_fixed=2
+  Arm A (pyboolnet): mean=0.004870s  stdev=0.000533s  min=0.004385s  max=0.005441s  (n=3)
+  Arm B (ldoi+primer): mean=0.001892s  stdev=0.000432s  min=0.001513s  max=0.002362s  (n=3)
+  speedup A/B mean: 2.57x
+  Arm B stages mean: t_ldoi=0.000028s  t_rewrite=0.000028s  t_primer=0.001833s  t_strip=0.000002s  t_total=0.001892s
+
+-- seed 22/24: fixes_ids=[45] --
+  |seed|=2
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.000032s  stdev=0.000003s  min=0.000030s  max=0.000035s  (n=3)
+  Arm B (ldoi+primer): mean=0.000010s  stdev=0.000002s  min=0.000009s  max=0.000012s  (n=3)
+  speedup A/B mean: 3.11x
+  Arm B stages mean: t_ldoi=0.000006s  t_rewrite=0.000004s  t_primer=0.000000s  t_strip=0.000000s  t_total=0.000010s
+
+-- seed 23/24: fixes_ids=[32, 33, 34] --
+  |seed|=1
+  correctness: OK  n_fixed=5
+  Arm A (pyboolnet): mean=0.002608s  stdev=0.000173s  min=0.002480s  max=0.002805s  (n=3)
+  Arm B (ldoi+primer): mean=0.000026s  stdev=0.000001s  min=0.000026s  max=0.000027s  (n=3)
+  speedup A/B mean: 99.44x
+  Arm B stages mean: t_ldoi=0.000017s  t_rewrite=0.000008s  t_primer=0.000000s  t_strip=0.000001s  t_total=0.000026s
+
+-- seed 24/24: fixes_ids=[13, 14, 15] --
+  |seed|=1
+  correctness: OK  n_fixed=4
+  Arm A (pyboolnet): mean=0.004858s  stdev=0.000300s  min=0.004550s  max=0.005149s  (n=3)
+  Arm B (ldoi+primer): mean=0.000562s  stdev=0.000072s  min=0.000518s  max=0.000645s  (n=3)
+  speedup A/B mean: 8.65x
+  Arm B stages mean: t_ldoi=0.000021s  t_rewrite=0.000019s  t_primer=0.000520s  t_strip=0.000002s  t_total=0.000562s
+
+network summary: CAD
+  seeds ok=24  mismatch=0  timeout/error=0
+  Arm A pooled: mean=0.002695s  stdev=0.002551s  min=0.000018s  max=0.008344s  (n=72)
+  Arm B pooled: mean=0.000811s  stdev=0.001002s  min=0.000009s  max=0.003211s  (n=72)
+  speedup A/B pooled mean: 3.32x
+
+========================================================================
+network: RA_243
+  bnet: /home/kyuhyongpark/Boolmore/boolmore/case_study/RA/243.bnet
+  data: None
+  pyboolnet timeout: 30.0s
+  nodes: 1076
+  seeds: 8
+
+-- seed 1/8: source_idx=11186394986570440505581571875394335458852209987028213620653563622650 --
+  |seed|=223
+  correctness: Arm A TIMEOUT under 30.0s; timing Arm B only (n_ldoi_fixed=1034)
+  Arm A (pyboolnet): skipped (timeout/unavailable)
+  Arm B (ldoi+primer): mean=0.022971s  stdev=0.001299s  min=0.021583s  max=0.024158s  (n=3)
+  Arm B stages mean: t_ldoi=0.000366s  t_rewrite=0.001082s  t_primer=0.021513s  t_strip=0.000008s  t_total=0.022971s
+
+-- seed 2/8: source_idx=6364471228841098243389128348905741394416864860457029031797745664251 --
+  |seed|=223
+  correctness: Arm A TIMEOUT under 30.0s; timing Arm B only (n_ldoi_fixed=991)
+  Arm A (pyboolnet): skipped (timeout/unavailable)
+  Arm B (ldoi+primer): mean=0.035533s  stdev=0.003283s  min=0.033460s  max=0.039318s  (n=3)
+  Arm B stages mean: t_ldoi=0.000459s  t_rewrite=0.001027s  t_primer=0.034033s  t_strip=0.000013s  t_total=0.035533s
+
+-- seed 3/8: source_idx=3490190874456433092437659023624935149994854659758590273779346966477 --
+  |seed|=223
+  correctness: Arm A TIMEOUT under 30.0s; timing Arm B only (n_ldoi_fixed=1037)
+  Arm A (pyboolnet): skipped (timeout/unavailable)
+  Arm B (ldoi+primer): mean=0.016572s  stdev=0.000859s  min=0.015812s  max=0.017504s  (n=3)
+  Arm B stages mean: t_ldoi=0.000309s  t_rewrite=0.000838s  t_primer=0.015418s  t_strip=0.000006s  t_total=0.016572s
+
+-- seed 4/8: source_idx=12241337516461229185068933025438896562695208005005473763731433711369 --
+  |seed|=223
+  correctness: Arm A TIMEOUT under 30.0s; timing Arm B only (n_ldoi_fixed=1019)
+  Arm A (pyboolnet): skipped (timeout/unavailable)
+  Arm B (ldoi+primer): mean=0.027045s  stdev=0.005801s  min=0.023072s  max=0.033702s  (n=3)
+  Arm B stages mean: t_ldoi=0.000520s  t_rewrite=0.001146s  t_primer=0.025366s  t_strip=0.000011s  t_total=0.027045s
+
+-- seed 5/8: source_idx=1331327218649808600279826201380780326197673327855988653655637502753 --
+  |seed|=223
+  correctness: Arm A TIMEOUT under 30.0s; timing Arm B only (n_ldoi_fixed=976)
+  Arm A (pyboolnet): skipped (timeout/unavailable)
+  Arm B (ldoi+primer): mean=0.043698s  stdev=0.007155s  min=0.038630s  max=0.051882s  (n=3)
+  Arm B stages mean: t_ldoi=0.000363s  t_rewrite=0.000920s  t_primer=0.042403s  t_strip=0.000011s  t_total=0.043698s
+
+-- seed 6/8: source_idx=8632890381279089777090384231928714361086776175995876814273035367198 --
+  |seed|=223
+  correctness: Arm A TIMEOUT under 30.0s; timing Arm B only (n_ldoi_fixed=1076)
+  Arm A (pyboolnet): skipped (timeout/unavailable)
+  Arm B (ldoi+primer): mean=0.000877s  stdev=0.000026s  min=0.000861s  max=0.000907s  (n=3)
+  Arm B stages mean: t_ldoi=0.000191s  t_rewrite=0.000685s  t_primer=0.000000s  t_strip=0.000001s  t_total=0.000877s
+
+-- seed 7/8: source_idx=13247922004903657361071888850640704390422862171297473797292859158076 --
+  |seed|=223
+  correctness: Arm A TIMEOUT under 30.0s; timing Arm B only (n_ldoi_fixed=959)
+  Arm A (pyboolnet): skipped (timeout/unavailable)
+  Arm B (ldoi+primer): mean=0.044959s  stdev=0.001457s  min=0.043783s  max=0.046589s  (n=3)
+  Arm B stages mean: t_ldoi=0.000364s  t_rewrite=0.000941s  t_primer=0.043638s  t_strip=0.000014s  t_total=0.044959s
+
+-- seed 8/8: source_idx=1278316118064029397007923108080992114411235385029902628182395968729 --
+  |seed|=223
+  correctness: Arm A TIMEOUT under 30.0s; timing Arm B only (n_ldoi_fixed=995)
+  Arm A (pyboolnet): skipped (timeout/unavailable)
+  Arm B (ldoi+primer): mean=0.031960s  stdev=0.000524s  min=0.031379s  max=0.032399s  (n=3)
+  Arm B stages mean: t_ldoi=0.000393s  t_rewrite=0.000886s  t_primer=0.030667s  t_strip=0.000013s  t_total=0.031960s
+
+network summary: RA_243
+  seeds ok=0  mismatch=0  timeout/error=8
+  Arm A pooled: no samples
+  Arm B pooled: mean=0.027952s  stdev=0.014291s  min=0.000861s  max=0.051882s  (n=24)
+
+wrote /home/kyuhyongpark/Boolmore/boolmore/dev/benchmarks/logs/20261210T182416Z/per_seed_timings.csv
+wrote /home/kyuhyongpark/Boolmore/boolmore/dev/benchmarks/logs/20261210T182416Z/summary.csv
+finished (UTC): 2026-12-10T18:28:24.678262+00:00
