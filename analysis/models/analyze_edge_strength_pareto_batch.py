@@ -20,11 +20,11 @@ Specificity per model::
 
     specificity = MCF7_pct − whole_pct
 
-Row order is fixed: general → specific (``score`` desc, then ``partial_score``
-asc). Edge columns (full and top-|r| heatmaps): cluster by EE profile across
-the fixed model order, then stable-sort by signed Pearson
-``r(EE, specificity)`` (anti → pro), so clustering only breaks equal-``r``
-ties. Constant-EE edges are treated as ``r = 0``.
+Heatmap row order is fixed: specific → general (top = high MCF7/partial,
+bottom = high whole score). Edge columns (full and volcano-pass heatmaps):
+cluster by EE profile across the fixed model order, then stable-sort by
+signed Pearson ``r(EE, specificity)`` (anti → pro), so clustering only
+breaks equal-``r`` ties. Constant-EE edges are treated as ``r = 0``.
 
 Default batch::
 
@@ -140,6 +140,13 @@ def order_general_to_specific(
 ) -> list[ExportedModel]:
     """High whole score first (general); high MCF7 / partial last (specific)."""
     return sorted(models, key=lambda m: (-m.score, m.partial_score, m.model_id))
+
+
+def order_specific_to_general(
+    models: Sequence[ExportedModel],
+) -> list[ExportedModel]:
+    """Heatmap rows: specific at top, general at bottom."""
+    return list(reversed(order_general_to_specific(models)))
 
 
 def _pearson(xs: Sequence[float], ys: Sequence[float]) -> float:
@@ -468,7 +475,7 @@ def write_edge_effectiveness_heatmap(
     label_edges: bool = False,
     mark_r_sign_boundary: bool = False,
 ) -> Path:
-    """Edge-effectiveness heatmap with fixed model rows (general → specific).
+    """Edge-effectiveness heatmap with fixed model rows (specific → general).
 
     If ``mark_r_sign_boundary`` and ``band_values`` are set, draws a thick
     vertical separator between anti-correlated (r < 0) and pro-correlated
@@ -529,6 +536,7 @@ def write_edge_effectiveness_heatmap(
     ax.set_xlim(-0.5, n_edges - 0.5)
     ax.set_yticks(range(len(ordered_labels)))
     ax.set_yticklabels(ordered_labels, fontsize=6.5)
+    # Rotated ylabel reads bottom → top; arrow matches that direction.
     ax.set_ylabel("model (general → specific)")
     if label_edges:
         ax.set_xticks(range(n_edges))
@@ -578,8 +586,8 @@ def write_edge_effectiveness_heatmap(
 
     fig.suptitle(
         f"{title}  —  edge effectiveness  ({n_edges} edges)\n"
-        "Rows: whole score high → MCF7/partial high.  "
-        f"{band_note}  Bottom: per-model EE (charcoal = exact 0).",
+        "Rows (upward): general → specific.  "
+        f"{band_note}  Bottom panel: per-model EE (charcoal = exact 0).",
         fontsize=11,
     )
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -782,7 +790,7 @@ def write_panel_figures(
     if not models:
         print(f"skip panel {tag!r}: no models")
         return
-    models = order_general_to_specific(models)
+    models = order_specific_to_general(models)
     refs = to_seed_refs(models)
     per_uid = {uid: metrics_by_stem[m.stem] for uid, m in enumerate(models)}
     edge_union = _panel_edge_union(models, metrics_by_stem)
@@ -943,7 +951,10 @@ def main() -> None:
     print(f"run_dir: {run_dir}")
     print(f"log:     {log_path}")
     print("specificity = MCF7% − whole%")
-    print("row order: general → specific  (whole score desc, MCF7/partial asc)")
+    print(
+        "heatmap row order: specific → general  "
+        "(top = MCF7/partial high, bottom = whole score high)"
+    )
     print(
         "heatmap edges: cluster by EE profile, then stable-sort by "
         "r(EE, specificity) anti → pro (cluster = equal-r tie-break)"
