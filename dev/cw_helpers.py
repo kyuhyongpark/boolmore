@@ -257,10 +257,9 @@ def _build_model(
     *,
     n_time_steps: int,
     n_walkers: int,
-    experiment: Any = None,
     model_name: str | None = None,
 ):
-    """Construct a ``cw.Model`` with optional permanent clamps."""
+    """Construct a ``cw.Model`` without baking clamps into the CUDA kernel."""
     import cubewalkers as cw
 
     model_kwargs: dict = {
@@ -269,7 +268,7 @@ def _build_model(
     }
     if model_name is not None:
         model_kwargs["model_name"] = model_name
-    return cw.Model(rules, experiment=experiment, **model_kwargs)
+    return cw.Model(rules, **model_kwargs)
 
 
 def simulate_walker_nav(
@@ -307,9 +306,12 @@ def simulate_walker_nav(
 
     Notes
     -----
-    ``cw.Model`` builds a ``RawKernel`` during setup, but NVRTC compile is often
-    deferred until the first kernel launch inside ``simulate_ensemble``.
-    Call :func:`require_cubewalkers` first for a clearer fail-fast message.
+    Permanent ``clamps`` are applied at simulate time via cubewalkers runtime
+    clamps (no per-intervention NVRTC). ``cw.Model`` still builds a
+    ``RawKernel`` during setup; NVRTC is often deferred until the first
+    ``simulate_ensemble``. Prefer reusing one ``Model`` across many clamp sets
+    when possible. Call :func:`require_cubewalkers` first for a clearer
+    fail-fast message.
     """
     import cubewalkers as cw
     import cupy as cp
@@ -320,14 +322,13 @@ def simulate_walker_nav(
     if maskfunction is None:
         maskfunction = cw.update_schemes.asynchronous
 
-    experiment = clamps_to_experiment(clamps)
+    clamp_list = list(clamps) if clamps else None
 
     t0 = perf_counter()
     model = _build_model(
         rules,
         n_time_steps=n_time_steps,
         n_walkers=n_walkers,
-        experiment=experiment,
         model_name=model_name,
     )
     cp.cuda.Device().synchronize()
@@ -340,6 +341,7 @@ def simulate_walker_nav(
         maskfunction=maskfunction,
         threads_per_block=threads_per_block,
         set_update_prob=set_update_prob,
+        clamps=clamp_list,
     )
     cp.cuda.Device().synchronize()
     t_simulate = perf_counter() - t0
@@ -379,7 +381,7 @@ def simulate_mean_nav(
 
     Same clamping / horizon conventions as :func:`simulate_walker_nav`, but
     keeps only the walker-averaged trajectories (cheap enough for many
-    intervention loops).
+    intervention loops). Permanent clamps use cubewalkers runtime clamps.
 
     Returns
     -------
@@ -396,14 +398,13 @@ def simulate_mean_nav(
     if maskfunction is None:
         maskfunction = cw.update_schemes.asynchronous
 
-    experiment = clamps_to_experiment(clamps)
+    clamp_list = list(clamps) if clamps else None
 
     t0 = perf_counter()
     model = _build_model(
         rules,
         n_time_steps=n_time_steps,
         n_walkers=n_walkers,
-        experiment=experiment,
         model_name=model_name,
     )
     cp.cuda.Device().synchronize()
@@ -416,6 +417,7 @@ def simulate_mean_nav(
         maskfunction=maskfunction,
         threads_per_block=threads_per_block,
         set_update_prob=set_update_prob,
+        clamps=clamp_list,
     )
     cp.cuda.Device().synchronize()
     t_simulate = perf_counter() - t0

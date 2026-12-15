@@ -305,149 +305,84 @@ def arm_b_ldoi_primer(
 # ---------------------------------------------------------------------------
 
 
-def _timed_clamps_to_experiment(
+def _timed_clamp_intervals(
     permanent: Sequence[tuple[str, int]] | None,
     delayed: Sequence[tuple[str, int]] | None,
     *,
     phase_steps: int,
-) -> Any:
-    """Build a CW experiment: permanent clamps + delayed nodes off then on."""
-    import cubewalkers as cw
+) -> list[tuple[str, float, float, int]]:
+    """Permanent clamps + delayed nodes off ``[0, phase)`` then on ``[phase, inf]``.
 
-    lines: list[str] = []
+    Endpoints are non-overlapping (inclusive windows meet at ``phase_steps`` would
+    be rejected by cubewalkers).
+    """
+    import math
+
+    intervals: list[tuple[str, float, float, int]] = []
     if permanent:
         for node, value in permanent:
-            lines.append(f"{node},0,inf,{int(value)}")
+            intervals.append((node, 0.0, math.inf, int(value)))
     if delayed:
+        phase = int(phase_steps)
         for node, value in delayed:
-            lines.append(f"{node},0,{int(phase_steps)},0")
-            lines.append(f"{node},{int(phase_steps)},inf,{int(value)}")
-    if not lines:
-        return None
-    return cw.Experiment("\n".join(lines))
+            if phase > 0:
+                intervals.append((node, 0.0, float(phase - 1), 0))
+            intervals.append((node, float(phase), math.inf, int(value)))
+    return intervals
 
 
-def simulate_mean_nav_experiment(
-    rules: str,
+def _nav_from_model_trajectories(model: Any) -> dict[str, float]:
+    import cupy as cp
+
+    traj = model.trajectories  # (T_window, N)
+    means = cp.asnumpy(traj.mean(axis=0)).astype(np.float64, copy=False)
+    return {name: float(means[i]) for i, name in enumerate(model.varnames)}
+
+
+def _make_shared_model(
+    rules_safe: str,
+    *,
+    n_time_steps: int,
+    n_walkers: int,
+    model_name: str,
+) -> Any:
+    """Build one CW Model (no baked Experiment) for runtime clamp reuse."""
+    import cubewalkers as cw
+
+    return cw.Model(
+        rules_safe,
+        n_time_steps=n_time_steps,
+        n_walkers=n_walkers,
+        model_name=model_name,
+    )
+
+
+def _simulate_on_model(
+    model: Any,
     *,
     n_time_steps: int,
     t_window: int,
-    n_walkers: int,
-    experiment: Any = None,
-    threads_per_block: tuple[int, int] = DEFAULT_THREADS_PER_BLOCK,
-    model_name: str | None = None,
-    maskfunction: Callable[..., Any] | None = None,
-    set_update_prob: float = 0.5,
-) -> tuple[dict[str, float], dict[str, float]]:
-    """Like ``simulate_mean_nav``, but accepts a pre-built CW experiment."""
-    import cubewalkers as cw
+    threads_per_block: tuple[int, int],
+    maskfunction,
+    set_update_prob: float,
+    clamps: Sequence[tuple[str, int]] | None = None,
+    clamp_intervals: Sequence[tuple[str, float, float, int]] | None = None,
+) -> dict[str, float]:
+    """Run one ensemble on a shared Model with runtime clamps."""
     import cupy as cp
 
-    if t_window > n_time_steps or t_window < 1:
-        raise ValueError(f"T_WINDOW={t_window} must be in [1, T={n_time_steps}]")
-    if maskfunction is None:
-        maskfunction = cw.update_schemes.asynchronous_set
-
-    model_kwargs: dict = {
-        "n_time_steps": n_time_steps,
-        "n_walkers": n_walkers,
-    }
-    if model_name is not None:
-        model_kwargs["model_name"] = model_name
-
-    t0 = perf_counter()
-    model = cw.Model(rules, experiment=experiment, **model_kwargs)
-    cp.cuda.Device().synchronize()
-    t_setup = perf_counter() - t0
-
-    t0 = perf_counter()
+    model.n_time_steps = int(n_time_steps)
     model.simulate_ensemble(
         T_window=t_window,
         averages_only=True,
         maskfunction=maskfunction,
         threads_per_block=threads_per_block,
         set_update_prob=set_update_prob,
+        clamps=list(clamps) if clamps else None,
+        clamp_intervals=list(clamp_intervals) if clamp_intervals else None,
     )
     cp.cuda.Device().synchronize()
-    t_simulate = perf_counter() - t0
-
-    t0 = perf_counter()
-    traj = model.trajectories  # (T_window, N)
-    means = cp.asnumpy(traj.mean(axis=0)).astype(np.float64, copy=False)
-    nav = {name: float(means[i]) for i, name in enumerate(model.varnames)}
-    del traj, model
-    cp.get_default_memory_pool().free_all_blocks()
-    cp.cuda.Device().synchronize()
-    t_reduce = perf_counter() - t0
-
-    timings = {
-        "t_setup": float(t_setup),
-        "t_simulate": float(t_simulate),
-        "t_reduce": float(t_reduce),
-        "t_total": float(t_setup + t_simulate + t_reduce),
-    }
-    return nav, timings
-
-
-def _simulate_clamped(
-    rules_safe: str,
-    name_map: Mapping[str, str],
-    clamps: Sequence[tuple[str, int]],
-    *,
-    n_nodes: int,
-    n_walkers: int,
-    threads_per_block: tuple[int, int],
-    maskfunction,
-    set_update_prob: float,
-    next_name: Callable[[str], str],
-) -> dict[str, float]:
-    t_steps, t_window = _horizon(n_nodes)
-    nav_safe, _ = simulate_mean_nav(
-        rules_safe,
-        n_time_steps=t_steps,
-        t_window=t_window,
-        n_walkers=n_walkers,
-        clamps=remap_clamps(clamps, name_map),
-        threads_per_block=threads_per_block,
-        model_name=next_name("cw1"),
-        maskfunction=maskfunction,
-        set_update_prob=set_update_prob,
-    )
-    return remap_nav_names(nav_safe, name_map)
-
-
-def _simulate_delayed_drugs(
-    rules_safe: str,
-    name_map: Mapping[str, str],
-    permanent: Sequence[tuple[str, int]],
-    delayed: Sequence[tuple[str, int]],
-    *,
-    n_nodes: int,
-    n_walkers: int,
-    threads_per_block: tuple[int, int],
-    maskfunction,
-    set_update_prob: float,
-    next_name: Callable[[str], str],
-) -> dict[str, float]:
-    phase_t, t_window = _horizon(n_nodes)
-    permanent_safe = remap_clamps(permanent, name_map) or []
-    delayed_safe = remap_clamps(delayed, name_map) or []
-    experiment = _timed_clamps_to_experiment(
-        permanent_safe, delayed_safe, phase_steps=phase_t
-    )
-    nav_safe, _ = simulate_mean_nav_experiment(
-        rules_safe,
-        n_time_steps=2 * phase_t,
-        t_window=t_window,
-        n_walkers=n_walkers,
-        experiment=experiment,
-        threads_per_block=threads_per_block,
-        model_name=next_name("cw3"),
-        maskfunction=maskfunction,
-        set_update_prob=set_update_prob,
-    )
-    return remap_nav_names(nav_safe, name_map)
-
+    return _nav_from_model_trajectories(model)
 
 def _fill_nav(node_list: Sequence[str], values: Mapping[str, float]) -> dict[str, float | None]:
     return {node: float(values[node]) if node in values else 0.5 for node in node_list}
@@ -469,30 +404,47 @@ def predict_cw1(
     maskfunction,
     set_update_prob: float,
     next_name: Callable[[str], str],
+    shared_model: Any | None = None,
 ) -> dict[Assignment, NAVPrediction]:
-    """Method 1: permanently clamp all fixes, simulate full network."""
+    """Method 1: permanently clamp all fixes, simulate full network.
+
+    Reuses one CubeWalkers ``Model`` and runtime ``clamps=`` so NVRTC runs once.
+    """
+    import cupy as cp
+
     node_list = list(primes)
     n_nodes = len(node_list)
+    t_steps, t_window = _horizon(n_nodes)
+    model = shared_model
+    if model is None:
+        model = _make_shared_model(
+            rules_safe,
+            n_time_steps=t_steps,
+            n_walkers=n_walkers,
+            model_name=next_name("cw_shared"),
+        )
     cache: dict[Assignment, NAVPrediction] = {}
     for exp in experiments:
         fixes = exp.fixes
         if fixes in cache:
             continue
-        clamps = [(n, int(v)) for n, v in fixes if n in primes]
-        nav = _simulate_clamped(
-            rules_safe,
-            name_map,
-            clamps,
-            n_nodes=n_nodes,
-            n_walkers=n_walkers,
+        clamps = remap_clamps(
+            [(n, int(v)) for n, v in fixes if n in primes], name_map
+        )
+        nav_safe = _simulate_on_model(
+            model,
+            n_time_steps=t_steps,
+            t_window=t_window,
             threads_per_block=threads_per_block,
             maskfunction=maskfunction,
             set_update_prob=set_update_prob,
-            next_name=next_name,
+            clamps=clamps,
         )
+        nav = remap_nav_names(nav_safe, name_map)
         cache[fixes] = NAVPrediction(
             fixes=fixes, average_values=_fill_nav(node_list, nav)
         )
+    cp.get_default_memory_pool().free_all_blocks()
     return cache
 
 
@@ -573,15 +525,27 @@ def predict_cw3(
     maskfunction,
     set_update_prob: float,
     next_name: Callable[[str], str],
+    shared_model: Any | None = None,
 ) -> dict[Assignment, NAVPrediction]:
     """Method 3: delay drug clamps; reuse cw1 when no drugs.
 
     Scorer keys by ``fixes``, so each unique assignment gets one NAV. Drug
     nodes are the union of ``Drug treatment`` entries across experiments that
-    share the same ``fixes``.
+    share the same ``fixes``. Uses one shared Model + runtime ``clamp_intervals``.
     """
+    import cupy as cp
+
     node_list = list(primes)
     n_nodes = len(node_list)
+    phase_t, t_window = _horizon(n_nodes)
+    model = shared_model
+    if model is None:
+        model = _make_shared_model(
+            rules_safe,
+            n_time_steps=2 * phase_t,
+            n_walkers=n_walkers,
+            model_name=next_name("cw_shared"),
+        )
 
     ids_by_fixes: dict[Assignment, list[int]] = {}
     for exp in experiments:
@@ -593,18 +557,19 @@ def predict_cw3(
         if not drugs:
             pred = cw1_cache.get(fixes)
             if pred is None:
-                clamps = [(n, int(v)) for n, v in fixes if n in primes]
-                nav = _simulate_clamped(
-                    rules_safe,
-                    name_map,
-                    clamps,
-                    n_nodes=n_nodes,
-                    n_walkers=n_walkers,
+                clamps = remap_clamps(
+                    [(n, int(v)) for n, v in fixes if n in primes], name_map
+                )
+                nav_safe = _simulate_on_model(
+                    model,
+                    n_time_steps=phase_t,
+                    t_window=t_window,
                     threads_per_block=threads_per_block,
                     maskfunction=maskfunction,
                     set_update_prob=set_update_prob,
-                    next_name=next_name,
+                    clamps=clamps,
                 )
+                nav = remap_nav_names(nav_safe, name_map)
                 pred = NAVPrediction(
                     fixes=fixes, average_values=_fill_nav(node_list, nav)
                 )
@@ -615,21 +580,25 @@ def predict_cw3(
         permanent = [
             (n, int(v)) for n, v in fixes if n not in drug_nodes and n in primes
         ]
-        nav = _simulate_delayed_drugs(
-            rules_safe,
-            name_map,
-            permanent,
-            drugs,
-            n_nodes=n_nodes,
-            n_walkers=n_walkers,
+        permanent_safe = remap_clamps(permanent, name_map) or []
+        delayed_safe = remap_clamps(drugs, name_map) or []
+        intervals = _timed_clamp_intervals(
+            permanent_safe, delayed_safe, phase_steps=phase_t
+        )
+        nav_safe = _simulate_on_model(
+            model,
+            n_time_steps=2 * phase_t,
+            t_window=t_window,
             threads_per_block=threads_per_block,
             maskfunction=maskfunction,
             set_update_prob=set_update_prob,
-            next_name=next_name,
+            clamp_intervals=intervals,
         )
+        nav = remap_nav_names(nav_safe, name_map)
         out[fixes] = NAVPrediction(
             fixes=fixes, average_values=_fill_nav(node_list, nav)
         )
+    cp.get_default_memory_pool().free_all_blocks()
     return out
 
 
@@ -766,6 +735,14 @@ def main() -> None:
             raw_rules = _rules_text_for_cubewalkers(complete_bnet)
         rules_safe, name_map = rewrite_bnet_rules_for_cubewalkers(raw_rules)
 
+        # One CW Model for cw1/cw3; runtime clamps avoid per-fix NVRTC.
+        shared_cw = _make_shared_model(
+            rules_safe,
+            n_time_steps=t_steps,
+            n_walkers=N_WALKERS,
+            model_name=next_name("cw_shared"),
+        )
+
         # --- LDOI (current) ---
         t0 = perf_counter()
         ldoi_result = evaluator.evaluate(model)
@@ -784,6 +761,7 @@ def main() -> None:
             maskfunction=maskfunction,
             set_update_prob=SET_UPDATE_PROB,
             next_name=next_name,
+            shared_model=shared_cw,
         )
         max1, score1 = _score_predictions(evaluator, pred1)
         t_cw1 = perf_counter() - t0
@@ -825,6 +803,7 @@ def main() -> None:
             maskfunction=maskfunction,
             set_update_prob=SET_UPDATE_PROB,
             next_name=next_name,
+            shared_model=shared_cw,
         )
         max3, score3 = _score_predictions(evaluator, pred3)
         t_cw3 = perf_counter() - t0
