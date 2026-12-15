@@ -11,7 +11,7 @@
 #
 # Loads column layout from `case_study/breast_cancer/config.json` and rows
 # from that config's `data` CSV. Console output and a largest-component plot
-# are written under `analysis/scoring_data/logs/`.
+# are written under `analysis/scoring_data/logs/analyze_comparative_chains/`.
 
 # %%
 from __future__ import annotations
@@ -55,7 +55,7 @@ class Tee:
 # %%
 REPO = project_root()
 CONFIG_PATH = REPO / "case_study" / "breast_cancer" / "config.json"
-LOG_DIR = Path(__file__).resolve().parent / "logs"
+LOG_DIR = Path(__file__).resolve().parent / "logs" / "analyze_comparative_chains"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 STAMP = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 LOG_PATH = LOG_DIR / f"analyze_comparative_chains_{STAMP}.log"

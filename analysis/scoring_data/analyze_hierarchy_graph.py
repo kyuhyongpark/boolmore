@@ -15,16 +15,22 @@
 # ``default_sources`` as the shared context (matching scoring). **Depth** is
 # the longest path from a root in the pruned DAG (not the raw intervention
 # count). **Printed interventions** on a non-root omit assignments already
-# shared by all immediate predecessors. Plots are written under
-# ``dev/scoring/logs/hierarchy_graph/`` (not shown interactively).
+# shared by all immediate predecessors. Console output and plots are written
+# under ``analysis/scoring_data/logs/analyze_hierarchy_graph/`` (not shown
+# interactively).
 
 # %%
 from __future__ import annotations
 
+import sys
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import networkx as nx
 import pandas as pd
@@ -39,26 +45,50 @@ from boolmore.outcome import ComparativeOutcome
 from boolmore.run_setup import build_evaluator
 from boolmore.types import Assignment
 
-# %%
-CONFIG = project_root() / "case_study" / "breast_cancer" / "config.json"
-# CONFIG = project_root() / "case_study" / "ABA" / "data" / "ABA_A.json"
 
-LOG_DIR = Path(__file__).resolve().parent / "logs" / "hierarchy_graph"
+class Tee:
+    """Write to stdout and a log file."""
+
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, data: str) -> int:
+        for stream in self.streams:
+            stream.write(data)
+            stream.flush()
+        return len(data)
+
+    def flush(self) -> None:
+        for stream in self.streams:
+            stream.flush()
+
+
+# %%
+REPO = project_root()
+CONFIG_PATH = REPO / "case_study" / "breast_cancer" / "config.json"
+# CONFIG_PATH = REPO / "case_study" / "ABA" / "data" / "ABA_A.json"
+
+LOG_DIR = Path(__file__).resolve().parent / "logs" / "analyze_hierarchy_graph"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
-OUT_TAG = CONFIG.stem
+STAMP = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+OUT_TAG = CONFIG_PATH.stem
+LOG_PATH = LOG_DIR / f"analyze_hierarchy_graph_{OUT_TAG}_{STAMP}.log"
+_log_file = open(LOG_PATH, "w", encoding="utf-8")
+sys.stdout = Tee(sys.__stdout__, _log_file)
 
 # %% [markdown]
 # ## Load config and experiments
 
 # %%
-config = load_json_config(CONFIG)
+config = load_json_config(CONFIG_PATH)
 assert config["run_type"] == "NAV", f"expected NAV, got {config['run_type']!r}"
 
 evaluator = build_evaluator(config)
 exps = evaluator.experiments
 default_sources = evaluator.default_sources
 
-print(f"config: {CONFIG.relative_to(project_root())}")
+print(f"config: {CONFIG_PATH.relative_to(REPO)}")
+print(f"log:    {LOG_PATH}")
 print(f"experiments: {len(exps)}")
 print(f"hierarchy (scoring): {evaluator.hierarchy}")
 print(f"generate_defaults: {evaluator.generate_defaults}")
@@ -219,7 +249,7 @@ ax.set_ylabel("number of experiments")
 ax.set_title("Ancestor-id count per experiment")
 ax.set_xticks(xs)
 fig.tight_layout()
-hist_path = LOG_DIR / f"ancestor_id_hist_{OUT_TAG}.png"
+hist_path = LOG_DIR / f"ancestor_id_hist_{OUT_TAG}_{STAMP}.png"
 fig.savefig(hist_path, dpi=120)
 plt.close(fig)
 print(f"saved: {hist_path}")
@@ -404,7 +434,7 @@ def draw_focus_cone(H: nx.DiGraph, focus: Entity, *, max_edge_label: int = EDGE_
     fig.tight_layout()
     focus_path = LOG_DIR / (
         f"focus_cone_{OUT_TAG}_{data['observed']}_"
-        f"ids{'-'.join(str(i) for i in data['ids'])}.png"
+        f"ids{'-'.join(str(i) for i in data['ids'])}_{STAMP}.png"
     )
     fig.savefig(focus_path, dpi=120)
     plt.close(fig)
