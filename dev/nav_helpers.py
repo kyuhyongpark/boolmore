@@ -1,16 +1,17 @@
 """Reusable NAV-comparison helpers for ``dev/`` notebooks and percent-scripts.
 
-Shared by source-sampling / accuracy notebooks (not cubewalkers — see
-``boolmore.backends.cubewalkers``). Not part of the installed ``boolmore``
-package. Import via::
+Shared by source-sampling / accuracy scripts under ``dev/`` theme dirs
+(``nav/``, ``cubewalkers/``, ``benchmarks/``, ``scoring/``). CubeWalkers
+simulation itself lives in ``boolmore.backends.cubewalkers``. Not part of
+the installed ``boolmore`` package. Import via::
 
     from nav_helpers import analyze_fixes, nav_from_sampled_sources, ...
 
-or, if the kernel cwd is not ``dev/``::
+or, from a script inside a ``dev/<theme>/`` subdirectory::
 
     import sys
     from pathlib import Path
-    _DEV = Path(__file__).resolve().parent
+    _DEV = Path(__file__).resolve().parents[1]
     if str(_DEV) not in sys.path:
         sys.path.insert(0, str(_DEV))
     from nav_helpers import ...

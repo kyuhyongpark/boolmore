@@ -1,1 +1,1 @@
-"""Dev-only percolation / import benchmarks (not part of the installed package)."""
+"""Dev-only micro-benchmarks and correctness checks (not part of the installed package)."""
