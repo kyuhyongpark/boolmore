@@ -11,10 +11,9 @@ Metrics (per incoming edge of each node):
 * ``edge_effectiveness`` — ``BooleanNode.edge_effectiveness(bound="mean")``
 * ``relative_edge_effectiveness`` — effectiveness / sum(effectiveness)
 
-Requires CANA from the Python 3.14 branch::
+Requires the optional CANA backend::
 
-    pip install --extra-index-url https://test.pypi.org/simple/ \\
-      "cana @ git+https://github.com/CASCI-lab/CANA.git@chores/python314"
+    pip install 'boolmore[cana]'
 
 Writes under ``analysis/models/logs/analyze_edge_strength_batch/<batch_run_id>/``
 (time-tagged):
@@ -42,7 +41,6 @@ import random
 import re
 import statistics
 import sys
-import warnings
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -59,36 +57,19 @@ except NameError:
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
 
+from boolmore.backends.cana import (
+    METRICS,
+    METRIC_TITLES,
+    edge_metrics_from_bnet,
+    require_cana,
+)
 from boolmore.io.paths import project_root
-
-try:
-    from cana.boolean_network import BooleanNetwork
-except ImportError as exc:  # pragma: no cover - environment setup
-    raise SystemExit(
-        "cana is required. Install with:\n"
-        "  pip install --extra-index-url https://test.pypi.org/simple/ \\\n"
-        '    "cana @ git+https://github.com/CASCI-lab/CANA.git@chores/python314"\n'
-        f"Original error: {exc}"
-    ) from exc
 
 # --- edit these to analyze a different batch ---
 RUN_DIR = "case_study/breast_cancer/runs/20261205T002101Z"
 TOP = 40  # 0 = all edges; N = cap tables / strip / heatmap columns
 PLOT = True
-METRICS = (
-    "activity",
-    "normalized_activity",
-    "edge_effectiveness",
-    "relative_edge_effectiveness",
-)
 # ------------------------------------------------
-
-METRIC_TITLES = {
-    "activity": "Activity",
-    "normalized_activity": "Normalized activity",
-    "edge_effectiveness": "Edge effectiveness",
-    "relative_edge_effectiveness": "Relative edge effectiveness",
-}
 
 
 class Tee:
@@ -250,53 +231,6 @@ def find_seed_bnets(run_dir: Path) -> list[SeedRef]:
     return found
 
 
-def _share_normalize(values: Sequence[float]) -> list[float]:
-    total = math.fsum(values)
-    if total <= _EPS:
-        return [0.0] * len(values)
-    return [v / total for v in values]
-
-
-def edge_metrics_for_network(
-    bn: BooleanNetwork,
-) -> dict[str, dict[tuple[str, str], float]]:
-    """Return metric → {(source, target): value} for wired edges only."""
-    out: dict[str, dict[tuple[str, str], float]] = {m: {} for m in METRICS}
-    for node in bn.nodes:
-        if node.k <= 0:
-            continue
-        try:
-            sources = list(node.input_names())
-        except Exception as exc:  # noqa: BLE001 - keep batch running
-            print(f"warning: input_names failed for {node.name}: {exc}")
-            continue
-        if len(sources) != node.k:
-            print(
-                f"warning: {node.name}: len(input_names)={len(sources)} "
-                f"!= k={node.k}; skipping"
-            )
-            continue
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
-            activities = list(node.activities())
-            effectiveness = list(node.edge_effectiveness(bound="mean"))
-        if len(activities) != node.k or len(effectiveness) != node.k:
-            print(f"warning: metric length mismatch for {node.name}; skipping")
-            continue
-        norm_act = _share_normalize(activities)
-        rel_eff = _share_normalize(effectiveness)
-        target = node.name
-        for src, a, na, e, re_ in zip(
-            sources, activities, norm_act, effectiveness, rel_eff
-        ):
-            key = (src, target)
-            out["activity"][key] = float(a)
-            out["normalized_activity"][key] = float(na)
-            out["edge_effectiveness"][key] = float(e)
-            out["relative_edge_effectiveness"][key] = float(re_)
-    return out
-
-
 def collect_edge_values(
     seeds: Sequence[SeedRef],
 ) -> tuple[
@@ -304,17 +238,17 @@ def collect_edge_values(
     set[tuple[str, str]],
 ]:
     """Load every seed; return per-seed metric maps and the edge union."""
+    require_cana()
     per_seed: dict[int, dict[str, dict[tuple[str, str], float]]] = {}
     union: set[tuple[str, str]] = set()
     for ref in seeds:
         print(f"  {ref.label}: loading {ref.bnet_path.name} …", flush=True)
-        bn = BooleanNetwork.from_file(str(ref.bnet_path))
-        metrics = edge_metrics_for_network(bn)
+        metrics = edge_metrics_from_bnet(ref.bnet_path)
         per_seed[ref.seed] = metrics
         for metric_map in metrics.values():
             union.update(metric_map)
         n_wired = len(metrics["activity"])
-        print(f"    nodes={bn.Nnodes}  wired_edges={n_wired}")
+        print(f"    wired_edges={n_wired}")
     return per_seed, union
 
 

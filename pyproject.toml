@@ -25,6 +25,9 @@ notebook = [
 cubewalkers = [
     "cubewalkers @ git+https://github.com/jcrozum/cubewalkers",
 ]
+cana = [
+    "cana @ git+https://github.com/CASCI-lab/CANA.git@chores/python314",
+]
 docs = [
     "sphinx",
     "sphinx-rtd-theme",
