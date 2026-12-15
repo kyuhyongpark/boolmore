@@ -25,9 +25,14 @@ notebook = [
 cubewalkers = [
     "cubewalkers @ git+https://github.com/jcrozum/cubewalkers",
 ]
+docs = [
+    "sphinx",
+    "sphinx-rtd-theme",
+]
 
 [project.urls]
 Homepage = "https://github.com/kyuhyongpark/boolmore"
+Documentation = "https://kyuhyongpark.github.io/boolmore/"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -24,6 +24,20 @@ pip install git+https://github.com/kyuhyongpark/boolmore.git@v0.1.2
 pip install git+https://github.com/kyuhyongpark/boolmore
 ```
 
+## Docs
+
+The full documentation is published at: [kyuhyongpark.github.io/boolmore/](https://kyuhyongpark.github.io/boolmore/)
+
+To build the HTML docs locally:
+
+```bash
+pip install -e ".[docs]"
+cd docs
+make html
+```
+
+Open `docs/build/html/index.html` in a browser. On Windows, use `make.bat html` instead of `make html`.
+
 ### Optional Cython extensions
 
 Boolmore can build two optional Cython kernels (`_get_uni_rr`, `_ldoi_closure`) for faster rule rewriting and LDOI. They need **Cython** and a **C compiler** available when boolmore is installed/built.
