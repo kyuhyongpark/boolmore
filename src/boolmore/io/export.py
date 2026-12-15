@@ -31,6 +31,9 @@ def export_nav_report(
 ) -> Path:
     """Write a per-experiment NAV score CSV from an :class:`EvaluationResult`.
 
+    Fixed score columns are followed by any ``item.metadata`` keys (input
+    columns preserved at import, excluding Notes).
+
     Parameters
     ----------
     result : EvaluationResult
@@ -75,7 +78,7 @@ def export_nav_report(
                 return ""
             return ",".join(f"{n}={v}" for n, v in assignment)
 
-        rows.append({
+        row = {
             "id": item.id,
             "weight": item.weight,
             "hierarchy": item.hierarchy,
@@ -88,7 +91,10 @@ def export_nav_report(
             "predict_value": item.predict_value,
             "agreement": item.agreement,
             "score": item.score,
-        })
+        }
+        if item.metadata:
+            row.update(item.metadata)
+        rows.append(row)
     output = Path(path)
     pd.DataFrame(rows).to_csv(output, index=False)
     return output.resolve()

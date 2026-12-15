@@ -60,7 +60,7 @@ class EvaluationItemScore:
     maximal_trap_spaces : list of dict of str to int, or None
         Maximal trap spaces compatible with the phenotype (phenotype only).
     metadata : dict of str to str, or None
-        Extra experiment metadata columns (phenotype only).
+        Extra experiment metadata columns from the input data.
     """
 
     id: int

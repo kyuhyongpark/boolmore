@@ -162,6 +162,7 @@ def test_export_nav_report(tmp_path):
                 observed="A",
                 outcome="ON",
                 predict_value=1.0,
+                metadata={"Cell line": "BT474", "Provenance": "P1"},
             )
         ],
     )
@@ -186,6 +187,8 @@ def test_export_nav_report(tmp_path):
     assert rows[0]["outcome_range"] == "1.0,1.0"
     assert rows[0]["score"] == "1.0"
     assert rows[0]["weight"] == "1.0"
+    assert rows[0]["Cell line"] == "BT474"
+    assert rows[0]["Provenance"] == "P1"
     assert list(rows[0].keys()) == [
         "id",
         "weight",
@@ -199,6 +202,8 @@ def test_export_nav_report(tmp_path):
         "predict_value",
         "agreement",
         "score",
+        "Cell line",
+        "Provenance",
     ]
 
 

@@ -376,6 +376,7 @@ def test_get_NAV_scores_flat():
             observed="A",
             outcome="ON",
             weight=2.0,
+            metadata={"Cell line": "BT474"},
         ),
     ]
     predictions = {
@@ -396,6 +397,7 @@ def test_get_NAV_scores_flat():
     assert scores[0].agreement == 1.0
     assert scores[0].score == 2.0
     assert scores[0].hierarchy == 0
+    assert scores[0].metadata == {"Cell line": "BT474"}
 
 
 def test_get_NAV_scores_hierarchy_default():

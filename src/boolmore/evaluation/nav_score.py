@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from boolmore.experiment import NAVExperiment, merge_assignments
 from boolmore.evaluation.agreement import get_agreements
 from boolmore.evaluation.score import EvaluationItemScore
@@ -305,5 +307,12 @@ def get_NAV_scores(
     )
 
     if hierarchy:
-        return get_hierarchy_scores(agreements, default_sources)
-    return get_flat_scores(agreements, default_sources)
+        items = get_hierarchy_scores(agreements, default_sources)
+    else:
+        items = get_flat_scores(agreements, default_sources)
+
+    metadata_by_id = {exp.id: dict(exp.metadata) for exp in experiments}
+    return [
+        replace(item, metadata=metadata_by_id.get(item.id) or None)
+        for item in items
+    ]

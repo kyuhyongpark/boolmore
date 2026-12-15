@@ -41,6 +41,9 @@ class NAVExperiment:
         Background assignment (culture, cell line, …).
     intervention :
         Deviation from ``context`` (drug treatment / overrides).
+    metadata :
+        Extra input CSV columns not used as structured experiment fields
+        (e.g. provenance, cell line labels). The ``Notes`` column is omitted.
     fixes :
         Legacy constructor alias. When provided, sets ``context=()`` and
         ``intervention=fixes``. Do not combine with ``context`` /
@@ -58,6 +61,7 @@ class NAVExperiment:
     context: Assignment = ()
     intervention: Assignment = ()
     weight: float = 1.0
+    metadata: dict[str, str] = field(default_factory=dict)
     _fixes: Assignment = field(init=False, repr=False, compare=False)
 
     def __init__(
@@ -68,6 +72,7 @@ class NAVExperiment:
         context: Assignment = (),
         intervention: Assignment = (),
         weight: float = 1.0,
+        metadata: dict[str, str] | None = None,
         *,
         fixes: Assignment | None = None,
     ) -> None:
@@ -86,6 +91,9 @@ class NAVExperiment:
         object.__setattr__(self, "context", context_t)
         object.__setattr__(self, "intervention", intervention_t)
         object.__setattr__(self, "weight", weight)
+        object.__setattr__(
+            self, "metadata", dict(metadata) if metadata else {}
+        )
         object.__setattr__(
             self, "_fixes", merge_assignments(context_t, intervention_t)
         )

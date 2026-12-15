@@ -31,6 +31,7 @@ _DEFAULT_PROVENANCE_COL: tuple[str, ...] = ("Provenance",)
 _DEFAULT_FIXES_COLS: tuple[str, ...] = ("Source", "Perturbation", "Intervention")
 _OUTCOME_RANGE_HEADER = "Outcome range"
 _WEIGHT_MODES = frozenset({"imported", "provenance_triple"})
+_NOTES_HEADER_NORM = "notes"
 _COMPARATIVE_INVERSE: dict[str, str] = {
     "higher": "lower",
     "lower": "higher",
@@ -44,6 +45,27 @@ def _normalize_header(name: str) -> str:
     text = re.sub(r"[\s\-]+", "_", text)
     text = re.sub(r"_+", "_", text)
     return text.strip("_")
+
+
+def _is_notes_header(name: str) -> bool:
+    """True when ``name`` is the Notes column (not e.g. Culture notes)."""
+    return _normalize_header(name) == _NOTES_HEADER_NORM
+
+
+def _row_metadata(
+    headers: Sequence[str],
+    row: Sequence[str],
+    header_index: Mapping[str, int],
+    consumed: Collection[str],
+) -> dict[str, str]:
+    """Collect non-consumed, non-Notes input cells as experiment metadata."""
+    metadata: dict[str, str] = {}
+    for header in headers:
+        if header in consumed or _is_notes_header(header):
+            continue
+        idx = header_index[header]
+        metadata[header] = row[idx].strip() if idx < len(row) else ""
+    return metadata
 
 
 def _as_alias_list(value: str | Sequence[str]) -> list[str]:
@@ -310,6 +332,7 @@ def _with_weight(exp: NAVExperiment, weight: float) -> NAVExperiment:
         context=exp.context,
         intervention=exp.intervention,
         weight=weight,
+        metadata=exp.metadata,
     )
 
 
@@ -601,6 +624,10 @@ def import_NAV_exps(
     is written beside the input (always overwritten). No file is written when
     preprocessing is unnecessary, or when the input stem already ends with
     ``_preprocessed``.
+
+    Extra columns (not id / weight / observed / outcome / Outcome range /
+    fixes or context/intervention columns) are stored on each experiment as
+    ``metadata``, except the ``Notes`` column which is dropped.
     """
     if weight_mode not in _WEIGHT_MODES:
         raise ValueError(
@@ -669,6 +696,15 @@ def import_NAV_exps(
 
         header_index = {name: i for i, name in enumerate(headers)}
         existing_range_idx = _outcome_range_header_index(headers)
+        consumed_headers: set[str] = {
+            id_header,
+            weight_header,
+            observed_header,
+            outcome_header,
+            *rewrite_headers,
+        }
+        if existing_range_idx is not None:
+            consumed_headers.add(headers[existing_range_idx])
 
         raw_rows: list[list[str]] = []
         outcome_range_strings: list[str] = []
@@ -703,6 +739,9 @@ def import_NAV_exps(
             weight = float(cell(weight_header))
             if provenance_header is not None:
                 provenances.append(cell(provenance_header))
+            metadata = _row_metadata(
+                headers, row, header_index, consumed_headers
+            )
 
             if split_mode:
                 context = _merge_fixes(
@@ -728,6 +767,7 @@ def import_NAV_exps(
                     context=context,
                     intervention=intervention,
                     weight=weight,
+                    metadata=metadata,
                 )
             else:
                 fixes_cells = [cell(h) for h in rewrite_headers]
@@ -749,6 +789,7 @@ def import_NAV_exps(
                     observed=observed,
                     outcome=outcome,
                     weight=weight,
+                    metadata=metadata,
                 )
 
             max_level: int | None = None

@@ -380,6 +380,32 @@ def test_context_intervention_split_and_override(tmp_path: Path):
     assert exps[0].fixes == (("A", 1), ("B", 1), ("C", 1))
 
 
+def test_import_keeps_metadata_except_notes(tmp_path: Path):
+    csv_path = _write(
+        tmp_path / "data.csv",
+        "ID,Score,Culture Signals,Drug treatment/intervention,"
+        "Observed node,Value,Cell line,Culture notes,Provenance,Notes\n"
+        "1,1.0,EGF=1,Erlotinib=1,AKT,1,BT474,full,P1,long free text\n",
+    )
+
+    exps = import_NAV_exps(
+        csv_path,
+        id_col="ID",
+        weight_col="Score",
+        observed_col="Observed node",
+        outcome_col="Value",
+        context_cols=("Culture Signals",),
+        intervention_cols=("Drug treatment/intervention",),
+    )
+
+    assert exps[0].metadata == {
+        "Cell line": "BT474",
+        "Culture notes": "full",
+        "Provenance": "P1",
+    }
+    assert "Notes" not in exps[0].metadata
+
+
 def test_context_strips_observed_node(tmp_path: Path):
     csv_path = _write(
         tmp_path / "data.csv",
