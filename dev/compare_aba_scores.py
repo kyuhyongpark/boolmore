@@ -47,6 +47,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from boolmore.backends.cubewalkers import (
+    bnet_rules_for_cubewalkers,
+    make_model_namer,
+    remap_clamps,
+    remap_nav_names,
+    require_cubewalkers,
+    rewrite_bnet_rules_for_cubewalkers,
+    simulate_mean_nav,
+)
 from boolmore.evaluation.nav_score import get_NAV_scores
 from boolmore.evaluation.score import get_model_score
 from boolmore.inference.asp_backend import ensure_asp_backend
@@ -59,16 +68,6 @@ from boolmore.io.paths import project_root
 _DEV = Path(__file__).resolve().parent
 if str(_DEV) not in sys.path:
     sys.path.insert(0, str(_DEV))
-
-from cw_helpers import (
-    bnet_rules_for_cubewalkers,
-    make_model_namer,
-    remap_clamps,
-    remap_nav_names,
-    require_cubewalkers,
-    rewrite_bnet_rules_for_cubewalkers,
-    simulate_mean_nav,
-)
 from nav_helpers import to_nav_predictions
 
 # %% [markdown]

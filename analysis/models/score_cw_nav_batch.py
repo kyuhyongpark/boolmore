@@ -47,6 +47,16 @@ import matplotlib.pyplot as plt
 from pyboolnet.file_exchange import primes2bnet
 from pyboolnet.prime_implicants import find_constants
 
+from boolmore.backends.cubewalkers import (
+    DEFAULT_THREADS_PER_BLOCK,
+    bnet_rules_for_cubewalkers,
+    make_model_namer,
+    remap_clamps,
+    remap_nav_names,
+    require_cubewalkers,
+    rewrite_bnet_rules_for_cubewalkers,
+    simulate_mean_nav,
+)
 from boolmore.boolean_functions import assignment_to_dict
 from boolmore.evaluation.score import format_score, get_model_score
 from boolmore.inference.asp_backend import ensure_asp_backend
@@ -58,21 +68,6 @@ from boolmore.io.nav import _merge_fixes
 from boolmore.io.paths import project_root
 from boolmore.run_setup import build_evaluator
 from boolmore.types import Assignment
-
-# ``cw_helpers`` lives under ``boolmore/dev/`` (not an installed package).
-_DEV = Path(__file__).resolve().parents[2] / "dev"
-if str(_DEV) not in sys.path:
-    sys.path.insert(0, str(_DEV))
-from cw_helpers import (  # noqa: E402
-    DEFAULT_THREADS_PER_BLOCK,
-    bnet_rules_for_cubewalkers,
-    make_model_namer,
-    remap_clamps,
-    remap_nav_names,
-    require_cubewalkers,
-    rewrite_bnet_rules_for_cubewalkers,
-    simulate_mean_nav,
-)
 
 # --- edit these to analyze a different batch ---
 RUN_DIR = "case_study/breast_cancer/runs/20261209T213513Z"

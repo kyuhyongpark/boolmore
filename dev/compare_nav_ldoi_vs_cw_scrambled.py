@@ -30,7 +30,7 @@
 #    `pip install git+https://github.com/jcrozum/cubewalkers`
 #
 # This notebook **fails fast** if CuPy / cubewalkers / a CUDA device is missing
-# (see ``cw_helpers.require_cubewalkers``).
+# (see ``boolmore.backends.cubewalkers.require_cubewalkers``).
 
 # %%
 from __future__ import annotations
@@ -62,12 +62,7 @@ from boolmore.io.nav import import_NAV_exps
 from boolmore.io.paths import project_root
 from boolmore.types import Assignment
 
-# Sibling helpers are not on the editable install; keep ``dev/`` importable.
-_DEV = Path(__file__).resolve().parent
-if str(_DEV) not in sys.path:
-    sys.path.insert(0, str(_DEV))
-
-from cw_helpers import (
+from boolmore.backends.cubewalkers import (
     DEFAULT_BOOT_CHUNK,
     DEFAULT_N_BOOT,
     DEFAULT_THREADS_PER_BLOCK,
@@ -77,6 +72,11 @@ from cw_helpers import (
     require_cubewalkers,
     simulate_walker_nav,
 )
+
+# Sibling helpers are not on the editable install; keep ``dev/`` importable.
+_DEV = Path(__file__).resolve().parent
+if str(_DEV) not in sys.path:
+    sys.path.insert(0, str(_DEV))
 from nav_helpers import (
     Tee,
     analyze_fixes,

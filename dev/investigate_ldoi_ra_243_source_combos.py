@@ -16,7 +16,7 @@
 # 9. Combo-equal plots: mean |Δ| per source combo (avoids overweighting combos
 #    with more unfixed nodes in the node-pooled unfixed ECDFs / boxes)
 #
-# Cubewalkers requires CUDA + CuPy in WSL2 (see ``cw_helpers.require_cubewalkers``).
+# Cubewalkers requires CUDA + CuPy in WSL2 (see ``boolmore.backends.cubewalkers``).
 # ``SMOKE=1`` uses a tiny horizon / fewer combos for an end-to-end check.
 #
 # Sibling of ``investigate_ldoi_vs_ldoi_enhanced.py`` (breast-cancer single seed).
@@ -53,16 +53,16 @@ from boolmore.io.bnet_primes import bnet_text_to_primes
 from boolmore.io.load import load_primes
 from boolmore.io.paths import project_root
 
-_DEV = Path(__file__).resolve().parent
-if str(_DEV) not in sys.path:
-    sys.path.insert(0, str(_DEV))
-
-from cw_helpers import (
+from boolmore.backends.cubewalkers import (
     DEFAULT_THREADS_PER_BLOCK,
     bnet_rules_for_cubewalkers,
     require_cubewalkers,
     simulate_mean_nav,
 )
+
+_DEV = Path(__file__).resolve().parent
+if str(_DEV) not in sys.path:
+    sys.path.insert(0, str(_DEV))
 from nav_helpers import (
     Tee,
     decode_source_index,

@@ -45,13 +45,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from boolmore.io.paths import project_root
-
-_DEV = Path(__file__).resolve().parent
-if str(_DEV) not in sys.path:
-    sys.path.insert(0, str(_DEV))
-
-from cw_helpers import (
+from boolmore.backends.cubewalkers import (
     bnet_rules_for_cubewalkers,
     bootstrap_se,
     diff_from_boot,
@@ -61,6 +55,7 @@ from cw_helpers import (
     require_cubewalkers,
     simulate_walker_nav,
 )
+from boolmore.io.paths import project_root
 
 
 class Tee:

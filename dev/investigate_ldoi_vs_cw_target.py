@@ -9,7 +9,7 @@
 # 4. Pick a target entity (default Proliferation), plot its free-ancestor cone
 # 5. For each ancestor ∈{0,1}: self-sustaining check + whether the target is fixed
 #
-# Cubewalkers requires CUDA + CuPy in WSL2 (see ``cw_helpers.require_cubewalkers``).
+# Cubewalkers requires CUDA + CuPy in WSL2 (see ``boolmore.backends.cubewalkers``).
 # ``SMOKE=1`` uses a tiny horizon so the notebook can be checked end-to-end.
 #
 # Split from ``investigate_ldoi_vs_cw_ancestors.py`` (Parts 1–2). Overall
@@ -44,17 +44,17 @@ from boolmore.inference.prediction import _nav_from_ldoi
 from boolmore.io.load import load_primes
 from boolmore.io.paths import project_root
 
-_DEV = Path(__file__).resolve().parent
-if str(_DEV) not in sys.path:
-    sys.path.insert(0, str(_DEV))
-
-from cw_helpers import (
+from boolmore.backends.cubewalkers import (
     DEFAULT_THREADS_PER_BLOCK,
     align_walker_nav,
     bnet_rules_for_cubewalkers,
     require_cubewalkers,
     simulate_walker_nav,
 )
+
+_DEV = Path(__file__).resolve().parent
+if str(_DEV) not in sys.path:
+    sys.path.insert(0, str(_DEV))
 from nav_helpers import Tee, discover_full_entities, entity_nav_dict
 
 # %% [markdown]

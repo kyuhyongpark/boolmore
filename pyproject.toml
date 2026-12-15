@@ -22,6 +22,9 @@ test = [
 notebook = [
     "ipykernel",
 ]
+cubewalkers = [
+    "cubewalkers @ git+https://github.com/jcrozum/cubewalkers",
+]
 
 [project.urls]
 Homepage = "https://github.com/kyuhyongpark/boolmore"

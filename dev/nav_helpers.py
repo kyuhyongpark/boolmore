@@ -1,7 +1,8 @@
 """Reusable NAV-comparison helpers for ``dev/`` notebooks and percent-scripts.
 
 Shared by source-sampling / accuracy notebooks (not cubewalkers — see
-``cw_helpers``). Not part of the installed ``boolmore`` package. Import via::
+``boolmore.backends.cubewalkers``). Not part of the installed ``boolmore``
+package. Import via::
 
     from nav_helpers import analyze_fixes, nav_from_sampled_sources, ...
 
