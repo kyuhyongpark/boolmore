@@ -15,7 +15,8 @@ set four ways:
 Compares method 3 against 1, 2, and LDOI.
 
 Writes under ``analysis/models/logs/score_cw_nav_batch/<batch_run_id>/``
-(time-tagged): console log, comparison CSV, and a 3-panel scatter.
+(time-tagged): console log, comparison CSV, and a 2×3 scatter (whole +
+partial pct; cw3 vs cw1 / cw2 / LDOI).
 
 Edit the knobs below, then::
 
@@ -602,9 +603,45 @@ def predict_cw3(
     return out
 
 
-def _score_predictions(evaluator, predictions: dict[Assignment, NAVPrediction]) -> tuple[float, float]:
+def _score_predictions(
+    evaluator, predictions: dict[Assignment, NAVPrediction]
+) -> tuple[float, float, float | None, float | None]:
+    """Return ``(max_score, score, partial_max, partial_score)``.
+
+    Partial scores use ``evaluator.partial_evaluator`` when multi-objective is
+    configured; otherwise both partial fields are ``None``.
+    """
     item_scores = evaluator.score_fn(evaluator.experiments, predictions)
-    return get_model_score(item_scores)
+    max_score, score = get_model_score(item_scores)
+    partial_max: float | None = None
+    partial_score: float | None = None
+    partial_ev = getattr(evaluator, "partial_evaluator", None)
+    if partial_ev is not None:
+        p_items = partial_ev.score_fn(partial_ev.experiments, predictions)
+        partial_max, partial_score = get_model_score(p_items)
+    return max_score, score, partial_max, partial_score
+
+
+def _format_method_score(
+    score: float,
+    max_score: float,
+    partial_score: float | None,
+    partial_max: float | None,
+    *,
+    elapsed_s: float,
+) -> str:
+    """Match ``format_score`` style, with wall time."""
+    text = (
+        f"score: {round(score, 2)} / {max_score} "
+        f"({_pct(score, max_score):.1f}%)"
+    )
+    if partial_score is not None and partial_max is not None:
+        text += (
+            f"; partial: {round(partial_score, 2)} / {partial_max} "
+            f"({_pct(partial_score, partial_max):.1f}%)"
+        )
+    text += f"  ({elapsed_s:.2f}s)"
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -613,24 +650,52 @@ def _score_predictions(evaluator, predictions: dict[Assignment, NAVPrediction]) 
 
 
 def _write_scatter(path: Path, rows: Sequence[dict], run_name: str) -> Path:
-    panels = [
+    """2×3 scatter: whole (top) and partial (bottom) pct, cw3 vs cw1/cw2/LDOI."""
+    whole_panels = [
         ("pct_cw1", "cw1 (clamped)"),
         ("pct_cw2", "cw2 (LDOI+Primer-B)"),
         ("pct_ldoi", "LDOI"),
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.2), squeeze=False)
-    y = [float(r["pct_cw3"]) for r in rows]
-    for ax, (x_key, label) in zip(axes[0], panels):
+    partial_panels = [
+        ("pct_partial_cw1", "cw1 partial"),
+        ("pct_partial_cw2", "cw2 partial"),
+        ("pct_partial_ldoi", "LDOI partial"),
+    ]
+    fig, axes = plt.subplots(2, 3, figsize=(12.6, 8.4), squeeze=False)
+    lims = [0.0, 100.0]
+
+    def _panel(ax, x_key: str, y_key: str, xlabel: str, ylabel: str, title: str) -> None:
         x = [float(r[x_key]) for r in rows]
-        ax.scatter(x, y, s=36, c="#1f4e79", zorder=3, edgecolors="#333333", linewidths=0.4)
-        lims = [0.0, 100.0]
+        y = [float(r[y_key]) for r in rows]
+        ax.scatter(
+            x, y, s=36, c="#1f4e79", zorder=3, edgecolors="#333333", linewidths=0.4
+        )
         ax.plot(lims, lims, color="0.6", lw=1, ls="--", zorder=2)
         ax.set_xlim(lims)
         ax.set_ylim(lims)
         ax.set_aspect("equal", adjustable="box")
-        ax.set_xlabel(f"{label} pct")
-        ax.set_ylabel("cw3 (delayed-drug) pct")
-        ax.set_title(f"cw3 vs {label}")
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
+        ax.set_title(title)
+
+    for ax, (x_key, label) in zip(axes[0], whole_panels):
+        _panel(
+            ax,
+            x_key,
+            "pct_cw3",
+            f"{label} pct",
+            "cw3 (delayed-drug) pct",
+            f"cw3 vs {label}",
+        )
+    for ax, (x_key, label) in zip(axes[1], partial_panels):
+        _panel(
+            ax,
+            x_key,
+            "pct_partial_cw3",
+            f"{label} pct",
+            "cw3 partial pct",
+            f"cw3 vs {label}",
+        )
     fig.suptitle(
         f"CW NAV methods — {run_name}  (n_seeds={len(rows)})",
         fontsize=12,
@@ -763,12 +828,9 @@ def main() -> None:
             next_name=next_name,
             shared_model=shared_cw,
         )
-        max1, score1 = _score_predictions(evaluator, pred1)
+        max1, score1, pmax1, pscore1 = _score_predictions(evaluator, pred1)
         t_cw1 = perf_counter() - t0
-        print(
-            f"  cw1:  score: {round(score1, 2)} / {max1} "
-            f"({_pct(score1, max1):.1f}%)  ({t_cw1:.2f}s)"
-        )
+        print(f"  cw1:  {_format_method_score(score1, max1, pscore1, pmax1, elapsed_s=t_cw1)}")
 
         # --- CW2 ---
         t0 = perf_counter()
@@ -782,12 +844,9 @@ def main() -> None:
             set_update_prob=SET_UPDATE_PROB,
             next_name=next_name,
         )
-        max2, score2 = _score_predictions(evaluator, pred2)
+        max2, score2, pmax2, pscore2 = _score_predictions(evaluator, pred2)
         t_cw2 = perf_counter() - t0
-        print(
-            f"  cw2:  score: {round(score2, 2)} / {max2} "
-            f"({_pct(score2, max2):.1f}%)  ({t_cw2:.2f}s)"
-        )
+        print(f"  cw2:  {_format_method_score(score2, max2, pscore2, pmax2, elapsed_s=t_cw2)}")
 
         # --- CW3 (reference) ---
         t0 = perf_counter()
@@ -805,17 +864,25 @@ def main() -> None:
             next_name=next_name,
             shared_model=shared_cw,
         )
-        max3, score3 = _score_predictions(evaluator, pred3)
+        max3, score3, pmax3, pscore3 = _score_predictions(evaluator, pred3)
         t_cw3 = perf_counter() - t0
-        print(
-            f"  cw3:  score: {round(score3, 2)} / {max3} "
-            f"({_pct(score3, max3):.1f}%)  ({t_cw3:.2f}s)"
-        )
+        print(f"  cw3:  {_format_method_score(score3, max3, pscore3, pmax3, elapsed_s=t_cw3)}")
 
         pct1 = _pct(score1, max1)
         pct2 = _pct(score2, max2)
         pct3 = _pct(score3, max3)
         pct_ldoi = _pct(ldoi_result.score, ldoi_result.max_score)
+        # Partial may be absent if multi_objective is not configured.
+        p_ldoi = ldoi_result.partial_score
+        pmax_ldoi = ldoi_result.partial_max_score
+        pct_p1 = _pct(pscore1, pmax1) if pscore1 is not None and pmax1 else float("nan")
+        pct_p2 = _pct(pscore2, pmax2) if pscore2 is not None and pmax2 else float("nan")
+        pct_p3 = _pct(pscore3, pmax3) if pscore3 is not None and pmax3 else float("nan")
+        pct_p_ldoi = (
+            _pct(p_ldoi, pmax_ldoi)
+            if p_ldoi is not None and pmax_ldoi
+            else float("nan")
+        )
         rows.append(
             {
                 "seed": seed,
@@ -831,6 +898,15 @@ def main() -> None:
                 "pct_cw2": pct2,
                 "pct_cw3": pct3,
                 "pct_ldoi": pct_ldoi,
+                "partial_max": pmax3 if pmax3 is not None else "",
+                "partial_cw1": pscore1 if pscore1 is not None else "",
+                "partial_cw2": pscore2 if pscore2 is not None else "",
+                "partial_cw3": pscore3 if pscore3 is not None else "",
+                "partial_ldoi": p_ldoi if p_ldoi is not None else "",
+                "pct_partial_cw1": pct_p1,
+                "pct_partial_cw2": pct_p2,
+                "pct_partial_cw3": pct_p3,
+                "pct_partial_ldoi": pct_p_ldoi,
                 "d3_1": score3 - score1,
                 "d3_2": score3 - score2,
                 "d3_ldoi": score3 - ldoi_result.score,
@@ -864,6 +940,15 @@ def main() -> None:
         "pct_cw2",
         "pct_cw3",
         "pct_ldoi",
+        "partial_max",
+        "partial_cw1",
+        "partial_cw2",
+        "partial_cw3",
+        "partial_ldoi",
+        "pct_partial_cw1",
+        "pct_partial_cw2",
+        "pct_partial_cw3",
+        "pct_partial_ldoi",
         "d3_1",
         "d3_2",
         "d3_ldoi",
