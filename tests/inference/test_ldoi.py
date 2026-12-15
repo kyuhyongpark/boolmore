@@ -1,6 +1,5 @@
 import random
 import unittest
-from pathlib import Path
 
 from pyboolnet.external.bnet2primes import bnet_text2primes
 
@@ -17,6 +16,7 @@ from boolmore.inference.ldoi import (
 )
 from boolmore.io.load import load_primes
 from boolmore.io.nav import import_NAV_exps
+from boolmore.io.paths import project_root
 from boolmore.types import Assignment
 
 
@@ -289,7 +289,7 @@ class TestLdoiClosureEquivalence(unittest.TestCase):
                     _assert_fast_equals_scan(self, primes, seed)
 
     def test_cad_interventions_fast_equals_scan(self):
-        repo = Path(__file__).resolve().parents[1]
+        repo = project_root()
         bnet = repo / "demo" / "CAD.bnet"
         data = repo / "demo" / "CAD_data.csv"
         if not bnet.is_file() or not data.is_file():

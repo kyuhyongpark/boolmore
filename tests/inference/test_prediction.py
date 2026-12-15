@@ -24,9 +24,10 @@ from boolmore.inference.prediction import (
 )
 from boolmore.io.load import load_primes
 from boolmore.io.nav import import_NAV_exps
+from boolmore.io.paths import project_root
 
-DEMO_DIR = Path(__file__).resolve().parents[1] / "demo"
-GOLDEN_PATH = Path(__file__).resolve().parent / "data" / "cad_nav_predictions.json"
+DEMO_DIR = project_root() / "demo"
+GOLDEN_PATH = Path(__file__).resolve().parents[1] / "data" / "cad_nav_predictions.json"
 
 
 class TestFixConstants(unittest.TestCase):

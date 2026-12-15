@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
+from boolmore.io.paths import project_root
 from boolmore.runtime_info import (
     SCHEMA_VERSION,
     collect_environment,
@@ -16,7 +17,7 @@ from boolmore.runtime_info import (
 
 
 def test_collect_git_info_keys(tmp_path: Path):
-    info = collect_git_info(Path(__file__).resolve().parents[1])
+    info = collect_git_info(project_root())
     assert set(info) >= {
         "commit",
         "commit_short",
