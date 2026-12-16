@@ -1,0 +1,102 @@
+run_dir: /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261205T002101Z
+data:    /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261205T002101Z/data.csv
+log:     /home/troonmel/Boolmore/boolmore/analysis/models/logs/analyze_score_batch/20261205T002101Z/analyze_score_batch_20261216T132747Z.log
+min_n=10  top=all
+seeds with scores: 30
+loading per-seed group agreements …
+  seed_000: overall agree=0.625  rows=854  file=seed_000_9004_gen101_score.csv
+  seed_001: overall agree=0.645  rows=854  file=seed_001_9717_gen118_score.csv
+  seed_002: overall agree=0.611  rows=854  file=seed_002_9981_gen118_score.csv
+  seed_003: overall agree=0.622  rows=854  file=seed_003_9948_gen112_score.csv
+  seed_004: overall agree=0.604  rows=854  file=seed_004_9901_gen95_score.csv
+  seed_005: overall agree=0.665  rows=854  file=seed_005_9908_gen116_score.csv
+  seed_006: overall agree=0.649  rows=854  file=seed_006_9916_gen117_score.csv
+  seed_007: overall agree=0.664  rows=854  file=seed_007_9601_gen102_score.csv
+  seed_008: overall agree=0.620  rows=854  file=seed_008_9609_gen113_score.csv
+  seed_009: overall agree=0.587  rows=854  file=seed_009_9965_gen113_score.csv
+  seed_010: overall agree=0.634  rows=854  file=seed_010_9918_gen105_score.csv
+  seed_011: overall agree=0.624  rows=854  file=seed_011_9705_gen116_score.csv
+  seed_012: overall agree=0.665  rows=854  file=seed_012_9916_gen111_score.csv
+  seed_013: overall agree=0.582  rows=854  file=seed_013_9717_gen112_score.csv
+  seed_014: overall agree=0.631  rows=854  file=seed_014_9816_gen113_score.csv
+  seed_015: overall agree=0.640  rows=854  file=seed_015_9920_gen103_score.csv
+  seed_016: overall agree=0.610  rows=854  file=seed_016_9909_gen122_score.csv
+  seed_017: overall agree=0.635  rows=854  file=seed_017_9907_gen120_score.csv
+  seed_018: overall agree=0.610  rows=854  file=seed_018_9718_gen102_score.csv
+  seed_019: overall agree=0.575  rows=854  file=seed_019_9209_gen107_score.csv
+  seed_020: overall agree=0.645  rows=854  file=seed_020_9404_gen109_score.csv
+  seed_021: overall agree=0.615  rows=854  file=seed_021_9948_gen117_score.csv
+  seed_022: overall agree=0.613  rows=854  file=seed_022_9923_gen97_score.csv
+  seed_023: overall agree=0.619  rows=854  file=seed_023_9907_gen111_score.csv
+  seed_024: overall agree=0.648  rows=854  file=seed_024_9403_gen114_score.csv
+  seed_025: overall agree=0.624  rows=854  file=seed_025_9914_gen126_score.csv
+  seed_026: overall agree=0.614  rows=854  file=seed_026_9808_gen114_score.csv
+  seed_027: overall agree=0.636  rows=854  file=seed_027_8517_gen96_score.csv
+  seed_028: overall agree=0.642  rows=854  file=seed_028_9917_gen119_score.csv
+  seed_029: overall agree=0.624  rows=854  file=seed_029_9904_gen109_score.csv
+
+per-seed overall agreement: median=0.624  mean=0.626  σ=0.022
+
+=== by observed node (ordered by σ across seeds) ===
+σ = stdev of mean agreement across seeds
+group                            n seeds  median    mean       σ
+----------------------------------------------------------------
+ESR1                            12    30   0.167   0.417   0.421
+MYC                             12    30   0.000   0.139   0.291
+ERtranscription                 10    30   0.600   0.655   0.242
+PIM                             12    30   0.434   0.342   0.200
+CASP3                           14    30   0.518   0.488   0.148
+FOXO3                           17    30   0.412   0.478   0.122
+pRB                             18    30   0.389   0.385   0.113
+Apoptosis                       72    30   0.593   0.561   0.110
+Proliferation                  355    30   0.626   0.618   0.051
+S6K                             59    30   0.746   0.747   0.017
+ERK_1                           51    30   0.392   0.397   0.008
+AKT                             57    30   0.825   0.826   0.004
+RPS6                            18    30   0.778   0.778   0.000
+
+=== observed: n-weighted agreement signature correlation across seeds ===
+pairwise r: median=0.544  mean=0.565  min=-0.161  max=0.994  (n_pairs=435, dims=13)
+
+=== by Cell line (ordered by σ across seeds) ===
+σ = stdev of mean agreement across seeds
+group                            n seeds  median    mean       σ
+----------------------------------------------------------------
+ER+HER2-                        55    30   0.657   0.633   0.090
+MCF7                           208    30   0.674   0.657   0.040
+BT474                          176    30   0.528   0.526   0.037
+T47D                           191    30   0.670   0.666   0.036
+SKBR3                           72    30   0.575   0.586   0.035
+HCC1954                        150    30   0.670   0.670   0.034
+
+=== cell_line: n-weighted agreement signature correlation across seeds ===
+pairwise r: median=0.746  mean=0.646  min=-0.354  max=0.997  (n_pairs=435, dims=6)
+
+=== by intervened node (ordered by σ across seeds) ===
+σ = stdev of mean agreement across seeds
+group                            n seeds  median    mean       σ
+----------------------------------------------------------------
+AKTinh                          17    30   0.471   0.542   0.214
+HER3_1                          13    30   0.365   0.407   0.204
+Trametinib                      21    30   0.381   0.387   0.198
+Ipatasertib                     16    30   0.812   0.778   0.124
+Fulvestrant                     43    30   0.733   0.688   0.123
+Palbociclib                     19    30   0.912   0.896   0.112
+Everolimus                      49    30   0.796   0.766   0.099
+FOXO3                           18    30   0.542   0.550   0.082
+S63845                          15    30   0.600   0.581   0.079
+Navitoclax                      16    30   0.484   0.484   0.046
+Alpelisib                      266    30   0.577   0.577   0.045
+Erlotinib                       85    30   0.476   0.476   0.028
+Trastuzumab                    110    30   0.575   0.579   0.015
+Pertuzumab                      92    30   0.500   0.501   0.012
+
+=== intervened: n-weighted agreement signature correlation across seeds ===
+pairwise r: median=0.663  mean=0.608  min=-0.247  max=0.963  (n_pairs=435, dims=14)
+
+wrote long CSV: /home/troonmel/Boolmore/boolmore/analysis/models/logs/analyze_score_batch/20261205T002101Z/agreement_long_20261216T132747Z.csv
+wrote consensus CSV: /home/troonmel/Boolmore/boolmore/analysis/models/logs/analyze_score_batch/20261205T002101Z/consensus_20261216T132747Z.csv
+wrote strip overview: /home/troonmel/Boolmore/boolmore/analysis/models/logs/analyze_score_batch/20261205T002101Z/agreement_strips_20261216T132747Z.png
+wrote heatmap overview: /home/troonmel/Boolmore/boolmore/analysis/models/logs/analyze_score_batch/20261205T002101Z/agreement_heatmaps_20261216T132747Z.png
+
+outputs in /home/troonmel/Boolmore/boolmore/analysis/models/logs/analyze_score_batch/20261205T002101Z

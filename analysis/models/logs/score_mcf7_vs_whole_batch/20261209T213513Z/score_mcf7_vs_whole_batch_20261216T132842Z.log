@@ -1,0 +1,654 @@
+run_dir: /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z
+config:  /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/config.json
+data:    /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/data.csv
+log:     /home/troonmel/Boolmore/boolmore/analysis/models/logs/score_mcf7_vs_whole_batch/20261209T213513Z/score_mcf7_vs_whole_batch_20261216T132842Z.log
+group:   Cell line
+line:    MCF7
+models:  154  (base=1, starts=20, seeds=133)
+building full evaluator …
+Loading base model from /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/base.pkl
+Base model loaded.
+Loading experimental data from /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/data.csv
+Experimental data loaded.
+experiments: 854
+total weight: 667.0
+distinct interventions: 215
+outcomes: {'1.0': 148, '0.0': 96, '0.1': 1, '0.25': 4, '0.5': 2, '0.75': 1, '0.8': 2, '0.2': 1, '0.6': 1, '0.02': 3, '0.04': 2, '0.32': 1, '0.06': 1, '0.28': 1}
+comparative outcomes: 590
+
+multi_objective: Cell line='MCF7' (199 experiments, weight 158.0)
+
+building MCF7 evaluator …
+cross-Cell line comparative ids dropped: 38
+  ids: [1093, 1094, 1095, 1096, 1097, 1098, 2142, 2143, 2144, 2145, 2146, 2147, 2148, 2149, 2150, 2151, 2152, 2153, 2154, 2155, 2156, 2157, 2158, 2159, 5063, 5064, 5065, 5066, 5067, 5068, 5069, 5070, 5071, 5072, 5073, 5074, 5075, 5076]
+  MCF7: candidates→kept 208→199  reweighted max_score=158
+
+=== [1/154] base seed=—  base.pkl ===
+  whole: score: 133.45 / 667.0 (20.0%); partial: 36.83 / 158.0 (23.3%)  (0.09s)
+  MCF7: score: 36.83 / 158.0 (23.3%)  n=199  (0.02s)
+
+=== [2/154] start seed=—  00.pkl ===
+  whole: score: 447.08 / 667.0 (67.0%); partial: 117.31 / 158.0 (74.2%)  (0.09s)
+  MCF7: score: 117.31 / 158.0 (74.2%)  n=199  (0.02s)
+
+=== [3/154] start seed=—  01.pkl ===
+  whole: score: 442.35 / 667.0 (66.3%); partial: 112.61 / 158.0 (71.3%)  (0.05s)
+  MCF7: score: 112.61 / 158.0 (71.3%)  n=199  (0.02s)
+
+=== [4/154] start seed=—  02.pkl ===
+  whole: score: 441.86 / 667.0 (66.2%); partial: 116.74 / 158.0 (73.9%)  (0.06s)
+  MCF7: score: 116.74 / 158.0 (73.9%)  n=199  (0.02s)
+
+=== [5/154] start seed=—  03.pkl ===
+  whole: score: 436.76 / 667.0 (65.5%); partial: 116.96 / 158.0 (74.0%)  (0.05s)
+  MCF7: score: 116.96 / 158.0 (74.0%)  n=199  (0.01s)
+
+=== [6/154] start seed=—  04.pkl ===
+  whole: score: 434.07 / 667.0 (65.1%); partial: 115.51 / 158.0 (73.1%)  (0.05s)
+  MCF7: score: 115.51 / 158.0 (73.1%)  n=199  (0.02s)
+
+=== [7/154] start seed=—  05.pkl ===
+  whole: score: 431.31 / 667.0 (64.7%); partial: 112.54 / 158.0 (71.2%)  (0.06s)
+  MCF7: score: 112.54 / 158.0 (71.2%)  n=199  (0.02s)
+
+=== [8/154] start seed=—  06.pkl ===
+  whole: score: 431.04 / 667.0 (64.6%); partial: 115.98 / 158.0 (73.4%)  (0.06s)
+  MCF7: score: 115.98 / 158.0 (73.4%)  n=199  (0.02s)
+
+=== [9/154] start seed=—  07.pkl ===
+  whole: score: 429.44 / 667.0 (64.4%); partial: 114.06 / 158.0 (72.2%)  (0.05s)
+  MCF7: score: 114.06 / 158.0 (72.2%)  n=199  (0.02s)
+
+=== [10/154] start seed=—  08.pkl ===
+  whole: score: 428.69 / 667.0 (64.3%); partial: 112.67 / 158.0 (71.3%)  (0.05s)
+  MCF7: score: 112.67 / 158.0 (71.3%)  n=199  (0.02s)
+
+=== [11/154] start seed=—  09.pkl ===
+  whole: score: 427.35 / 667.0 (64.1%); partial: 116.19 / 158.0 (73.5%)  (0.06s)
+  MCF7: score: 116.19 / 158.0 (73.5%)  n=199  (0.02s)
+
+=== [12/154] start seed=—  10.pkl ===
+  whole: score: 426.24 / 667.0 (63.9%); partial: 113.36 / 158.0 (71.7%)  (0.05s)
+  MCF7: score: 113.36 / 158.0 (71.7%)  n=199  (0.02s)
+
+=== [13/154] start seed=—  11.pkl ===
+  whole: score: 424.94 / 667.0 (63.7%); partial: 111.23 / 158.0 (70.4%)  (0.06s)
+  MCF7: score: 111.23 / 158.0 (70.4%)  n=199  (0.02s)
+
+=== [14/154] start seed=—  12.pkl ===
+  whole: score: 424.83 / 667.0 (63.7%); partial: 114.51 / 158.0 (72.5%)  (0.06s)
+  MCF7: score: 114.51 / 158.0 (72.5%)  n=199  (0.02s)
+
+=== [15/154] start seed=—  13.pkl ===
+  whole: score: 423.16 / 667.0 (63.4%); partial: 116.44 / 158.0 (73.7%)  (0.06s)
+  MCF7: score: 116.44 / 158.0 (73.7%)  n=199  (0.01s)
+
+=== [16/154] start seed=—  14.pkl ===
+  whole: score: 421.04 / 667.0 (63.1%); partial: 108.03 / 158.0 (68.4%)  (0.06s)
+  MCF7: score: 108.03 / 158.0 (68.4%)  n=199  (0.02s)
+
+=== [17/154] start seed=—  15.pkl ===
+  whole: score: 419.49 / 667.0 (62.9%); partial: 104.28 / 158.0 (66.0%)  (0.05s)
+  MCF7: score: 104.28 / 158.0 (66.0%)  n=199  (0.02s)
+
+=== [18/154] start seed=—  16.pkl ===
+  whole: score: 418.58 / 667.0 (62.8%); partial: 108.46 / 158.0 (68.6%)  (0.06s)
+  MCF7: score: 108.46 / 158.0 (68.6%)  n=199  (0.02s)
+
+=== [19/154] start seed=—  17.pkl ===
+  whole: score: 417.02 / 667.0 (62.5%); partial: 116.94 / 158.0 (74.0%)  (0.05s)
+  MCF7: score: 116.94 / 158.0 (74.0%)  n=199  (0.02s)
+
+=== [20/154] start seed=—  18.pkl ===
+  whole: score: 416.65 / 667.0 (62.5%); partial: 110.5 / 158.0 (69.9%)  (0.06s)
+  MCF7: score: 110.5 / 158.0 (69.9%)  n=199  (0.02s)
+
+=== [21/154] start seed=—  19.pkl ===
+  whole: score: 414.59 / 667.0 (62.2%); partial: 107.74 / 158.0 (68.2%)  (0.06s)
+  MCF7: score: 107.74 / 158.0 (68.2%)  n=199  (0.02s)
+
+=== [22/154] seed seed=000  seed_000_8129_gen51.pkl ===
+  whole: score: 445.0 / 667.0 (66.7%); partial: 124.34 / 158.0 (78.7%)  (0.05s)
+  MCF7: score: 124.34 / 158.0 (78.7%)  n=199  (0.03s)
+
+=== [23/154] seed seed=000  seed_000_9326_gen54.pkl ===
+  whole: score: 441.75 / 667.0 (66.2%); partial: 125.09 / 158.0 (79.2%)  (0.05s)
+  MCF7: score: 125.09 / 158.0 (79.2%)  n=199  (0.02s)
+
+=== [24/154] seed seed=000  seed_000_9720_gen44.pkl ===
+  whole: score: 446.42 / 667.0 (66.9%); partial: 122.46 / 158.0 (77.5%)  (0.05s)
+  MCF7: score: 122.46 / 158.0 (77.5%)  n=199  (0.02s)
+
+=== [25/154] seed seed=000  seed_000_9725_gen29.pkl ===
+  whole: score: 448.18 / 667.0 (67.2%); partial: 118.81 / 158.0 (75.2%)  (0.06s)
+  MCF7: score: 118.81 / 158.0 (75.2%)  n=199  (0.02s)
+
+=== [26/154] seed seed=000  seed_000_9824_gen30.pkl ===
+  whole: score: 447.88 / 667.0 (67.1%); partial: 119.31 / 158.0 (75.5%)  (0.05s)
+  MCF7: score: 119.31 / 158.0 (75.5%)  n=199  (0.02s)
+
+=== [27/154] seed seed=000  seed_000_9932_gen30.pkl ===
+  whole: score: 449.14 / 667.0 (67.3%); partial: 118.56 / 158.0 (75.0%)  (0.05s)
+  MCF7: score: 118.56 / 158.0 (75.0%)  n=199  (0.02s)
+
+=== [28/154] seed seed=001  seed_001_8938_gen32.pkl ===
+  whole: score: 433.79 / 667.0 (65.0%); partial: 118.81 / 158.0 (75.2%)  (0.06s)
+  MCF7: score: 118.81 / 158.0 (75.2%)  n=199  (0.02s)
+
+=== [29/154] seed seed=001  seed_001_9630_gen34.pkl ===
+  whole: score: 448.29 / 667.0 (67.2%); partial: 118.31 / 158.0 (74.9%)  (0.05s)
+  MCF7: score: 118.31 / 158.0 (74.9%)  n=199  (0.02s)
+
+=== [30/154] seed seed=001  seed_001_9726_gen34.pkl ===
+  whole: score: 433.54 / 667.0 (65.0%); partial: 119.06 / 158.0 (75.4%)  (0.07s)
+  MCF7: score: 119.06 / 158.0 (75.4%)  n=199  (0.02s)
+
+=== [31/154] seed seed=001  seed_001_9835_gen36.pkl ===
+  whole: score: 442.62 / 667.0 (66.4%); partial: 118.64 / 158.0 (75.1%)  (0.06s)
+  MCF7: score: 118.64 / 158.0 (75.1%)  n=199  (0.03s)
+
+=== [32/154] seed seed=001  seed_001_9920_gen37.pkl ===
+  whole: score: 433.29 / 667.0 (65.0%); partial: 119.31 / 158.0 (75.5%)  (0.05s)
+  MCF7: score: 119.31 / 158.0 (75.5%)  n=199  (0.02s)
+
+=== [33/154] seed seed=001  seed_001_9922_gen37.pkl ===
+  whole: score: 433.41 / 667.0 (65.0%); partial: 119.18 / 158.0 (75.4%)  (0.05s)
+  MCF7: score: 119.18 / 158.0 (75.4%)  n=199  (0.02s)
+
+=== [34/154] seed seed=002  seed_002_9723_gen66.pkl ===
+  whole: score: 457.72 / 667.0 (68.6%); partial: 121.06 / 158.0 (76.6%)  (0.05s)
+  MCF7: score: 121.06 / 158.0 (76.6%)  n=199  (0.02s)
+
+=== [35/154] seed seed=002  seed_002_9737_gen66.pkl ===
+  whole: score: 417.66 / 667.0 (62.6%); partial: 122.46 / 158.0 (77.5%)  (0.05s)
+  MCF7: score: 122.46 / 158.0 (77.5%)  n=199  (0.02s)
+
+=== [36/154] seed seed=002  seed_002_9920_gen67.pkl ===
+  whole: score: 454.48 / 667.0 (68.1%); partial: 121.56 / 158.0 (76.9%)  (0.05s)
+  MCF7: score: 121.56 / 158.0 (76.9%)  n=199  (0.02s)
+
+=== [37/154] seed seed=002  seed_002_9929_gen68.pkl ===
+  whole: score: 414.89 / 667.0 (62.2%); partial: 122.71 / 158.0 (77.7%)  (0.05s)
+  MCF7: score: 122.71 / 158.0 (77.7%)  n=199  (0.02s)
+
+=== [38/154] seed seed=002  seed_002_9931_gen67.pkl ===
+  whole: score: 457.25 / 667.0 (68.6%); partial: 121.31 / 158.0 (76.8%)  (0.05s)
+  MCF7: score: 121.31 / 158.0 (76.8%)  n=199  (0.02s)
+
+=== [39/154] seed seed=003  seed_003_8421_gen60.pkl ===
+  whole: score: 448.83 / 667.0 (67.3%); partial: 119.31 / 158.0 (75.5%)  (0.05s)
+  MCF7: score: 119.31 / 158.0 (75.5%)  n=199  (0.02s)
+
+=== [40/154] seed seed=003  seed_003_9620_gen65.pkl ===
+  whole: score: 440.48 / 667.0 (66.0%); partial: 120.25 / 158.0 (76.1%)  (0.06s)
+  MCF7: score: 120.25 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [41/154] seed seed=003  seed_003_9733_gen68.pkl ===
+  whole: score: 439.79 / 667.0 (65.9%); partial: 120.29 / 158.0 (76.1%)  (0.05s)
+  MCF7: score: 120.29 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [42/154] seed seed=003  seed_003_9821_gen66.pkl ===
+  whole: score: 437.67 / 667.0 (65.6%); partial: 120.5 / 158.0 (76.3%)  (0.05s)
+  MCF7: score: 120.5 / 158.0 (76.3%)  n=199  (0.02s)
+
+=== [43/154] seed seed=003  seed_003_9832_gen65.pkl ===
+  whole: score: 450.09 / 667.0 (67.5%); partial: 119.18 / 158.0 (75.4%)  (0.05s)
+  MCF7: score: 119.18 / 158.0 (75.4%)  n=199  (0.02s)
+
+=== [44/154] seed seed=003  seed_003_9833_gen64.pkl ===
+  whole: score: 441.33 / 667.0 (66.2%); partial: 120.16 / 158.0 (76.1%)  (0.05s)
+  MCF7: score: 120.16 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [45/154] seed seed=003  seed_003_9836_gen68.pkl ===
+  whole: score: 446.56 / 667.0 (66.9%); partial: 120.04 / 158.0 (76.0%)  (0.05s)
+  MCF7: score: 120.04 / 158.0 (76.0%)  n=199  (0.02s)
+
+=== [46/154] seed seed=003  seed_003_9934_gen69.pkl ===
+  whole: score: 437.79 / 667.0 (65.6%); partial: 120.37 / 158.0 (76.2%)  (0.05s)
+  MCF7: score: 120.37 / 158.0 (76.2%)  n=199  (0.02s)
+
+=== [47/154] seed seed=003  seed_003_9938_gen66.pkl ===
+  whole: score: 447.82 / 667.0 (67.1%); partial: 119.91 / 158.0 (75.9%)  (0.05s)
+  MCF7: score: 119.91 / 158.0 (75.9%)  n=199  (0.02s)
+
+=== [48/154] seed seed=004  seed_004_9021_gen22.pkl ===
+  whole: score: 448.83 / 667.0 (67.3%); partial: 119.31 / 158.0 (75.5%)  (0.05s)
+  MCF7: score: 119.31 / 158.0 (75.5%)  n=199  (0.02s)
+
+=== [49/154] seed seed=004  seed_004_9720_gen62.pkl ===
+  whole: score: 445.22 / 667.0 (66.7%); partial: 121.59 / 158.0 (77.0%)  (0.05s)
+  MCF7: score: 121.59 / 158.0 (77.0%)  n=199  (0.02s)
+
+=== [50/154] seed seed=004  seed_004_9928_gen64.pkl ===
+  whole: score: 406.37 / 667.0 (60.9%); partial: 122.21 / 158.0 (77.3%)  (0.05s)
+  MCF7: score: 122.21 / 158.0 (77.3%)  n=199  (0.02s)
+
+=== [51/154] seed seed=004  seed_004_9996_gen64.pkl ===
+  whole: score: 448.72 / 667.0 (67.3%); partial: 121.09 / 158.0 (76.6%)  (0.05s)
+  MCF7: score: 121.09 / 158.0 (76.6%)  n=199  (0.02s)
+
+=== [52/154] seed seed=005  seed_005_9028_gen72.pkl ===
+  whole: score: 455.53 / 667.0 (68.3%); partial: 120.81 / 158.0 (76.5%)  (0.06s)
+  MCF7: score: 120.81 / 158.0 (76.5%)  n=199  (0.01s)
+
+=== [53/154] seed seed=005  seed_005_9833_gen81.pkl ===
+  whole: score: 453.27 / 667.0 (68.0%); partial: 121.54 / 158.0 (76.9%)  (0.05s)
+  MCF7: score: 121.54 / 158.0 (76.9%)  n=199  (0.02s)
+
+=== [54/154] seed seed=005  seed_005_9937_gen81.pkl ===
+  whole: score: 447.6 / 667.0 (67.1%); partial: 121.87 / 158.0 (77.1%)  (0.05s)
+  MCF7: score: 121.87 / 158.0 (77.1%)  n=199  (0.01s)
+
+=== [55/154] seed seed=006  seed_006_9520_gen65.pkl ===
+  whole: score: 451.35 / 667.0 (67.7%); partial: 120.56 / 158.0 (76.3%)  (0.08s)
+  MCF7: score: 120.56 / 158.0 (76.3%)  n=199  (0.02s)
+
+=== [56/154] seed seed=006  seed_006_9822_gen67.pkl ===
+  whole: score: 454.12 / 667.0 (68.1%); partial: 120.31 / 158.0 (76.1%)  (0.05s)
+  MCF7: score: 120.31 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [57/154] seed seed=006  seed_006_9825_gen68.pkl ===
+  whole: score: 415.09 / 667.0 (62.2%); partial: 121.46 / 158.0 (76.9%)  (0.05s)
+  MCF7: score: 121.46 / 158.0 (76.9%)  n=199  (0.02s)
+
+=== [58/154] seed seed=006  seed_006_9934_gen68.pkl ===
+  whole: score: 412.07 / 667.0 (61.8%); partial: 121.71 / 158.0 (77.0%)  (0.05s)
+  MCF7: score: 121.71 / 158.0 (77.0%)  n=199  (0.02s)
+
+=== [59/154] seed seed=007  seed_007_9020_gen18.pkl ===
+  whole: score: 448.79 / 667.0 (67.3%); partial: 118.31 / 158.0 (74.9%)  (0.06s)
+  MCF7: score: 118.31 / 158.0 (74.9%)  n=199  (0.02s)
+
+=== [60/154] seed seed=007  seed_007_9223_gen54.pkl ===
+  whole: score: 430.15 / 667.0 (64.5%); partial: 121.32 / 158.0 (76.8%)  (0.05s)
+  MCF7: score: 121.32 / 158.0 (76.8%)  n=199  (0.02s)
+
+=== [61/154] seed seed=007  seed_007_9229_gen54.pkl ===
+  whole: score: 432.42 / 667.0 (64.8%); partial: 120.59 / 158.0 (76.3%)  (0.05s)
+  MCF7: score: 120.59 / 158.0 (76.3%)  n=199  (0.02s)
+
+=== [62/154] seed seed=007  seed_007_9881_gen53.pkl ===
+  whole: score: 426.15 / 667.0 (63.9%); partial: 121.82 / 158.0 (77.1%)  (0.06s)
+  MCF7: score: 121.82 / 158.0 (77.1%)  n=199  (0.02s)
+
+=== [63/154] seed seed=007  seed_007_9933_gen18.pkl ===
+  whole: score: 434.79 / 667.0 (65.2%); partial: 118.81 / 158.0 (75.2%)  (0.05s)
+  MCF7: score: 118.81 / 158.0 (75.2%)  n=199  (0.02s)
+
+=== [64/154] seed seed=008  seed_008_9724_gen61.pkl ===
+  whole: score: 450.54 / 667.0 (67.5%); partial: 120.18 / 158.0 (76.1%)  (0.06s)
+  MCF7: score: 120.18 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [65/154] seed seed=008  seed_008_9826_gen63.pkl ===
+  whole: score: 450.04 / 667.0 (67.5%); partial: 120.31 / 158.0 (76.1%)  (0.06s)
+  MCF7: score: 120.31 / 158.0 (76.1%)  n=199  (0.01s)
+
+=== [66/154] seed seed=008  seed_008_9925_gen65.pkl ===
+  whole: score: 451.29 / 667.0 (67.7%); partial: 118.56 / 158.0 (75.0%)  (0.05s)
+  MCF7: score: 118.56 / 158.0 (75.0%)  n=199  (0.02s)
+
+=== [67/154] seed seed=009  seed_009_9226_gen65.pkl ===
+  whole: score: 450.66 / 667.0 (67.6%); partial: 120.18 / 158.0 (76.1%)  (0.06s)
+  MCF7: score: 120.18 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [68/154] seed seed=009  seed_009_9236_gen66.pkl ===
+  whole: score: 448.4 / 667.0 (67.2%); partial: 120.91 / 158.0 (76.5%)  (0.05s)
+  MCF7: score: 120.91 / 158.0 (76.5%)  n=199  (0.02s)
+
+=== [69/154] seed seed=009  seed_009_9421_gen69.pkl ===
+  whole: score: 413.58 / 667.0 (62.0%); partial: 122.41 / 158.0 (77.5%)  (0.06s)
+  MCF7: score: 122.41 / 158.0 (77.5%)  n=199  (0.02s)
+
+=== [70/154] seed seed=009  seed_009_9533_gen70.pkl ===
+  whole: score: 448.52 / 667.0 (67.2%); partial: 120.79 / 158.0 (76.4%)  (0.05s)
+  MCF7: score: 120.79 / 158.0 (76.4%)  n=199  (0.02s)
+
+=== [71/154] seed seed=009  seed_009_9626_gen71.pkl ===
+  whole: score: 450.33 / 667.0 (67.5%); partial: 120.31 / 158.0 (76.1%)  (0.05s)
+  MCF7: score: 120.31 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [72/154] seed seed=009  seed_009_9629_gen71.pkl ===
+  whole: score: 441.29 / 667.0 (66.2%); partial: 121.29 / 158.0 (76.8%)  (0.06s)
+  MCF7: score: 121.29 / 158.0 (76.8%)  n=199  (0.02s)
+
+=== [73/154] seed seed=009  seed_009_9634_gen70.pkl ===
+  whole: score: 412.18 / 667.0 (61.8%); partial: 123.39 / 158.0 (78.1%)  (0.05s)
+  MCF7: score: 123.39 / 158.0 (78.1%)  n=199  (0.02s)
+
+=== [74/154] seed seed=009  seed_009_9827_gen70.pkl ===
+  whole: score: 413.11 / 667.0 (61.9%); partial: 122.66 / 158.0 (77.6%)  (0.05s)
+  MCF7: score: 122.66 / 158.0 (77.6%)  n=199  (0.02s)
+
+=== [75/154] seed seed=009  seed_009_9828_gen71.pkl ===
+  whole: score: 412.52 / 667.0 (61.8%); partial: 123.27 / 158.0 (78.0%)  (0.05s)
+  MCF7: score: 123.27 / 158.0 (78.0%)  n=199  (0.02s)
+
+=== [76/154] seed seed=009  seed_009_9927_gen70.pkl ===
+  whole: score: 413.45 / 667.0 (62.0%); partial: 122.54 / 158.0 (77.6%)  (0.05s)
+  MCF7: score: 122.54 / 158.0 (77.6%)  n=199  (0.02s)
+
+=== [77/154] seed seed=009  seed_009_9931_gen71.pkl ===
+  whole: score: 450.79 / 667.0 (67.6%); partial: 120.06 / 158.0 (76.0%)  (0.05s)
+  MCF7: score: 120.06 / 158.0 (76.0%)  n=199  (0.02s)
+
+=== [78/154] seed seed=009  seed_009_9933_gen72.pkl ===
+  whole: score: 448.06 / 667.0 (67.2%); partial: 121.04 / 158.0 (76.6%)  (0.05s)
+  MCF7: score: 121.04 / 158.0 (76.6%)  n=199  (0.02s)
+
+=== [79/154] seed seed=009  seed_009_9936_gen72.pkl ===
+  whole: score: 412.64 / 667.0 (61.9%); partial: 123.14 / 158.0 (77.9%)  (0.05s)
+  MCF7: score: 123.14 / 158.0 (77.9%)  n=199  (0.02s)
+
+=== [80/154] seed seed=010  seed_010_9137_gen55.pkl ===
+  whole: score: 450.41 / 667.0 (67.5%); partial: 120.56 / 158.0 (76.3%)  (0.05s)
+  MCF7: score: 120.56 / 158.0 (76.3%)  n=199  (0.02s)
+
+=== [81/154] seed seed=010  seed_010_9720_gen60.pkl ===
+  whole: score: 448.94 / 667.0 (67.3%); partial: 120.64 / 158.0 (76.4%)  (0.09s)
+  MCF7: score: 120.64 / 158.0 (76.4%)  n=199  (0.02s)
+
+=== [82/154] seed seed=010  seed_010_9925_gen59.pkl ===
+  whole: score: 454.61 / 667.0 (68.2%); partial: 120.31 / 158.0 (76.1%)  (0.05s)
+  MCF7: score: 120.31 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [83/154] seed seed=010  seed_010_9936_gen61.pkl ===
+  whole: score: 455.11 / 667.0 (68.2%); partial: 119.06 / 158.0 (75.4%)  (0.05s)
+  MCF7: score: 119.06 / 158.0 (75.4%)  n=199  (0.02s)
+
+=== [84/154] seed seed=011  seed_011_9425_gen40.pkl ===
+  whole: score: 452.76 / 667.0 (67.9%); partial: 120.31 / 158.0 (76.1%)  (0.05s)
+  MCF7: score: 120.31 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [85/154] seed seed=011  seed_011_9489_gen51.pkl ===
+  whole: score: 441.32 / 667.0 (66.2%); partial: 121.59 / 158.0 (77.0%)  (0.05s)
+  MCF7: score: 121.59 / 158.0 (77.0%)  n=199  (0.02s)
+
+=== [86/154] seed seed=011  seed_011_9623_gen43.pkl ===
+  whole: score: 452.54 / 667.0 (67.8%); partial: 120.81 / 158.0 (76.5%)  (0.05s)
+  MCF7: score: 120.81 / 158.0 (76.5%)  n=199  (0.02s)
+
+=== [87/154] seed seed=011  seed_011_9933_gen43.pkl ===
+  whole: score: 450.28 / 667.0 (67.5%); partial: 121.54 / 158.0 (76.9%)  (0.05s)
+  MCF7: score: 121.54 / 158.0 (76.9%)  n=199  (0.02s)
+
+=== [88/154] seed seed=011  seed_011_9936_gen41.pkl ===
+  whole: score: 450.49 / 667.0 (67.5%); partial: 121.04 / 158.0 (76.6%)  (0.06s)
+  MCF7: score: 121.04 / 158.0 (76.6%)  n=199  (0.05s)
+
+=== [89/154] seed seed=012  seed_012_9227_gen64.pkl ===
+  whole: score: 459.8 / 667.0 (68.9%); partial: 123.86 / 158.0 (78.4%)  (0.06s)
+  MCF7: score: 123.86 / 158.0 (78.4%)  n=199  (0.02s)
+
+=== [90/154] seed seed=012  seed_012_9926_gen69.pkl ===
+  whole: score: 457.53 / 667.0 (68.6%); partial: 124.59 / 158.0 (78.9%)  (0.05s)
+  MCF7: score: 124.59 / 158.0 (78.9%)  n=199  (0.02s)
+
+=== [91/154] seed seed=013  seed_013_7725_gen53.pkl ===
+  whole: score: 447.28 / 667.0 (67.1%); partial: 120.54 / 158.0 (76.3%)  (0.06s)
+  MCF7: score: 120.54 / 158.0 (76.3%)  n=199  (0.01s)
+
+=== [92/154] seed seed=013  seed_013_7820_gen52.pkl ===
+  whole: score: 449.54 / 667.0 (67.4%); partial: 119.81 / 158.0 (75.8%)  (0.05s)
+  MCF7: score: 119.81 / 158.0 (75.8%)  n=199  (0.02s)
+
+=== [93/154] seed seed=013  seed_013_8825_gen59.pkl ===
+  whole: score: 447.77 / 667.0 (67.1%); partial: 120.41 / 158.0 (76.2%)  (0.06s)
+  MCF7: score: 120.41 / 158.0 (76.2%)  n=199  (0.02s)
+
+=== [94/154] seed seed=013  seed_013_8836_gen59.pkl ===
+  whole: score: 451.29 / 667.0 (67.7%); partial: 118.56 / 158.0 (75.0%)  (0.05s)
+  MCF7: score: 118.56 / 158.0 (75.0%)  n=199  (0.02s)
+
+=== [95/154] seed seed=013  seed_013_9027_gen60.pkl ===
+  whole: score: 450.04 / 667.0 (67.5%); partial: 119.68 / 158.0 (75.7%)  (0.05s)
+  MCF7: score: 119.68 / 158.0 (75.7%)  n=199  (0.02s)
+
+=== [96/154] seed seed=014  seed_014_7230_gen49.pkl ===
+  whole: score: 451.97 / 667.0 (67.8%); partial: 120.31 / 158.0 (76.1%)  (0.05s)
+  MCF7: score: 120.31 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [97/154] seed seed=014  seed_014_7334_gen47.pkl ===
+  whole: score: 452.51 / 667.0 (67.8%); partial: 118.56 / 158.0 (75.0%)  (0.05s)
+  MCF7: score: 118.56 / 158.0 (75.0%)  n=199  (0.02s)
+
+=== [98/154] seed seed=014  seed_014_8122_gen54.pkl ===
+  whole: score: 445.2 / 667.0 (66.7%); partial: 120.56 / 158.0 (76.3%)  (0.05s)
+  MCF7: score: 120.56 / 158.0 (76.3%)  n=199  (0.02s)
+
+=== [99/154] seed seed=015  seed_015_9730_gen66.pkl ===
+  whole: score: 435.49 / 667.0 (65.3%); partial: 130.89 / 158.0 (82.8%)  (0.05s)
+  MCF7: score: 130.89 / 158.0 (82.8%)  n=199  (0.02s)
+
+=== [100/154] seed seed=015  seed_015_9739_gen69.pkl ===
+  whole: score: 447.83 / 667.0 (67.1%); partial: 129.39 / 158.0 (81.9%)  (0.06s)
+  MCF7: score: 129.39 / 158.0 (81.9%)  n=199  (0.02s)
+
+=== [101/154] seed seed=015  seed_015_9926_gen19.pkl ===
+  whole: score: 450.37 / 667.0 (67.5%); partial: 119.21 / 158.0 (75.4%)  (0.06s)
+  MCF7: score: 119.21 / 158.0 (75.4%)  n=199  (0.02s)
+
+=== [102/154] seed seed=016  seed_016_8523_gen57.pkl ===
+  whole: score: 443.62 / 667.0 (66.5%); partial: 119.41 / 158.0 (75.6%)  (0.05s)
+  MCF7: score: 119.41 / 158.0 (75.6%)  n=199  (0.02s)
+
+=== [103/154] seed seed=016  seed_016_9338_gen61.pkl ===
+  whole: score: 412.46 / 667.0 (61.8%); partial: 122.33 / 158.0 (77.4%)  (0.06s)
+  MCF7: score: 122.33 / 158.0 (77.4%)  n=199  (0.02s)
+
+=== [104/154] seed seed=016  seed_016_9439_gen62.pkl ===
+  whole: score: 407.59 / 667.0 (61.1%); partial: 123.13 / 158.0 (77.9%)  (0.05s)
+  MCF7: score: 123.13 / 158.0 (77.9%)  n=199  (0.02s)
+
+=== [105/154] seed seed=016  seed_016_9729_gen26.pkl ===
+  whole: score: 447.33 / 667.0 (67.1%); partial: 119.31 / 158.0 (75.5%)  (0.06s)
+  MCF7: score: 119.31 / 158.0 (75.5%)  n=199  (0.02s)
+
+=== [106/154] seed seed=016  seed_016_9824_gen63.pkl ===
+  whole: score: 409.34 / 667.0 (61.4%); partial: 122.63 / 158.0 (77.6%)  (0.05s)
+  MCF7: score: 122.63 / 158.0 (77.6%)  n=199  (0.02s)
+
+=== [107/154] seed seed=016  seed_016_9930_gen63.pkl ===
+  whole: score: 413.96 / 667.0 (62.1%); partial: 121.83 / 158.0 (77.1%)  (0.05s)
+  MCF7: score: 121.83 / 158.0 (77.1%)  n=199  (0.02s)
+
+=== [108/154] seed seed=017  seed_017_9627_gen27.pkl ===
+  whole: score: 451.83 / 667.0 (67.7%); partial: 120.81 / 158.0 (76.5%)  (0.09s)
+  MCF7: score: 120.81 / 158.0 (76.5%)  n=199  (0.01s)
+
+=== [109/154] seed seed=017  seed_017_9738_gen74.pkl ===
+  whole: score: 432.9 / 667.0 (64.9%); partial: 126.18 / 158.0 (79.9%)  (0.05s)
+  MCF7: score: 126.18 / 158.0 (79.9%)  n=199  (0.02s)
+
+=== [110/154] seed seed=017  seed_017_9933_gen74.pkl ===
+  whole: score: 429.4 / 667.0 (64.4%); partial: 126.68 / 158.0 (80.2%)  (0.06s)
+  MCF7: score: 126.68 / 158.0 (80.2%)  n=199  (0.02s)
+
+=== [111/154] seed seed=018  seed_018_7830_gen57.pkl ===
+  whole: score: 452.68 / 667.0 (67.9%); partial: 122.66 / 158.0 (77.6%)  (0.05s)
+  MCF7: score: 122.66 / 158.0 (77.6%)  n=199  (0.02s)
+
+=== [112/154] seed seed=018  seed_018_8120_gen59.pkl ===
+  whole: score: 453.14 / 667.0 (67.9%); partial: 122.41 / 158.0 (77.5%)  (0.06s)
+  MCF7: score: 122.41 / 158.0 (77.5%)  n=199  (0.02s)
+
+=== [113/154] seed seed=018  seed_018_9920_gen66.pkl ===
+  whole: score: 450.16 / 667.0 (67.5%); partial: 123.39 / 158.0 (78.1%)  (0.05s)
+  MCF7: score: 123.39 / 158.0 (78.1%)  n=199  (0.02s)
+
+=== [114/154] seed seed=018  seed_018_9928_gen66.pkl ===
+  whole: score: 450.88 / 667.0 (67.6%); partial: 123.14 / 158.0 (77.9%)  (0.05s)
+  MCF7: score: 123.14 / 158.0 (77.9%)  n=199  (0.01s)
+
+=== [115/154] seed seed=019  seed_019_9226_gen22.pkl ===
+  whole: score: 448.83 / 667.0 (67.3%); partial: 118.81 / 158.0 (75.2%)  (0.05s)
+  MCF7: score: 118.81 / 158.0 (75.2%)  n=199  (0.02s)
+
+=== [116/154] seed seed=019  seed_019_9927_gen48.pkl ===
+  whole: score: 439.5 / 667.0 (65.9%); partial: 123.94 / 158.0 (78.4%)  (0.05s)
+  MCF7: score: 123.94 / 158.0 (78.4%)  n=199  (0.02s)
+
+=== [117/154] seed seed=019  seed_019_9931_gen47.pkl ===
+  whole: score: 394.88 / 667.0 (59.2%); partial: 125.65 / 158.0 (79.5%)  (0.05s)
+  MCF7: score: 125.65 / 158.0 (79.5%)  n=199  (0.02s)
+
+=== [118/154] seed seed=019  seed_019_9938_gen46.pkl ===
+  whole: score: 394.33 / 667.0 (59.1%); partial: 126.15 / 158.0 (79.8%)  (0.05s)
+  MCF7: score: 126.15 / 158.0 (79.8%)  n=199  (0.02s)
+
+=== [119/154] seed seed=020  seed_020_9834_gen61.pkl ===
+  whole: score: 440.56 / 667.0 (66.1%); partial: 127.93 / 158.0 (81.0%)  (0.06s)
+  MCF7: score: 127.93 / 158.0 (81.0%)  n=199  (0.02s)
+
+=== [120/154] seed seed=020  seed_020_9836_gen61.pkl ===
+  whole: score: 447.72 / 667.0 (67.1%); partial: 126.77 / 158.0 (80.2%)  (0.05s)
+  MCF7: score: 126.77 / 158.0 (80.2%)  n=199  (0.02s)
+
+=== [121/154] seed seed=020  seed_020_9935_gen64.pkl ===
+  whole: score: 441.0 / 667.0 (66.1%); partial: 127.2 / 158.0 (80.5%)  (0.05s)
+  MCF7: score: 127.2 / 158.0 (80.5%)  n=199  (0.02s)
+
+=== [122/154] seed seed=021  seed_021_9639_gen50.pkl ===
+  whole: score: 447.97 / 667.0 (67.2%); partial: 127.15 / 158.0 (80.5%)  (0.05s)
+  MCF7: score: 127.15 / 158.0 (80.5%)  n=199  (0.02s)
+
+=== [123/154] seed seed=021  seed_021_9731_gen35.pkl ===
+  whole: score: 449.29 / 667.0 (67.4%); partial: 119.56 / 158.0 (75.7%)  (0.05s)
+  MCF7: score: 119.56 / 158.0 (75.7%)  n=199  (0.02s)
+
+=== [124/154] seed seed=021  seed_021_9926_gen36.pkl ===
+  whole: score: 449.16 / 667.0 (67.3%); partial: 119.68 / 158.0 (75.7%)  (0.05s)
+  MCF7: score: 119.68 / 158.0 (75.7%)  n=199  (0.02s)
+
+=== [125/154] seed seed=021  seed_021_9933_gen36.pkl ===
+  whole: score: 448.83 / 667.0 (67.3%); partial: 119.81 / 158.0 (75.8%)  (0.05s)
+  MCF7: score: 119.81 / 158.0 (75.8%)  n=199  (0.02s)
+
+=== [126/154] seed seed=022  seed_022_8538_gen11.pkl ===
+  whole: score: 450.29 / 667.0 (67.5%); partial: 118.31 / 158.0 (74.9%)  (0.05s)
+  MCF7: score: 118.31 / 158.0 (74.9%)  n=199  (0.02s)
+
+=== [127/154] seed seed=022  seed_022_9624_gen65.pkl ===
+  whole: score: 420.88 / 667.0 (63.1%); partial: 122.34 / 158.0 (77.4%)  (0.05s)
+  MCF7: score: 122.34 / 158.0 (77.4%)  n=199  (0.02s)
+
+=== [128/154] seed seed=022  seed_022_9625_gen63.pkl ===
+  whole: score: 437.66 / 667.0 (65.6%); partial: 121.94 / 158.0 (77.2%)  (0.07s)
+  MCF7: score: 121.94 / 158.0 (77.2%)  n=199  (0.04s)
+
+=== [129/154] seed seed=022  seed_022_9723_gen66.pkl ===
+  whole: score: 417.91 / 667.0 (62.7%); partial: 123.51 / 158.0 (78.2%)  (0.05s)
+  MCF7: score: 123.51 / 158.0 (78.2%)  n=199  (0.02s)
+
+=== [130/154] seed seed=022  seed_022_9729_gen64.pkl ===
+  whole: score: 443.18 / 667.0 (66.4%); partial: 120.46 / 158.0 (76.2%)  (0.05s)
+  MCF7: score: 120.46 / 158.0 (76.2%)  n=199  (0.02s)
+
+=== [131/154] seed seed=022  seed_022_9830_gen65.pkl ===
+  whole: score: 439.93 / 667.0 (66.0%); partial: 121.21 / 158.0 (76.7%)  (0.05s)
+  MCF7: score: 121.21 / 158.0 (76.7%)  n=199  (0.02s)
+
+=== [132/154] seed seed=022  seed_022_9937_gen66.pkl ===
+  whole: score: 440.91 / 667.0 (66.1%); partial: 121.19 / 158.0 (76.7%)  (0.05s)
+  MCF7: score: 121.19 / 158.0 (76.7%)  n=199  (0.02s)
+
+=== [133/154] seed seed=023  seed_023_9037_gen37.pkl ===
+  whole: score: 450.75 / 667.0 (67.6%); partial: 119.31 / 158.0 (75.5%)  (0.05s)
+  MCF7: score: 119.31 / 158.0 (75.5%)  n=199  (0.02s)
+
+=== [134/154] seed seed=023  seed_023_9327_gen59.pkl ===
+  whole: score: 406.46 / 667.0 (60.9%); partial: 124.63 / 158.0 (78.9%)  (0.09s)
+  MCF7: score: 124.63 / 158.0 (78.9%)  n=199  (0.02s)
+
+=== [135/154] seed seed=023  seed_023_9831_gen61.pkl ===
+  whole: score: 409.06 / 667.0 (61.3%); partial: 122.63 / 158.0 (77.6%)  (0.05s)
+  MCF7: score: 122.63 / 158.0 (77.6%)  n=199  (0.02s)
+
+=== [136/154] seed seed=023  seed_023_9839_gen54.pkl ===
+  whole: score: 446.23 / 667.0 (66.9%); partial: 120.91 / 158.0 (76.5%)  (0.06s)
+  MCF7: score: 120.91 / 158.0 (76.5%)  n=199  (0.02s)
+
+=== [137/154] seed seed=024  seed_024_9438_gen26.pkl ===
+  whole: score: 410.9 / 667.0 (61.6%); partial: 121.16 / 158.0 (76.7%)  (0.06s)
+  MCF7: score: 121.16 / 158.0 (76.7%)  n=199  (0.02s)
+
+=== [138/154] seed seed=024  seed_024_9525_gen27.pkl ===
+  whole: score: 411.37 / 667.0 (61.7%); partial: 120.91 / 158.0 (76.5%)  (0.05s)
+  MCF7: score: 120.91 / 158.0 (76.5%)  n=199  (0.02s)
+
+=== [139/154] seed seed=024  seed_024_9729_gen27.pkl ===
+  whole: score: 449.25 / 667.0 (67.4%); partial: 119.81 / 158.0 (75.8%)  (0.06s)
+  MCF7: score: 119.81 / 158.0 (75.8%)  n=199  (0.02s)
+
+=== [140/154] seed seed=024  seed_024_9826_gen27.pkl ===
+  whole: score: 450.5 / 667.0 (67.5%); partial: 118.81 / 158.0 (75.2%)  (0.05s)
+  MCF7: score: 118.81 / 158.0 (75.2%)  n=199  (0.02s)
+
+=== [141/154] seed seed=024  seed_024_9828_gen29.pkl ===
+  whole: score: 449.71 / 667.0 (67.4%); partial: 119.56 / 158.0 (75.7%)  (0.06s)
+  MCF7: score: 119.56 / 158.0 (75.7%)  n=199  (0.02s)
+
+=== [142/154] seed seed=024  seed_024_9939_gen29.pkl ===
+  whole: score: 450.96 / 667.0 (67.6%); partial: 118.56 / 158.0 (75.0%)  (0.05s)
+  MCF7: score: 118.56 / 158.0 (75.0%)  n=199  (0.02s)
+
+=== [143/154] seed seed=025  seed_025_9527_gen63.pkl ===
+  whole: score: 456.56 / 667.0 (68.5%); partial: 122.18 / 158.0 (77.3%)  (0.05s)
+  MCF7: score: 122.18 / 158.0 (77.3%)  n=199  (0.02s)
+
+=== [144/154] seed seed=025  seed_025_9624_gen64.pkl ===
+  whole: score: 456.22 / 667.0 (68.4%); partial: 122.31 / 158.0 (77.4%)  (0.06s)
+  MCF7: score: 122.31 / 158.0 (77.4%)  n=199  (0.02s)
+
+=== [145/154] seed seed=025  seed_025_9639_gen64.pkl ===
+  whole: score: 457.4 / 667.0 (68.6%); partial: 122.06 / 158.0 (77.3%)  (0.06s)
+  MCF7: score: 122.06 / 158.0 (77.3%)  n=199  (0.02s)
+
+=== [146/154] seed seed=025  seed_025_9833_gen65.pkl ===
+  whole: score: 457.65 / 667.0 (68.6%); partial: 120.06 / 158.0 (76.0%)  (0.05s)
+  MCF7: score: 120.06 / 158.0 (76.0%)  n=199  (0.02s)
+
+=== [147/154] seed seed=026  seed_026_9029_gen67.pkl ===
+  whole: score: 456.56 / 667.0 (68.5%); partial: 120.56 / 158.0 (76.3%)  (0.05s)
+  MCF7: score: 120.56 / 158.0 (76.3%)  n=199  (0.02s)
+
+=== [148/154] seed seed=026  seed_026_9637_gen73.pkl ===
+  whole: score: 453.37 / 667.0 (68.0%); partial: 122.79 / 158.0 (77.7%)  (0.05s)
+  MCF7: score: 122.79 / 158.0 (77.7%)  n=199  (0.02s)
+
+=== [149/154] seed seed=026  seed_026_9730_gen72.pkl ===
+  whole: score: 455.64 / 667.0 (68.3%); partial: 122.06 / 158.0 (77.3%)  (0.05s)
+  MCF7: score: 122.06 / 158.0 (77.3%)  n=199  (0.02s)
+
+=== [150/154] seed seed=027  seed_027_6922_gen52.pkl ===
+  whole: score: 450.76 / 667.0 (67.6%); partial: 120.31 / 158.0 (76.1%)  (0.05s)
+  MCF7: score: 120.31 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [151/154] seed seed=028  seed_028_8432_gen54.pkl ===
+  whole: score: 450.28 / 667.0 (67.5%); partial: 120.31 / 158.0 (76.1%)  (0.06s)
+  MCF7: score: 120.31 / 158.0 (76.1%)  n=199  (0.02s)
+
+=== [152/154] seed seed=028  seed_028_9821_gen57.pkl ===
+  whole: score: 448.94 / 667.0 (67.3%); partial: 120.56 / 158.0 (76.3%)  (0.06s)
+  MCF7: score: 120.56 / 158.0 (76.3%)  n=199  (0.02s)
+
+=== [153/154] seed seed=029  seed_029_9837_gen62.pkl ===
+  whole: score: 451.01 / 667.0 (67.6%); partial: 123.84 / 158.0 (78.4%)  (0.06s)
+  MCF7: score: 123.84 / 158.0 (78.4%)  n=199  (0.02s)
+
+=== [154/154] seed seed=029  seed_029_9932_gen64.pkl ===
+  whole: score: 448.74 / 667.0 (67.3%); partial: 124.57 / 158.0 (78.8%)  (0.05s)
+  MCF7: score: 124.57 / 158.0 (78.8%)  n=199  (0.02s)
+
+1st-iter Pareto (maximize whole + MCF7): 1/20
+  00  whole=67.03%  MCF7=74.25%
+MO front (maximize whole + MCF7): 5/133
+  seed=012  seed_012_9227_gen64  whole=68.94%  MCF7=78.39%
+  seed=012  seed_012_9926_gen69  whole=68.59%  MCF7=78.86%
+  seed=015  seed_015_9730_gen66  whole=65.29%  MCF7=82.84%
+  seed=015  seed_015_9739_gen69  whole=67.14%  MCF7=81.90%
+  seed=021  seed_021_9639_gen50  whole=67.16%  MCF7=80.47%
+base  base  whole=20.01%  MCF7=23.31%
+
+wrote CSV: /home/troonmel/Boolmore/boolmore/analysis/models/logs/score_mcf7_vs_whole_batch/20261209T213513Z/mcf7_vs_whole_scores_20261216T132842Z.csv
+wrote scatter: /home/troonmel/Boolmore/boolmore/analysis/models/logs/score_mcf7_vs_whole_batch/20261209T213513Z/mcf7_vs_whole_20261216T132842Z.png
+done.
