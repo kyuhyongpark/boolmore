@@ -28,10 +28,3 @@ docs/source/reference/api/
 # Local commit-comparable profile runs (manifests + console logs)
 dev/profile/runs/*
 !dev/profile/runs/.gitkeep
-
-# Scoring-data analysis console logs
-analysis/scoring_data/logs/*
-!analysis/scoring_data/logs/.gitkeep
-
-analysis/models/logs/*
-!analysis/models/logs/.gitkeep

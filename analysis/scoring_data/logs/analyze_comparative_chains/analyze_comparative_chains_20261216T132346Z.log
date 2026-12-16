@@ -1,0 +1,306 @@
+config: /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/config.json
+data:   /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/data.csv
+log:    /home/troonmel/Boolmore/boolmore/analysis/scoring_data/logs/analyze_comparative_chains/analyze_comparative_chains_20261216T132346Z.log
+rows: 854  |  comparative: 590  (higher/lower=474, same=116)  |  absolute (dropped): 264
+id pairs 295  →  U multi-edges 295  (ordered=237, same=58)  |  simple edges 283  |  D ordered edges 226
+identity merges (≥2 ids): 132  |  self-comparisons: 0  |  skipped (other not comparative): 0
+entity pairs with multiple id-pair edges: 12
+  2 id-pairs  observed=['ERtranscription']
+    ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1
+    ordered  (2029,2030)  ERtranscription int=- ids=[2029, 2036, 2037]  →  ERtranscription int=Alpelisib=1 ids=[2030, 2038, 2040]
+    ordered  (2037,2038)  ERtranscription int=- ids=[2029, 2036, 2037]  →  ERtranscription int=Alpelisib=1 ids=[2030, 2038, 2040]
+  2 id-pairs  observed=['Proliferation']
+    ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0
+    ordered  (1259,1258)  Proliferation int=Trastuzumab=1 ids=[1259, 1262, 6526]  →  Proliferation int=- ids=[1014, 1256, 1258, 6525, 6527, 6529]
+    ordered  (6526,6525)  Proliferation int=Trastuzumab=1 ids=[1259, 1262, 6526]  →  Proliferation int=- ids=[1014, 1256, 1258, 6525, 6527, 6529]
+  2 id-pairs  observed=['Proliferation']
+    ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=0,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0
+    ordered  (1273,1272)  Proliferation int=Alpelisib=1 ids=[1047, 1055, 1252, 1273, 1276, 1414, 1417]  →  Proliferation int=- ids=[1059, 1272, 1274, 1413, 1415, 6501, 6503, 6505]
+    ordered  (1414,1413)  Proliferation int=Alpelisib=1 ids=[1047, 1055, 1252, 1273, 1276, 1414, 1417]  →  Proliferation int=- ids=[1059, 1272, 1274, 1413, 1415, 6501, 6503, 6505]
+  2 id-pairs  observed=['Proliferation']
+    ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=0,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0
+    ordered  (1275,1274)  Proliferation int=Trastuzumab=1 ids=[1275, 1278, 6502]  →  Proliferation int=- ids=[1059, 1272, 1274, 1413, 1415, 6501, 6503, 6505]
+    same  {6501,6502}  Proliferation int=- ids=[1059, 1272, 1274, 1413, 1415, 6501, 6503, 6505]  ≈  Proliferation int=Trastuzumab=1 ids=[1275, 1278, 6502]
+  2 id-pairs  observed=['Proliferation']
+    ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1Rit_1=0,IGF1Rit_2=0,INS=0,MCL1t=0,MYCit=1,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0
+    ordered  (1267,1266)  Proliferation int=Trastuzumab=1 ids=[1267, 1270, 6508]  →  Proliferation int=- ids=[1264, 1266, 6507, 6509, 6511]
+    ordered  (6508,6507)  Proliferation int=Trastuzumab=1 ids=[1267, 1270, 6508]  →  Proliferation int=- ids=[1264, 1266, 6507, 6509, 6511]
+  2 id-pairs  observed=['Proliferation']
+    ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0
+    ordered  (1008,1007)  Proliferation int=Alpelisib=1,HER3_1=0 ids=[1008, 1021, 1024]  →  Proliferation int=Alpelisib=1 ids=[1007, 1013, 1015, 1017, 1023, 1040, 1257, 1260]
+    ordered  (1024,1023)  Proliferation int=Alpelisib=1,HER3_1=0 ids=[1008, 1021, 1024]  →  Proliferation int=Alpelisib=1 ids=[1007, 1013, 1015, 1017, 1023, 1040, 1257, 1260]
+  2 id-pairs  observed=['Proliferation']
+    ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0
+    ordered  (1013,1014)  Proliferation int=Alpelisib=1 ids=[1007, 1013, 1015, 1017, 1023, 1040, 1257, 1260]  →  Proliferation int=- ids=[1014, 1256, 1258, 6525, 6527, 6529]
+    ordered  (1257,1256)  Proliferation int=Alpelisib=1 ids=[1007, 1013, 1015, 1017, 1023, 1040, 1257, 1260]  →  Proliferation int=- ids=[1014, 1256, 1258, 6525, 6527, 6529]
+  2 id-pairs  observed=['Proliferation']
+    ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0
+    ordered  (1025,1026)  Proliferation int=Alpelisib=1 ids=[1025, 1027, 1029, 1035, 1254, 1405, 1407, 3001, 3003, 3009, 3015, 3021, 3043, 3058, 3070, 3074, 3082, 3086, 3090, 5020, 5025, 5037, 5061]  →  Proliferation int=- ids=[1026, 5019, 5033, 5045, 6519, 6521, 6523]
+    ordered  (5020,5019)  Proliferation int=Alpelisib=1 ids=[1025, 1027, 1029, 1035, 1254, 1405, 1407, 3001, 3003, 3009, 3015, 3021, 3043, 3058, 3070, 3074, 3082, 3086, 3090, 5020, 5025, 5037, 5061]  →  Proliferation int=- ids=[1026, 5019, 5033, 5045, 6519, 6521, 6523]
+  2 id-pairs  observed=['Proliferation']
+    shared ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0
+    Δkeys=['NRG1']
+      Δctx=NRG1=0  Proliferation int=Alpelisib=1 ids=[1025, 1027, 1029, 1035, 1254, 1405, 1407, 3001, 3003, 3009, 3015, 3021, 3043, 3058, 3070, 3074, 3082, 3086, 3090, 5020, 5025, 5037, 5061]
+      Δctx=NRG1=1  Proliferation int=Alpelisib=1 ids=[1028, 1031, 5026, 5031]
+    ordered  (1027,1028)  Proliferation int=Alpelisib=1 ids=[1025, 1027, 1029, 1035, 1254, 1405, 1407, 3001, 3003, 3009, 3015, 3021, 3043, 3058, 3070, 3074, 3082, 3086, 3090, 5020, 5025, 5037, 5061]  →  Proliferation int=Alpelisib=1 ids=[1028, 1031, 5026, 5031]
+    ordered  (5025,5026)  Proliferation int=Alpelisib=1 ids=[1025, 1027, 1029, 1035, 1254, 1405, 1407, 3001, 3003, 3009, 3015, 3021, 3043, 3058, 3070, 3074, 3082, 3086, 3090, 5020, 5025, 5037, 5061]  →  Proliferation int=Alpelisib=1 ids=[1028, 1031, 5026, 5031]
+  2 id-pairs  observed=['Proliferation']
+    ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0
+    ordered  (1405,1406)  Proliferation int=Alpelisib=1 ids=[1025, 1027, 1029, 1035, 1254, 1405, 1407, 3001, 3003, 3009, 3015, 3021, 3043, 3058, 3070, 3074, 3082, 3086, 3090, 5020, 5025, 5037, 5061]  →  Proliferation int=Alpelisib=1,TSC2=0 ids=[1406, 3016]
+    ordered  (3015,3016)  Proliferation int=Alpelisib=1 ids=[1025, 1027, 1029, 1035, 1254, 1405, 1407, 3001, 3003, 3009, 3015, 3021, 3043, 3058, 3070, 3074, 3082, 3086, 3090, 5020, 5025, 5037, 5061]  →  Proliferation int=Alpelisib=1,TSC2=0 ids=[1406, 3016]
+  2 id-pairs  observed=['Proliferation']
+    ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1=1,IGF1Rit_1=1,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1
+    ordered  (4040,4039)  Proliferation int=Alpelisib=1 ids=[4040, 4073, 4080]  →  Proliferation int=- ids=[4039, 4071, 4079, 4083]
+    ordered  (4080,4079)  Proliferation int=Alpelisib=1 ids=[4040, 4073, 4080]  →  Proliferation int=- ids=[4039, 4071, 4079, 4083]
+  2 id-pairs  observed=['Proliferation']
+    ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1
+    ordered  (1401,1402)  Proliferation int=Alpelisib=1 ids=[1401, 1403, 2001, 2003, 2007, 2011, 2019, 2025, 2090, 2098, 2110, 2114, 2122, 2134, 4042, 4043, 4049, 4077]  →  Proliferation int=Alpelisib=1,TSC2=0 ids=[1402, 2020]
+    ordered  (2019,2020)  Proliferation int=Alpelisib=1 ids=[1401, 1403, 2001, 2003, 2007, 2011, 2019, 2025, 2090, 2098, 2110, 2114, 2122, 2134, 4042, 4043, 4049, 4077]  →  Proliferation int=Alpelisib=1,TSC2=0 ids=[1402, 2020]
+components: 47  |  mixed observed: 0  |  mixed context: 9
+all components share a single observed node
+counter-example(s): component with multiple contexts
+  cc#4 size=10  n_contexts=2  observed=['Proliferation']
+    shared ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0
+    Δkeys=['NRG1']
+    Δctx=NRG1=0
+      ids=[1007, 1008, 1013, 1014, 1015, 1017, 1021, 1023, 1024, 1039, 1040, 1256, 1257, 1258, 1259, 1260, 1261, 1262, 1263, 6525, 6526, 6527, 6528, 6529, 6530]
+      ints=['Pertuzumab=1,Trastuzumab=1', '-', 'Alpelisib=1', 'Alpelisib=1,HER3_1=0', 'Pertuzumab=1']
+    Δctx=NRG1=1
+      ids=[1016, 1018, 1019, 1020, 1022]
+      ints=['Alpelisib=1', 'Alpelisib=1,HER3_1=0']
+  cc#6 size=39  n_contexts=3  observed=['Proliferation']
+    shared ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0
+    Δkeys=['IGF1', 'NRG1']
+    Δctx=IGF1=1,NRG1=0
+      ids=[5038, 5043, 5044, 5046]
+      ints=['Alpelisib=1,Everolimus=1', 'Alpelisib=1']
+    Δctx=IGF1=∅,NRG1=0
+      ids=[1025, 1026, 1027, 1029, 1033, 1035, 1036, 1254, 1255, 1405, 1406, 1407, 1408, 1409, 1410, 1411, 1412, 3001, 3002, 3003, 3004, 3009, 3010, 3015, 3016, 3021, 3022, 3029, 3030, 3035, 3036, 3043, 3044, 3057, 3058, 3059, 3060, 3069, 3070, 3071, 3072, 3073, 3074, 3075, 3076, 3081, 3082, 3083, 3084, 3085, 3086, 3087, 3088, 3089, 3090, 3091, 3092, 5001, 5002, 5003, 5004, 5009, 5010, 5011, 5012, 5019, 5020, 5025, 5033, 5037, 5045, 5061, 5062, 6519, 6520, 6521, 6522, 6523, 6524]
+      ints=['Alpelisib=1,RBt=0', 'Pertuzumab=1,Trastuzumab=1', 'Everolimus=1,PRAS40=0', 'Alpelisib=1,PIM=0', 'Dasatinib=1']
+    Δctx=IGF1=∅,NRG1=1
+      ids=[1028, 1030, 1031, 1032, 1034, 5026, 5031, 5032, 5034]
+      ints=['Alpelisib=1,HER3_1=0', 'Alpelisib=1', 'Alpelisib=1,Everolimus=1']
+  cc#19 size=6  n_contexts=4  observed=['PIM']
+    shared ctx=CDK46=1,ES=1,FASLG=0,FOXA1it=1,INS=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1
+    Δkeys=['ABL2t', 'BCLXLt', 'BIMt', 'CASP3', 'DLL', 'EGF', 'ER', 'ESR1_1', 'ESR1_2', 'HER2', 'HER3it', 'IGF1Rit_1', 'IGF1Rit_2', 'MCL1t', 'MYCit', 'PDK1ic', 'SGK1t', 'WNT1', 'mTORC2ic', 'p21it_1', 'p53']
+    Δctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=∅,IGF1Rit_1=1,IGF1Rit_2=∅,MCL1t=∅,MYCit=0,PDK1ic=0,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=1,p53=∅
+      ids=[1094, 1099, 1100]
+      ints=['-', 'IL6=1']
+    Δctx=ABL2t=0,BCLXLt=∅,BIMt=0,CASP3=∅,DLL=1,EGF=1,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=1,IGF1Rit_1=∅,IGF1Rit_2=0,MCL1t=∅,MYCit=0,PDK1ic=0,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=∅,p53=0
+      ids=[1096, 1101, 1102]
+      ints=['-', 'IL6=1']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=∅,HER3it=∅,IGF1Rit_1=∅,IGF1Rit_2=∅,MCL1t=1,MYCit=0,PDK1ic=∅,SGK1t=∅,WNT1=1,mTORC2ic=∅,p21it_1=∅,p53=0
+      ids=[1098]
+      ints=['-']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=∅,EGF=∅,ER=0,ESR1_1=0,ESR1_2=0,HER2=∅,HER3it=∅,IGF1Rit_1=∅,IGF1Rit_2=∅,MCL1t=1,MYCit=1,PDK1ic=1,SGK1t=∅,WNT1=∅,mTORC2ic=1,p21it_1=∅,p53=0
+      ids=[1093, 1095, 1097]
+      ints=['-']
+  cc#20 size=3  n_contexts=2  observed=['CASP3']
+    shared ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0
+    Δkeys=['EGF']
+    Δctx=EGF=1
+      ids=[1227]
+      ints=['Alpelisib=1,FOXO3=0']
+    Δctx=EGF=∅
+      ids=[1224, 1225, 1226]
+      ints=['Alpelisib=1,FOXO3=0', '-']
+  cc#25 size=42  n_contexts=7  observed=['Proliferation']
+    shared ctx=CDK46=1,ES=1,FASLG=0,FOXA1it=1,INS=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1
+    Δkeys=['ABL2t', 'BCLXLt', 'BIMt', 'CASP3', 'DLL', 'EGF', 'ER', 'ESR1_1', 'ESR1_2', 'HER2', 'HER3it', 'IGF1', 'IGF1Rit_1', 'IGF1Rit_2', 'MCL1t', 'MYCit', 'NRG1', 'PDK1ic', 'SGK1t', 'WNT1', 'mTORC2ic', 'p21it_1', 'p53']
+    Δctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=∅,IGF1=1,IGF1Rit_1=1,IGF1Rit_2=∅,MCL1t=∅,MYCit=0,NRG1=0,PDK1ic=0,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=1,p53=∅
+      ids=[4050, 4051, 4052, 4054]
+      ints=['Alpelisib=1', 'Alpelisib=1,Everolimus=1']
+    Δctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=∅,IGF1=∅,IGF1Rit_1=1,IGF1Rit_2=∅,MCL1t=∅,MYCit=0,NRG1=0,PDK1ic=0,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=1,p53=∅
+      ids=[1401, 1402, 1403, 1404, 2001, 2002, 2003, 2004, 2007, 2008, 2011, 2012, 2019, 2020, 2025, 2026, 2041, 2042, 2073, 2074, 2089, 2090, 2091, 2092, 2097, 2098, 2099, 2100, 2109, 2110, 2111, 2112, 2113, 2114, 2115, 2116, 2121, 2122, 2123, 2124, 2133, 2134, 2135, 2136, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4033, 4034, 4035, 4036, 4037, 4038, 4041, 4042, 4043, 4047, 4049, 4053, 4055, 4056, 4057, 4058, 4059, 4060, 4063, 4064, 4065, 4066, 4077, 4078, 5063, 5065, 5067, 5069, 6513, 6514, 6515, 6516, 6517, 6518]
+      ints=['Alpelisib=1,TSC2=0', 'Fulvestrant=1,Ipatasertib=1', 'Ipatasertib=1', 'Everolimus=1,Trametinib=1', 'Pertuzumab=1']
+    Δctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=∅,IGF1=∅,IGF1Rit_1=1,IGF1Rit_2=∅,MCL1t=∅,MYCit=0,NRG1=1,PDK1ic=0,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=1,p53=∅
+      ids=[4044, 4045, 4046, 4048]
+      ints=['Alpelisib=1,Everolimus=1', 'Alpelisib=1']
+    Δctx=ABL2t=0,BCLXLt=∅,BIMt=0,CASP3=∅,DLL=1,EGF=1,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=1,IGF1=∅,IGF1Rit_1=∅,IGF1Rit_2=0,MCL1t=∅,MYCit=0,NRG1=0,PDK1ic=0,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=∅,p53=0
+      ids=[5070, 5072, 5074, 5076]
+      ints=['Trametinib=1']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=∅,HER3it=∅,IGF1=∅,IGF1Rit_1=∅,IGF1Rit_2=∅,MCL1t=1,MYCit=0,NRG1=0,PDK1ic=∅,SGK1t=∅,WNT1=1,mTORC2ic=∅,p21it_1=∅,p53=0
+      ids=[5066, 5073]
+      ints=['Trametinib=1']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=∅,EGF=∅,ER=0,ESR1_1=0,ESR1_2=0,HER2=∅,HER3it=∅,IGF1=∅,IGF1Rit_1=0,IGF1Rit_2=0,MCL1t=0,MYCit=1,NRG1=0,PDK1ic=∅,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=∅,p53=0
+      ids=[5068, 5075]
+      ints=['Trametinib=1']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=∅,EGF=∅,ER=0,ESR1_1=0,ESR1_2=0,HER2=∅,HER3it=∅,IGF1=∅,IGF1Rit_1=∅,IGF1Rit_2=∅,MCL1t=1,MYCit=1,NRG1=0,PDK1ic=1,SGK1t=∅,WNT1=∅,mTORC2ic=1,p21it_1=∅,p53=0
+      ids=[5064, 5071]
+      ints=['Trametinib=1']
+  cc#29 size=4  n_contexts=2  observed=['ERtranscription']
+    shared ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1
+    Δkeys=['EGF', 'ES']
+    Δctx=EGF=0,ES=0
+      ids=[2033, 2034, 2035, 2039]
+      ints=['Alpelisib=1', '-']
+    Δctx=EGF=∅,ES=1
+      ids=[2029, 2030, 2036, 2037, 2038, 2040]
+      ints=['-', 'Alpelisib=1']
+  cc#30 size=5  n_contexts=5  observed=['MYC']
+    shared ctx=CDK46=1,ES=1,FASLG=0,FOXA1it=1,INS=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1
+    Δkeys=['ABL2t', 'BCLXLt', 'BIMt', 'CASP3', 'DLL', 'EGF', 'ER', 'ESR1_1', 'ESR1_2', 'HER2', 'HER3it', 'IGF1Rit_1', 'IGF1Rit_2', 'MCL1t', 'MYCit', 'PDK1ic', 'SGK1t', 'WNT1', 'mTORC2ic', 'p21it_1', 'p53']
+    Δctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=∅,IGF1Rit_1=1,IGF1Rit_2=∅,MCL1t=∅,MYCit=0,PDK1ic=0,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=1,p53=∅
+      ids=[2143, 2145, 2151]
+      ints=['-']
+    Δctx=ABL2t=0,BCLXLt=∅,BIMt=0,CASP3=∅,DLL=1,EGF=1,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=1,IGF1Rit_1=∅,IGF1Rit_2=0,MCL1t=∅,MYCit=0,PDK1ic=0,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=∅,p53=0
+      ids=[2147, 2149, 2153]
+      ints=['-']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=∅,HER3it=∅,IGF1Rit_1=∅,IGF1Rit_2=∅,MCL1t=1,MYCit=0,PDK1ic=∅,SGK1t=∅,WNT1=1,mTORC2ic=∅,p21it_1=∅,p53=0
+      ids=[2150, 2152]
+      ints=['-']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=∅,EGF=∅,ER=0,ESR1_1=0,ESR1_2=0,HER2=∅,HER3it=∅,IGF1Rit_1=0,IGF1Rit_2=0,MCL1t=0,MYCit=1,PDK1ic=∅,SGK1t=0,WNT1=1,mTORC2ic=∅,p21it_1=∅,p53=0
+      ids=[2144, 2148]
+      ints=['-']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=∅,EGF=∅,ER=0,ESR1_1=0,ESR1_2=0,HER2=∅,HER3it=∅,IGF1Rit_1=∅,IGF1Rit_2=∅,MCL1t=1,MYCit=1,PDK1ic=1,SGK1t=∅,WNT1=∅,mTORC2ic=1,p21it_1=∅,p53=0
+      ids=[2142, 2146]
+      ints=['-']
+  cc#31 size=4  n_contexts=4  observed=['MCL1']
+    shared ctx=CDK46=1,ES=0,FASLG=0,FOXA1it=1,INS=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1
+    Δkeys=['ABL2t', 'BCLXLt', 'BIMt', 'CASP3', 'DLL', 'EGF', 'ER', 'ESR1_1', 'ESR1_2', 'HER2', 'HER3it', 'IGF1Rit_1', 'IGF1Rit_2', 'MCL1t', 'MYCit', 'PDK1ic', 'SGK1t', 'p21it_1', 'p53']
+    Δctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=∅,IGF1Rit_1=1,IGF1Rit_2=∅,MCL1t=∅,MYCit=0,PDK1ic=0,SGK1t=0,p21it_1=1,p53=∅
+      ids=[2158]
+      ints=['-']
+    Δctx=ABL2t=0,BCLXLt=∅,BIMt=0,CASP3=∅,DLL=1,EGF=1,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=0,HER3it=1,IGF1Rit_1=∅,IGF1Rit_2=0,MCL1t=∅,MYCit=0,PDK1ic=0,SGK1t=0,p21it_1=∅,p53=0
+      ids=[2156]
+      ints=['-']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=1,EGF=∅,ER=1,ESR1_1=∅,ESR1_2=∅,HER2=∅,HER3it=∅,IGF1Rit_1=∅,IGF1Rit_2=∅,MCL1t=1,MYCit=0,PDK1ic=∅,SGK1t=∅,p21it_1=∅,p53=0
+      ids=[2154]
+      ints=['-']
+    Δctx=ABL2t=∅,BCLXLt=∅,BIMt=∅,CASP3=∅,DLL=∅,EGF=∅,ER=0,ESR1_1=0,ESR1_2=0,HER2=∅,HER3it=∅,IGF1Rit_1=0,IGF1Rit_2=0,MCL1t=0,MYCit=1,PDK1ic=∅,SGK1t=0,p21it_1=∅,p53=0
+      ids=[2155, 2157, 2159]
+      ints=['-']
+  cc#33 size=4  n_contexts=2  observed=['Proliferation']
+    shared ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=0,ER=1,ES=0,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1
+    Δkeys=['IGF1']
+    Δctx=IGF1=1
+      ids=[4020, 4022, 4023]
+      ints=['-', 'Everolimus=1']
+    Δctx=IGF1=∅
+      ids=[4017, 4018, 4019, 4021, 4024]
+      ints=['-', 'Everolimus=1']
+largest component: 42 nodes, 53 edges  →  /home/troonmel/Boolmore/boolmore/analysis/scoring_data/logs/analyze_comparative_chains/largest_wcc_20261216T132346Z.png
+groups: 47
+size counts: {2: 9, 3: 9, 4: 11, 5: 4, 6: 2, 7: 1, 8: 5, 9: 1, 10: 1, 12: 1, 14: 1, 39: 1, 42: 1}
+path: 16  (≥3 entities: 7)  |  non-linear: 31  |  with same-edges: 19
+ depth  n_groups  size_min  size_max                                                sizes
+   2.0        29         2         8                 {2: 9, 3: 6, 4: 6, 5: 2, 6: 2, 8: 4}
+   3.0        13         3        39 {3: 2, 4: 4, 5: 2, 7: 1, 10: 1, 12: 1, 14: 1, 39: 1}
+   4.0         1         9         9                                               {9: 1}
+   5.0         1        42        42                                              {42: 1}
+   NaN         3         3         8                                                   {}
+max depth by observed node:
+       observed  max_depth  n_components  max_component_size
+  Proliferation        5.0            11                  42
+      Apoptosis        3.0             9                   6
+ERtranscription        3.0             1                   4
+            AKT        2.0             2                   8
+          CASP3        2.0             3                   3
+          ERK_1        2.0             2                   8
+          ERK_2        2.0             1                   4
+           ESR1        2.0             5                   3
+          FOXO3        2.0             3                   4
+      HER2HER3c        2.0             1                   4
+           HER3        2.0             1                   3
+          IGF1R        2.0             1                   3
+           MCL1        2.0             1                   4
+            MYC        2.0             1                   5
+           PI3K        2.0             1                   2
+            PIM        2.0             1                   6
+            S6K        2.0             3                   8
+depth=2.0  size=8  branch  ['S6K']  same_edges=4
+  hub deg=7: S6K [ctx=CDK46=1,DLL=1,EGF=1,ER=1,ES=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=1,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=-] ids=[6016, 6018, 6020, 6022, 6024, 6026, 6028]
+depth=2.0  size=8  branch  ['AKT']  same_edges=5
+  hub deg=7: AKT [ctx=CDK46=1,EGF=1,ER=0,ES=0,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=1,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=-] ids=[6044, 6046, 6048, 6050, 6052, 6054, 6056]
+depth=2.0  size=8  branch  ['S6K']  same_edges=6
+  hub deg=7: S6K [ctx=CDK46=1,EGF=1,ER=0,ES=0,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=1,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=-] ids=[6058, 6060, 6062, 6064, 6066, 6068, 6070]
+depth=2.0  size=8  branch  ['ERK_1']  same_edges=3
+  hub deg=7: ERK_1 [ctx=CDK46=1,EGF=1,ER=0,ES=0,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=1,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=-] ids=[6072, 6074, 6076, 6078, 6080, 6082, 6084]
+depth=2.0  size=6  branch  ['Apoptosis']  same_edges=4
+  hub deg=4: Apoptosis [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Alpelisib=1] ids=[540, 542, 544, 3005]
+  hub deg=3: Apoptosis [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Palbociclib=1] ids=[546, 548, 550]
+depth=2.0  size=6  branch  ['PIM']
+  hub deg=3: PIM [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=0,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=-] ids=[1093, 1095, 1097]
+depth=2.0  size=5  branch  ['MYC']
+  hub deg=3: MYC [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=-] ids=[2147, 2149, 2153]
+  hub deg=3: MYC [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=-] ids=[2143, 2145, 2151]
+depth=2.0  size=5  branch  ['ERK_1']
+  hub deg=4: ERK_1 [ctx=CDK46=1,DLL=1,EGF=1,ER=1,ES=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=1,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=-] ids=[6030, 6036, 6038, 6042]
+depth=2.0  size=4  branch  ['HER2HER3c']
+  hub deg=3: HER2HER3c [ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=-] ids=[1002, 1231, 1245]
+depth=2.0  size=4  branch  ['FOXO3']
+  hub deg=3: FOXO3 [ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=-] ids=[1075, 1077, 1083]
+depth=2.0  size=4  branch  ['Apoptosis']  same_edges=2
+depth=2.0  size=4  branch  ['MCL1']
+  hub deg=3: MCL1 [ctx=CDK46=1,ER=0,ES=0,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1Rit_1=0,IGF1Rit_2=0,INS=0,MCL1t=0,MYCit=1,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=-] ids=[2155, 2157, 2159]
+depth=2.0  size=4  branch  ['ERK_2']
+  hub deg=3: ERK_2 [ctx=CDK46=1,DLL=1,EGF=1,ER=1,ES=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=1,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=-] ids=[6032, 6034, 6040]
+depth=2.0  size=4  branch  ['Apoptosis']  same_edges=2
+  hub deg=3: Apoptosis [ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=-] ids=[6531, 6533, 6535]
+depth=3.0  size=39  branch  ['Proliferation']  same_edges=7
+  Proliferation [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Alpelisib=1,Palbociclib=1] ids=[3073, 3075]
+  Proliferation [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Palbociclib=1] ids=[3029, 3076]
+  Proliferation [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Palbociclib=1,RBt=0] ids=[3030]
+depth=3.0  size=14  branch  ['Proliferation']
+  Proliferation [ctx=CDK46=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,PBX1=1,PTENt_2=0,RBt=1 | int=Alpelisib=1,Fulvestrant=1] ids=[1348]
+  Proliferation [ctx=CDK46=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,PBX1=1,PTENt_2=0,RBt=1 | int=Alpelisib=1] ids=[1304, 1307, 1315, 1319, 1323, 1327, 1331, 1335, 1339, 1347, 1351, 1355, 1359]
+  Proliferation [ctx=CDK46=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,PBX1=1,PTENt_2=0,RBt=1 | int=-] ids=[1303]
+depth=3.0  size=12  branch  ['Proliferation']  same_edges=3
+  Proliferation [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=0,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=Alpelisib=1,PDK1ic=0,PDK1pm=0] ids=[1048]
+  Proliferation [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=0,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=Alpelisib=1] ids=[1047, 1055, 1252, 1273, 1276, 1414, 1417]
+  Proliferation [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=0,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=-] ids=[1059, 1272, 1274, 1413, 1415, 6501, 6503, 6505]
+depth=3.0  size=10  branch  ['Proliferation']  same_edges=1
+  Proliferation [ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=Alpelisib=1,HER3_1=0] ids=[1008, 1021, 1024]
+  Proliferation [ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=Alpelisib=1] ids=[1007, 1013, 1015, 1017, 1023, 1040, 1257, 1260]
+  Proliferation [ctx=CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=1,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=Alpelisib=1] ids=[1016, 1019]
+depth=3.0  size=7  branch  ['Proliferation']  same_edges=1
+  Proliferation [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1Rit_1=0,IGF1Rit_2=0,INS=0,MCL1t=0,MYCit=1,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Alpelisib=1,HER3_1=0] ids=[1012]
+  Proliferation [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1Rit_1=0,IGF1Rit_2=0,INS=0,MCL1t=0,MYCit=1,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Alpelisib=1] ids=[1011, 1265, 1268]
+  Proliferation [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1Rit_1=0,IGF1Rit_2=0,INS=0,MCL1t=0,MYCit=1,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=-] ids=[1264, 1266, 6507, 6509, 6511]
+depth=3.0  size=5  branch  ['Apoptosis']
+  Apoptosis [ctx=CDK46=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,PBX1=1,PTENt_2=0,RBt=1 | int=Alpelisib=1,BAD=0] ids=[1342]
+  Apoptosis [ctx=CDK46=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,PBX1=1,PTENt_2=0,RBt=1 | int=Alpelisib=1] ids=[1341, 1345, 1349, 1357]
+  Apoptosis [ctx=CDK46=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,PBX1=1,PTENt_2=0,RBt=1 | int=Alpelisib=1,Fulvestrant=1] ids=[1346]
+depth=3.0  size=5  branch  ['Apoptosis']
+  Apoptosis [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1=1,IGF1Rit_1=1,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Alpelisib=1] ids=[4067, 4076, 4081]
+  Apoptosis [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1=1,IGF1Rit_1=1,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Fulvestrant=1] ids=[4069, 4075]
+  Apoptosis [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1=1,IGF1Rit_1=1,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Alpelisib=1,Fulvestrant=1] ids=[4068, 4070]
+depth=3.0  size=4  branch  ['Proliferation']
+  Proliferation [ctx=CDK46=1,DLL=1,EGF=1,ER=1,FASLG=0,FOXA1it=1,IGF1=1,INS=1,MCL1t=1,MYCit=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=AKTinh=1,Palbociclib=1] ids=[1089, 1091]
+  Proliferation [ctx=CDK46=1,DLL=1,EGF=1,ER=1,FASLG=0,FOXA1it=1,IGF1=1,INS=1,MCL1t=1,MYCit=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=AKTinh=1] ids=[1085, 1090]
+  Proliferation [ctx=CDK46=1,DLL=1,EGF=1,ER=1,FASLG=0,FOXA1it=1,IGF1=1,INS=1,MCL1t=1,MYCit=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=-] ids=[1086, 1088]
+depth=3.0  size=4  branch  ['ERtranscription']  same_edges=1
+  ERtranscription [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=0,ER=1,ES=0,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=-] ids=[2033, 2035]
+  ERtranscription [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=-] ids=[2029, 2036, 2037]
+  ERtranscription [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Alpelisib=1] ids=[2030, 2038, 2040]
+depth=3.0  size=4  branch  ['Proliferation']
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=0,ER=1,ES=0,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Everolimus=1] ids=[4018, 4019, 4024]
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=0,ER=1,ES=0,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=-] ids=[4017, 4021]
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=0,ER=1,ES=0,FASLG=0,FOXA1it=1,HER2=0,IGF1=1,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=-] ids=[4022, 4023]
+depth=3.0  size=4  branch  ['Proliferation']
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1=1,IGF1Rit_1=1,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Fulvestrant=1] ids=[4072, 4074]
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1=1,IGF1Rit_1=1,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Alpelisib=1] ids=[4040, 4073, 4080]
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1=1,IGF1Rit_1=1,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=-] ids=[4039, 4071, 4079, 4083]
+depth=3.0  size=3  branch  ['Proliferation']
+  Proliferation [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1=1,IGF1Rit_2=0,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Fulvestrant=1] ids=[5052, 5059]
+  Proliferation [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1=1,IGF1Rit_2=0,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Alpelisib=1] ids=[5018, 5060]
+  Proliferation [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1=1,IGF1Rit_2=0,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=-] ids=[5017, 5051]
+depth=3.0  size=3  branch  ['Apoptosis']
+  Apoptosis [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1=1,IGF1Rit_2=0,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Alpelisib=1] ids=[5053, 5055]
+  Apoptosis [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1=1,IGF1Rit_2=0,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Fulvestrant=1] ids=[5054, 5057]
+  Apoptosis [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1=1,IGF1Rit_2=0,INS=1,MYCit=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Alpelisib=1,Fulvestrant=1] ids=[5056, 5058]
+depth=4.0  size=9  branch  ['Proliferation']
+  Proliferation [ctx=CDK46=1,EGF=1,ER=0,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1=1,INS=1,MCL1t=1,MYCit=1,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=Alpelisib=1,PDK1ic=0,PDK1pm=0] ids=[1054]
+  Proliferation [ctx=CDK46=1,EGF=1,ER=0,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1=1,INS=1,MCL1t=1,MYCit=1,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=Alpelisib=1] ids=[1052, 1053, 1061, 1283, 1284, 1429]
+  Proliferation [ctx=CDK46=1,EGF=1,ER=0,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1=1,INS=1,MCL1t=1,MYCit=1,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=Trastuzumab=1] ids=[1281, 1282, 1286]
+  Proliferation [ctx=CDK46=1,EGF=1,ER=0,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1=1,INS=1,MCL1t=1,MYCit=1,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=-] ids=[1051, 1280]
+depth=5.0  size=42  branch  ['Proliferation']  same_edges=4
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Alpelisib=1,Everolimus=1] ids=[2097, 2099]
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Everolimus=1] ids=[2100, 4037, 4056, 4060, 4063]
+  Proliferation [ctx=ABL2t=0,BCLXLt=0,BIMt=1,CASP3=0,CDK46=1,DLL=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,IGF1Rit_1=1,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p21it_1=1 | int=Trametinib=1] ids=[4058, 4059, 4065, 5063, 5065, 5067, 5069]
+  Proliferation [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=1,NRG1=0,PBX1=1,PDK1ic=1,PTENt_1=1,PTENt_2=0,RBt=1,mTORC2ic=1,p53=0 | int=Trametinib=1] ids=[5064, 5071]
+  Proliferation [ctx=ABL2t=0,BIMt=0,CDK46=1,DLL=1,EGF=1,ER=1,ES=1,FASLG=0,FOXA1it=1,HER2=0,HER3it=1,IGF1Rit_2=0,INS=0,MYCit=0,NRG1=0,PBX1=1,PDK1ic=0,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=Trametinib=1] ids=[5070, 5072, 5074, 5076]
+depth=nan  size=8  branch  ['AKT']  same_edges=7
+  hub deg=7: AKT [ctx=CDK46=1,DLL=1,EGF=1,ER=1,ES=0,FASLG=0,FOXA1it=1,INS=0,MCL1t=1,MYCit=0,NRG1=1,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,WNT1=1,p53=0 | int=-] ids=[6002, 6004, 6006, 6008, 6010, 6012, 6014]
+depth=nan  size=4  branch  ['Apoptosis']  same_edges=3
+  hub deg=3: Apoptosis [ctx=CDK46=1,ER=0,ES=1,ESR1_1=0,ESR1_2=0,FASLG=0,FOXA1it=1,IGF1Rit_1=0,IGF1Rit_2=0,INS=0,MCL1t=0,MYCit=1,NRG1=0,PBX1=1,PTENt_1=1,PTENt_2=0,RBt=1,SGK1t=0,WNT1=1,p53=0 | int=-] ids=[6537, 6539, 6541]
