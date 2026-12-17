@@ -1,7 +1,7 @@
 file:  /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/data.csv
 model: /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/parsimonious.bnet
-log:   /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/check_nav_import/check_nav_import_20261217T162613Z.log
-rows:  916
+log:   /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/check_nav_import/check_nav_import_20261217T172433Z.log
+rows:  908
 headers:
   'id'  ->  'id'
   'Culture'  ->  'culture'
@@ -37,15 +37,15 @@ active mapping:
   resolved_context=['Culture Signals', 'Cell line characteristic profile']
   intervention=['Drug treatment/intervention']
   resolved_intervention=['Drug treatment/intervention']
-import OK: 916 experiments
+import OK: 908 experiments
 first: NAVExperiment(id=1, observed='AKT', outcome=1.0, context=(('CDK46', 1), ('DLL', 1), ('EGF', 1), ('ER', 1), ('ES', 0), ('FASLG', 0), ('FOXA1it', 1), ('HER2_1', 1), ('HER2_2', 1), ('INS', 0), ('MCL1t', 1), ('MYCit', 0), ('NRG1', 1), ('PBX1', 1), ('PTENt_1', 1), ('PTENt_2', 0), ('RBt', 1), ('WNT1', 1), ('p53', 0)), intervention=(), weight=1.0, metadata={'Culture': '2D culture', 'Culture notes': 'starvation +EGF +NRG1', 'ER': 'pos', 'HER2': 'pos', 'Cell line': 'BT474', 'Model': 'BS', 'Provenance': 'Table 1, BS, untreated'})
 
 uniqueness violations (report-only; not dropped): 0
-Weight value counts: [('0.5', 738), ('1', 178)]
+Weight value counts: [('0.5', 730), ('1', 178)]
 
-rows passing per-row checks: 916
-  of which comparative outcomes: 738
-rows kept after co-located/comparative: 916
+rows passing per-row checks: 908
+  of which comparative outcomes: 730
+rows kept after co-located/comparative: 908
 
 fixes parse errors: 0
 
@@ -73,13 +73,13 @@ parse failures (one example cell per message):
 merge failures (one example row per message):
 
 comparative failures (one example row per message):
-kept after diagnostics: 916 / 916
+kept after diagnostics: 908 / 908
 
 dropped: 0
 
 kept set identical to input; skipping trial CSV (data.csv)
 
-trial import OK: 916 experiments
+trial import OK: 908 experiments
 first: NAVExperiment(id=1, observed='AKT', outcome=1.0, context=(('CDK46', 1), ('DLL', 1), ('EGF', 1), ('ER', 1), ('ES', 0), ('FASLG', 0), ('FOXA1it', 1), ('HER2_1', 1), ('HER2_2', 1), ('INS', 0), ('MCL1t', 1), ('MYCit', 0), ('NRG1', 1), ('PBX1', 1), ('PTENt_1', 1), ('PTENt_2', 0), ('RBt', 1), ('WNT1', 1), ('p53', 0)), intervention=(), weight=1.0, metadata={'Culture': '2D culture', 'Culture notes': 'starvation +EGF +NRG1', 'ER': 'pos', 'HER2': 'pos', 'Cell line': 'BT474', 'Model': 'BS', 'Provenance': 'Table 1, BS, untreated'})
 n fixes (first): 19
-comparative outcomes kept: 738
+comparative outcomes kept: 730

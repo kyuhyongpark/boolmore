@@ -1,21 +1,21 @@
 config: case_study/breast_cancer/config.json
-log:    /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/analyze_hierarchy_graph_config_20261217T162636Z.log
-experiments: 916
+log:    /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/analyze_hierarchy_graph_config_20261217T172443Z.log
+experiments: 908
 hierarchy (scoring): True
 generate_defaults: False
 default_sources (resolved): {}
-definitive experiments: 178  |  comparative skipped: 738
-nodes: 178  |  full subset edges: 49
+definitive experiments: 178  |  comparative skipped: 730
+nodes: 178  |  full subset edges: 51
 hierarchy pools (observed, context): 137
 co-located entities (≥2 ids): 0
-after prune: 178 nodes, 37 edges (removed 12 shortcuts)
+after prune: 178 nodes, 39 edges (removed 12 shortcuts)
 graph depth histogram: {0: 148, 1: 19, 2: 11}
 experiments: 178
-ancestor-id count histogram: {0: 148, 1: 15, 2: 12, 3: 2, 4: 1}
-saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/ancestor_id_hist_config_20261217T162636Z.png
+ancestor-id count histogram: {0: 148, 1: 15, 2: 10, 3: 4, 4: 1}
+saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/ancestor_id_hist_config_20261217T172443Z.png
 per observed (9 with edges, 47 isolated omitted):
  observed  n  depth_min  depth_max  max_anc_ids
-      AKT 16          0          2            2
+      AKT 16          0          2            3
      MOMP  9          0          1            2
 Apoptosis  8          0          2            4
     ERK_1  8          0          1            1
@@ -28,11 +28,11 @@ Apoptosis  8          0          2            4
 top 40 / 178 by ancestor-id count (delta fixes truncated; full rows in `table`):
  observed  depth  n_anc  n_anc_ids  n_pred  ids                             fixes
 Apoptosis      2      4          4       2  510 Alpelisib=1,Navitoclax=1,S63845=1
+      AKT      2      3          3       2 6584      HER3_1=0,Lapatinib=1,RAS_1=0
+      AKT      2      3          3       2 6593      HER3_1=0,Lapatinib=1,RAS_1=0
     CASP3      2      3          3       2  504 Alpelisib=1,Navitoclax=1,S63845=1
     CASP7      2      3          3       2  431              Alpelisib=1,S63845=1
       AKT      2      2          2       1 1236                           FOXO3=0
-      AKT      2      2          2       1 6584              HER3_1=1,Lapatinib=1
-      AKT      2      2          2       1 6593              HER3_1=1,Lapatinib=1
     CASP3      2      2          2       1  505                           FOXO3=0
     CASP7      2      2          2       1  432                           FOXO3=0
    PRAS40      2      2          2       1 1237                           FOXO3=0
@@ -78,4 +78,4 @@ edges (predecessor → successor +delta):
   [508] → [510]  +Navitoclax=1,S63845=1
   [509] → [510]  +Alpelisib=1
 focus full fixes: Alpelisib=1,Navitoclax=1,S63845=1
-saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/focus_cone_config_Apoptosis_ids510_20261217T162636Z.png
+saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/focus_cone_config_Apoptosis_ids510_20261217T172443Z.png

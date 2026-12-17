@@ -1,9 +1,9 @@
 config: /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/config.json
 data:   /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/data.csv
-log:    /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_comparative_chains/analyze_comparative_chains_20261217T162626Z.log
-rows: 916  |  comparative: 738  (higher/lower=564, same=174)  |  absolute (dropped): 178
-id pairs 369  →  U multi-edges 366  (ordered=280, same=86)  |  simple edges 365  |  D ordered edges 280
-identity merges (≥2 ids): 157  |  self-comparisons: 3  |  skipped (other not comparative): 0
+log:    /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_comparative_chains/analyze_comparative_chains_20261217T172451Z.log
+rows: 908  |  comparative: 730  (higher/lower=556, same=174)  |  absolute (dropped): 178
+id pairs 365  →  U multi-edges 362  (ordered=276, same=86)  |  simple edges 361  |  D ordered edges 276
+identity merges (≥2 ids): 153  |  self-comparisons: 3  |  skipped (other not comparative): 0
   6619↔6620  ERK BT474 full - [6619, 6620]
   6617↔6618  EGFR BT474 full - [6617, 6618]
   6615↔6616  Proliferation BT474 full - [1014, 1258, 6527, 6529, 6615, 6616]
@@ -12,28 +12,28 @@ entity pairs with multiple id-pair edges: 1
     HCC1954 full
     ordered  (1275,1274)  Proliferation Trastuzumab=1 [1275, 1278, 6502]  →  Proliferation - [1059, 1272, 1274, 1415, 6501, 6503, 6505]
     same  {6501,6502}  Proliferation - [1059, 1272, 1274, 1415, 6501, 6503, 6505]  ≈  Proliferation Trastuzumab=1 [1275, 1278, 6502]
-components: 68  |  mixed observed: 0  |  mixed context: 12
+components: 67  |  mixed observed: 0  |  mixed context: 11
 all components share a single observed node
 counter-example(s): component with multiple contexts
   cc#4 size=10  n_contexts=2  observed=['Proliferation']
     BT474
     full
       [1007, 1008, 1013, 1014, 1015, 1017, 1021, 1039, 1040, 1258, 1259, 1260, 1261, 1262, 1263, 6527, 6528, 6529, 6530, 6615, 6616]
-      ['Alpelisib=1,HER3_1=0', 'Pertuzumab=1', 'Trastuzumab=1', 'Pertuzumab=1,Trastuzumab=1', 'Alpelisib=1,PIM=1']
+      ['Alpelisib=1,HER3_1=0', 'Alpelisib=1', 'Trastuzumab=1', 'Pertuzumab=1', '-']
     full +NRG1
       [1016, 1018, 1019, 1020, 1022]
-      ['Alpelisib=1', 'Alpelisib=1,HER3_1=0']
+      ['Alpelisib=1,HER3_1=0', 'Alpelisib=1']
   cc#6 size=39  n_contexts=3  observed=['Proliferation']
     T47D
     full
       [1025, 1026, 1027, 1029, 1033, 1035, 1036, 1254, 1255, 1405, 1406, 1407, 1408, 1409, 1410, 1411, 1412, 3001, 3002, 3003, 3004, 3009, 3010, 3021, 3022, 3029, 3030, 3035, 3036, 3043, 3044, 3057, 3058, 3059, 3060, 3069, 3070, 3071, 3072, 3073, 3074, 3075, 3076, 3081, 3082, 3083, 3084, 3085, 3086, 3087, 3088, 3089, 3090, 3091, 3092, 5001, 5002, 5003, 5004, 5009, 5010, 5011, 5012, 5033, 5037, 5045, 5061, 5062, 6519, 6520, 6521, 6522, 6523, 6524, 6525, 6526]
-      ['Alpelisib=1,Everolimus=1', 'Alpelisib=1,HER3_1=0', 'Trastuzumab=1', 'Palbociclib=1', 'Alpelisib=1']
+      ['Alpelisib=1,RBt=0', 'Alpelisib=1,Fulvestrant=1', 'Alpelisib=1,S63845=1', '-', 'Pertuzumab=1,Trastuzumab=1']
     full +IGF1
       [5038, 5043, 5044, 5046]
-      ['Alpelisib=1', 'Alpelisib=1,Everolimus=1']
+      ['Alpelisib=1,Everolimus=1', 'Alpelisib=1']
     full +NRG1
       [1028, 1030, 1031, 1032, 1034, 5031, 5032, 5034]
-      ['Alpelisib=1,HER3_1=0', 'Alpelisib=1,Everolimus=1', 'Alpelisib=1']
+      ['Alpelisib=1,Everolimus=1', 'Alpelisib=1', 'Alpelisib=1,HER3_1=0']
   cc#19 size=6  n_contexts=4  observed=['PIM']
     full
     BT474
@@ -47,7 +47,7 @@ counter-example(s): component with multiple contexts
       ['IL6=1', '-']
     T47D
       [1096, 1101, 1102]
-      ['-', 'IL6=1']
+      ['IL6=1', '-']
   cc#20 size=3  n_contexts=2  observed=['CASP3']
     BT474
     full
@@ -65,13 +65,13 @@ counter-example(s): component with multiple contexts
       ['Trametinib=1']
     MCF7 full
       [1401, 1402, 1403, 1404, 2001, 2002, 2003, 2004, 2007, 2008, 2011, 2012, 2025, 2026, 2041, 2042, 2073, 2074, 2089, 2090, 2091, 2092, 2097, 2098, 2099, 2100, 2109, 2110, 2111, 2112, 2113, 2114, 2115, 2116, 2121, 2122, 2123, 2124, 2133, 2134, 2135, 2136, 4001, 4002, 4003, 4004, 4006, 4007, 4008, 4009, 4010, 4034, 4035, 4036, 4037, 4038, 4042, 4043, 4049, 4056, 4058, 4059, 4060, 4063, 4064, 4065, 4066, 4077, 4078, 5063, 5065, 5067, 5069, 6514, 6516, 6518]
-      ['Alpelisib=1,Palbociclib=1', 'Fulvestrant=1,Gefitinib=1', 'Alpelisib=1,p27t=0', 'Alpelisib=1,PTEN_1=0', 'Alpelisib=1,Fulvestrant=1']
+      ['Alpelisib=1,p27t=0', 'Fulvestrant=1,Trastuzumab=1', 'Ipatasertib=1', 'Palbociclib=1', 'Alpelisib=1,Ipatasertib=1']
     MCF7 full +IGF1
       [4050, 4051, 4052, 4054]
       ['Alpelisib=1,Everolimus=1', 'Alpelisib=1']
     MCF7 full +NRG1
       [4044, 4045, 4046, 4048]
-      ['Alpelisib=1', 'Alpelisib=1,Everolimus=1']
+      ['Alpelisib=1,Everolimus=1', 'Alpelisib=1']
     MCF7 full+ES
       [6601]
       ['NF1=0']
@@ -88,7 +88,7 @@ counter-example(s): component with multiple contexts
     MCF7
     estrogen depletion
       [2033, 2034, 2035, 2039, 6594, 6595]
-      ['-', 'Alpelisib=1', 'NF1=0']
+      ['Alpelisib=1', '-', 'NF1=0']
     full
       [2030, 2040]
       ['Alpelisib=1']
@@ -137,27 +137,27 @@ counter-example(s): component with multiple contexts
     starvation +IGF1
       [4020, 4022, 4023]
       ['Everolimus=1', '-']
-  cc#56 size=4  n_contexts=4  observed=['HER2']
+  cc#59 size=4  n_contexts=4  observed=['CTNNB1']
     full
-    HCC1954
-      [6543, 6545]
+    BT474
+      [6603]
       ['-']
     MCF7
-      [6546, 6550]
+      [6605]
       ['-']
     SKBR3
-      [6547, 6549]
+      [6604, 6606, 6608]
       ['-']
     T47D
-      [6544, 6548]
+      [6607]
       ['-']
-  … and 2 more
-largest component: 43 nodes, 53 edges  →  /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_comparative_chains/largest_wcc_20261217T162626Z.png
-groups: 68
-size counts: {2: 16, 3: 10, 4: 12, 5: 4, 6: 11, 8: 9, 9: 1, 10: 1, 12: 1, 14: 1, 39: 1, 43: 1}
-path: 26  (≥3 entities: 10)  |  non-linear: 42  |  with same-edges: 28
+  … and 1 more
+largest component: 43 nodes, 53 edges  →  /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_comparative_chains/largest_wcc_20261217T172451Z.png
+groups: 67
+size counts: {2: 16, 3: 10, 4: 11, 5: 4, 6: 11, 8: 9, 9: 1, 10: 1, 12: 1, 14: 1, 39: 1, 43: 1}
+path: 26  (≥3 entities: 10)  |  non-linear: 41  |  with same-edges: 28
  depth  n_groups  size_min  size_max                                                      sizes
-   2.0        46         2         8                      {2: 16, 3: 7, 4: 8, 5: 2, 6: 6, 8: 7}
+   2.0        45         2         8                      {2: 16, 3: 7, 4: 7, 5: 2, 6: 6, 8: 7}
    3.0        16         3        39 {3: 2, 4: 3, 5: 2, 6: 4, 8: 1, 10: 1, 12: 1, 14: 1, 39: 1}
    4.0         1         9         9                                                     {9: 1}
    5.0         1        43        43                                                    {43: 1}
@@ -177,7 +177,6 @@ ERtranscription        3.0             1                   6
           ERK_2        2.0             1                   4
            ESR1        2.0             5                   3
           FOXO3        2.0             3                   4
-           HER2        2.0             1                   4
       HER2HER3c        2.0             1                   4
            HER3        2.0             1                   3
            HES1        2.0             1                   2
@@ -235,7 +234,6 @@ depth=2.0  size=4  branch  ['ERK_2']  BT474 starvation +EGF +NRG1
   hub deg=3: ERK_2 - [6032, 6034, 6040]
 depth=2.0  size=4  branch  ['Apoptosis']  BT474 full  same_edges=2
   hub deg=3: Apoptosis - [6531, 6533, 6535]
-depth=2.0  size=4  branch  ['HER2']  full
 depth=2.0  size=4  branch  ['CTNNB1']  full
   hub deg=3: CTNNB1 SKBR3 - [6604, 6606, 6608]
 depth=3.0  size=39  branch  ['Proliferation']  T47D  same_edges=8
@@ -253,7 +251,7 @@ depth=3.0  size=12  branch  ['Proliferation']  HCC1954 full  same_edges=3
 depth=3.0  size=10  branch  ['Proliferation']  BT474  same_edges=1
   Proliferation full Alpelisib=1,HER3_1=0 [1008, 1021]
   Proliferation full Alpelisib=1 [1007, 1013, 1015, 1017, 1040, 1260]
-  Proliferation full +NRG1 Alpelisib=1 [1016, 1019]
+  Proliferation full - [1014, 1258, 6527, 6529, 6615, 6616]
 depth=3.0  size=8  branch  ['Proliferation']  SKBR3 full  same_edges=1
   Proliferation Alpelisib=1,HER3_1=0 [1012]
   Proliferation Alpelisib=1 [1011, 1265, 1268]
@@ -267,13 +265,13 @@ depth=3.0  size=6  branch  ['pRB']  HCC1954 full  same_edges=1
   pRB - [6148, 6150, 6152, 6154, 6156]
   pRB Pertuzumab=1,Trastuzumab=1 [6153]
 depth=3.0  size=6  path  ['AKT']  BT474 full  same_edges=1
-  AKT HER3_1=0,Lapatinib=1 [6555, 6582]
-  AKT HER3_1=0 [6553, 6554]
-  AKT - [6552]
+  AKT HER3_1=0,Lapatinib=1,RAS_1=0 [6581, 6583]
+  AKT HER3_1=0,RAS_1=0 [6579, 6580]
+  AKT RAS_1=0 [6578]
 depth=3.0  size=6  path  ['AKT']  SKBR3 full  same_edges=1
-  AKT HER3_1=1,Lapatinib=1,RAS_1=0 [6590, 6592]
-  AKT HER3_1=0,RAS_1=0 [6588, 6589]
-  AKT RAS_1=0 [6587]
+  AKT HER3_1=0,Lapatinib=1 [6568, 6591]
+  AKT HER3_1=0 [6566, 6567]
+  AKT - [6565]
 depth=3.0  size=5  branch  ['Apoptosis']  ER+HER2- general
   Apoptosis Alpelisib=1,BAD=0 [1342]
   Apoptosis Alpelisib=1 [1341, 1345, 1349, 1357]
