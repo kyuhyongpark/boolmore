@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare wall times of identical profile tasks across commits.
 
-Loads ``manifest.json`` files under ``dev/profile/runs/``. Two runs are
+Loads ``manifest.json`` files under ``dev/benchmarks/profile/runs/``. Two runs are
 comparable only when ``task_fingerprint`` matches (same config hash, GA
 knobs, seed, core, etc.). Environment differences are reported as warnings
 but do not block comparison.
@@ -11,15 +11,15 @@ Examples
 ::
 
     # Table of all runs, grouped by task fingerprint
-    python boolmore/dev/profile/compare_runs.py
+    python boolmore/dev/benchmarks/profile/compare_runs.py
 
     # Compare two specific manifests (must share task fingerprint)
-    python boolmore/dev/profile/compare_runs.py \\
-        dev/profile/runs/<run_a>/manifest.json \\
-        dev/profile/runs/<run_b>/manifest.json
+    python boolmore/dev/benchmarks/profile/compare_runs.py \\
+        dev/benchmarks/profile/runs/<run_a>/manifest.json \\
+        dev/benchmarks/profile/runs/<run_b>/manifest.json
 
     # Restrict to one task name
-    python boolmore/dev/profile/compare_runs.py --task ga_breast_cancer
+    python boolmore/dev/benchmarks/profile/compare_runs.py --task ga_breast_cancer
 """
 
 from __future__ import annotations
@@ -260,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not runs:
         print(f"No profile runs found under {args.runs_dir}")
-        print("Create one with: python boolmore/dev/profile/run_ga.py")
+        print("Create one with: python boolmore/dev/benchmarks/profile/run_ga.py")
         return 1
 
     if args.manifests and len(args.manifests) >= 2:

@@ -16,7 +16,7 @@
 # - Pooled (scramble × fix × boot) entity Δ boxplots
 # - Flat-score scatter: cubewalkers vs LDOI (Pearson *r*)
 #
-# Prints to stdout and writes a log (+ plots) under `dev/cubewalkers/logs/` (overwritten
+# Prints to stdout and writes a log (+ plots) under `dev/nav/logs/` (overwritten
 # each full run). ``SMOKE=1`` writes separate ``*_smoke`` artifacts so it does
 # not clobber full-run outputs.
 #

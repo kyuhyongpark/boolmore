@@ -17,7 +17,7 @@
 # | asynchronous_set   | 2048 | 1200  | 24       |
 # | asynchronous       | 2048 | 16000 | 3200     |
 #
-# Outputs overwrite under `dev/cubewalkers/logs/cw_compare_update_schemes/`.
+# Outputs overwrite under `dev/benchmarks/logs/cw_compare_update_schemes/`.
 # Use `SMOKE=1` for a tiny end-to-end check.
 #
 # **Timing notes**

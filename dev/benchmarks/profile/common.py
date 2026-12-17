@@ -1,6 +1,6 @@
 """Shared helpers for commit-comparable GA profile runs.
 
-Run artifacts live under ``dev/profile/runs/`` (gitignored). Each run writes
+Run artifacts live under ``dev/benchmarks/profile/runs/`` (gitignored). Each run writes
 ``manifest.json`` (machine-readable) and ``console.log`` (tee of stdout).
 """
 

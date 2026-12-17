@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Profile breast-cancer GA wall time for the current commit.
 
-Writes under ``dev/profile/runs/<stamp>_<sha>_ga_breast_cancer/``:
+Writes under ``dev/benchmarks/profile/runs/<stamp>_<sha>_ga_breast_cancer/``:
 
 * ``manifest.json`` — task knobs, git/env fingerprint, wall times, scores
 * ``console.log`` — full stdout tee
@@ -14,9 +14,9 @@ Examples
 --------
 ::
 
-    python boolmore/dev/profile/run_ga.py
-    python boolmore/dev/profile/run_ga.py --core 4 --total-iter 5
-    python boolmore/dev/profile/run_ga.py --note "after fingerprint fix"
+    python boolmore/dev/benchmarks/profile/run_ga.py
+    python boolmore/dev/benchmarks/profile/run_ga.py --core 4 --total-iter 5
+    python boolmore/dev/benchmarks/profile/run_ga.py --note "after fingerprint fix"
 """
 
 from __future__ import annotations
@@ -27,8 +27,9 @@ import sys
 from pathlib import Path
 from time import perf_counter
 
-# Allow ``python boolmore/dev/profile/run_ga.py`` without installing the helper
-# as a package; boolmore itself must still be importable (editable install).
+# Allow ``python boolmore/dev/benchmarks/profile/run_ga.py`` without installing
+# the helper as a package; boolmore itself must still be importable (editable
+# install).
 _PROFILE_DIR = Path(__file__).resolve().parent
 if str(_PROFILE_DIR) not in sys.path:
     sys.path.insert(0, str(_PROFILE_DIR))
@@ -69,7 +70,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(
         description=(
             "Run a fixed breast-cancer GA profile for the current git commit "
-            "and write a comparable manifest under dev/profile/runs/."
+            "and write a comparable manifest under "
+            "dev/benchmarks/profile/runs/."
         )
     )
     p.add_argument(

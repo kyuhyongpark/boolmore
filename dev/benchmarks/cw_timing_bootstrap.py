@@ -8,7 +8,7 @@
 #
 # Update scheme is selected by `UPDATE_SCHEME` near the top
 # (`asynchronous` | `asynchronous_set` | `synchronous`). Outputs (log,
-# README, plots) overwrite under `dev/cubewalkers/logs/cw_timing_bootstrap/<scheme>/`.
+# README, plots) overwrite under `dev/benchmarks/logs/cw_timing_bootstrap/<scheme>/`.
 #
 # Each sweep reports consecutive setting ΔNAV (B−A) by reusing per-setting
 # bootstrap mean replicates (no second walker resample), a third panel of

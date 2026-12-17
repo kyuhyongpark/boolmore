@@ -30,7 +30,7 @@
 # 4. Pooled (fix × bootstrap) Δ clouds → separate node-by-node and
 #    entity-by-entity box plots + per-item / global |Δ| / RMSE / bias stats
 #
-# Prints to stdout and writes a log (+ plots) under `dev/cubewalkers/logs/` (overwritten
+# Prints to stdout and writes a log (+ plots) under `dev/nav/logs/` (overwritten
 # each full run). ``SMOKE=1`` writes separate ``*_smoke`` artifacts so it does
 # not clobber full-run outputs.
 #
