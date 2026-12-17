@@ -1,6 +1,7 @@
-file: /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/data.csv
-log:  /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/check_nav_import/check_nav_import_20261217T155520Z.log
-rows: 916
+file:  /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/data.csv
+model: /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/parsimonious.bnet
+log:   /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/check_nav_import/check_nav_import_20261217T162613Z.log
+rows:  916
 headers:
   'id'  ->  'id'
   'Culture'  ->  'culture'
@@ -17,6 +18,8 @@ headers:
   'Model'  ->  'model'
   'Provenance'  ->  'provenance'
   'Notes'  ->  'notes'
+
+model nodes: 212
 
 default roles:
   id       aliases=['ID']  matches=['id']
@@ -61,6 +64,10 @@ outcome parse errors: 0
 co-located outcome errors: 0
 
 comparative pair errors (missing id / different observed / reciprocal): 0
+
+model node coverage issues (report-only; not dropped): 0
+
+model node coverage: all observed/context/intervention nodes OK
 parse failures (one example cell per message):
 
 merge failures (one example row per message):

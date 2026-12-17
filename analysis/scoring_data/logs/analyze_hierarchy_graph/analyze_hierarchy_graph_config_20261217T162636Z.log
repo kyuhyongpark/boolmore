@@ -1,5 +1,5 @@
 config: case_study/breast_cancer/config.json
-log:    /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/analyze_hierarchy_graph_config_20261217T155606Z.log
+log:    /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/analyze_hierarchy_graph_config_20261217T162636Z.log
 experiments: 916
 hierarchy (scoring): True
 generate_defaults: False
@@ -12,7 +12,7 @@ after prune: 178 nodes, 37 edges (removed 12 shortcuts)
 graph depth histogram: {0: 148, 1: 19, 2: 11}
 experiments: 178
 ancestor-id count histogram: {0: 148, 1: 15, 2: 12, 3: 2, 4: 1}
-saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/ancestor_id_hist_config_20261217T155606Z.png
+saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/ancestor_id_hist_config_20261217T162636Z.png
 per observed (9 with edges, 47 isolated omitted):
  observed  n  depth_min  depth_max  max_anc_ids
       AKT 16          0          2            2
@@ -78,4 +78,4 @@ edges (predecessor → successor +delta):
   [508] → [510]  +Navitoclax=1,S63845=1
   [509] → [510]  +Alpelisib=1
 focus full fixes: Alpelisib=1,Navitoclax=1,S63845=1
-saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/focus_cone_config_Apoptosis_ids510_20261217T155606Z.png
+saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/focus_cone_config_Apoptosis_ids510_20261217T162636Z.png

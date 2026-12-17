@@ -326,6 +326,7 @@ def _snapshot_batch_assets(
         import_NAV_exps(
             str(staging),
             node_names=node_names,
+            write_preprocessed=True,
             **_nav_column_kwargs(config_dict),
         )
         preprocessed = staging.with_name(f"{staging.stem}_preprocessed.csv")

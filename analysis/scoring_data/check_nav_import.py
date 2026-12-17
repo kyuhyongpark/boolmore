@@ -23,7 +23,11 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from boolmore.evaluation.agreement import check_co_located_outcomes
+from boolmore.evaluation.agreement import (
+    _related_node_names,
+    check_co_located_outcomes,
+)
+from boolmore.io.load import load_primes
 from boolmore.io.nav import (
     _COMPARATIVE_INVERSE,
     _DEFAULT_FIXES_COLS,
@@ -70,6 +74,7 @@ class Tee:
 # %%
 REPO = project_root()
 DATA = REPO / "case_study" / "breast_cancer" / "data.csv"
+MODEL = REPO / "case_study" / "breast_cancer" / "parsimonious.bnet"
 
 LOG_DIR = Path(__file__).resolve().parent / "logs" / "check_nav_import"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -344,6 +349,55 @@ def _collect_uniqueness_violations(
     return violations
 
 
+def _model_node_issue(
+    role: str,
+    name: str,
+    model_nodes: set[str],
+) -> str | None:
+    """Return an error message if ``name`` is not covered by the model.
+
+    Observed names may be entity bases (``ERK`` with ``ERK_1`` / ``ERK_2``
+    siblings). Context / intervention fixes must name an exact model node.
+    """
+    related = _related_node_names(name, model_nodes)
+    if role == "observed":
+        if related:
+            return None
+        return (
+            f"observed {name!r} not in model "
+            f"(no {name!r} / {name}_<int> siblings)"
+        )
+    if name in model_nodes:
+        return None
+    if related:
+        return (
+            f"{role} node {name!r} not an exact model node "
+            f"(related siblings: {sorted(related)})"
+        )
+    return f"{role} node {name!r} not in model"
+
+
+def _collect_model_node_violations(
+    rows: Sequence[ParsedRow],
+    model_nodes: set[str],
+) -> list[tuple[str, str]]:
+    """Report-only model coverage issues for observed / context / intervention."""
+    violations: list[tuple[str, str]] = []
+    for row in rows:
+        msg = _model_node_issue("observed", row.observed, model_nodes)
+        if msg is not None:
+            violations.append((row.row_id, msg))
+        for node, _value in row.context:
+            msg = _model_node_issue("context", node, model_nodes)
+            if msg is not None:
+                violations.append((row.row_id, msg))
+        for node, _value in row.intervention:
+            msg = _model_node_issue("intervention", node, model_nodes)
+            if msg is not None:
+                violations.append((row.row_id, msg))
+    return violations
+
+
 # %% [markdown]
 # ## 1. Inspect headers vs `import_NAV_exps` defaults
 
@@ -371,12 +425,16 @@ else:
     resolved_context = []
     resolved_intervention = []
 
-print(f"file: {DATA}")
-print(f"log:  {LOG_PATH}")
-print(f"rows: {len(rows)}")
+print(f"file:  {DATA}")
+print(f"model: {MODEL}")
+print(f"log:   {LOG_PATH}")
+print(f"rows:  {len(rows)}")
 print("headers:")
 for h in headers:
     print(f"  {h!r}  ->  {_normalize_header(h)!r}")
+
+MODEL_NODES = set(load_primes(MODEL))
+print(f"\nmodel nodes: {len(MODEL_NODES)}")
 
 print("\ndefault roles:")
 for role, aliases in [
@@ -605,7 +663,23 @@ _report_grouped(
 )
 
 # %% [markdown]
-# ## 5. Example problematic cells
+# ## 5. Model node coverage
+#
+# Every observed / context / intervention node must be covered by ``MODEL``.
+# Observed may be an entity base with ``base_<int>`` siblings (NAV scoring).
+# Context and intervention fixes must name an exact model node.
+
+# %%
+model_node_violations = _collect_model_node_violations(parsed_rows, MODEL_NODES)
+_report_grouped(
+    "model node coverage issues (report-only; not dropped)",
+    model_node_violations,
+)
+if not model_node_violations:
+    print("\nmodel node coverage: all observed/context/intervention nodes OK")
+
+# %% [markdown]
+# ## 6. Example problematic cells
 
 # %%
 print("parse failures (one example cell per message):")
@@ -659,7 +733,7 @@ for rid, msg in comparative_errors:
                 )
 
 # %% [markdown]
-# ## 6. Import trial
+# ## 7. Import trial
 #
 # Rows that still violate NAV constraints (including comparative pairs and
 # co-located outcomes) are dropped for this trial.

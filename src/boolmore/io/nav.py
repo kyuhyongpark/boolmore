@@ -559,6 +559,7 @@ def import_NAV_exps(
     fixes_allow_override: bool | None = None,
     node_names: Sequence[str] | None = None,
     weight_mode: Literal["imported", "provenance_triple"] = "imported",
+    write_preprocessed: bool = False,
 ) -> list[NAVExperiment]:
     """Import NAV experiments from a ``.tsv`` or ``.csv`` file.
 
@@ -600,11 +601,16 @@ def import_NAV_exps(
         Boolean ``k=1`` (``0.5``) is assumed.
     weight_mode :
         ``"imported"`` (default) keeps the CSV weight column.
-        ``"provenance_triple"`` recalculates weights per provenance from the
-        count of unique ``(context, intervention, observed)`` triples:
+        ``"provenance_triple"`` recalculates weights in memory per provenance
+        from the count of unique ``(context, intervention, observed)`` triples:
         absolute statements get weight ``1``; comparative statements share the
-        remainder evenly. Recalculated weights are written to
-        ``{stem}_preprocessed.csv`` (input file is never modified).
+        remainder evenly.
+    write_preprocessed :
+        When ``True``, and preprocessing would change the on-disk form
+        (normalized fixes, added ``Outcome range``, and/or recalculated
+        weights), write ``{stem}_preprocessed.csv`` beside the input (always
+        overwritten). Default ``False`` so source trees are not littered;
+        batch snapshotting opts in. The input file is never modified.
 
     Notes
     -----
@@ -618,12 +624,13 @@ def import_NAV_exps(
 
     When an ``Outcome range`` column is present, each row is checked against
     the range resolved from the outcome column; matching ranges are treated as
-    already audited (no rewrite of outcomes). When the column is absent and
-    outcomes are not already ``lo,hi`` strings, or when fixes need normalizing,
-    or when ``weight_mode="provenance_triple"``, a ``{stem}_preprocessed.csv``
-    is written beside the input (always overwritten). No file is written when
-    preprocessing is unnecessary, or when the input stem already ends with
-    ``_preprocessed``.
+    already audited (no rewrite of outcomes). When ``write_preprocessed`` is
+    ``True`` and the column is absent and outcomes are not already ``lo,hi``
+    strings, or when fixes need normalizing, or when
+    ``weight_mode="provenance_triple"``, a ``{stem}_preprocessed.csv`` is
+    written beside the input (always overwritten). No file is written when
+    ``write_preprocessed`` is ``False``, preprocessing is unnecessary, or the
+    input stem already ends with ``_preprocessed``.
 
     Extra columns (not id / weight / observed / outcome / Outcome range /
     fixes or context/intervention columns) are stored on each experiment as
@@ -889,8 +896,10 @@ def import_NAV_exps(
 
     skip_write = path.stem.endswith("_preprocessed")
     needs_write = (
-        needs_fixes_rewrite or needs_outcome_ranges or recalculate_weights
-    ) and not skip_write
+        write_preprocessed
+        and (needs_fixes_rewrite or needs_outcome_ranges or recalculate_weights)
+        and not skip_write
+    )
     if needs_write:
         out_headers = list(headers)
         if existing_range_idx is None:

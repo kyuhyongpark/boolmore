@@ -89,7 +89,7 @@ def test_import_writes_preprocessed_csv(tmp_path: Path):
     preprocessed = tmp_path / "data_preprocessed.csv"
     assert not preprocessed.exists()
 
-    from_tsv = import_NAV_exps(tsv)
+    from_tsv = import_NAV_exps(tsv, write_preprocessed=True)
     assert preprocessed.exists()
     assert from_tsv[0].outcome == "Some"
 
@@ -114,6 +114,18 @@ def test_import_writes_preprocessed_csv(tmp_path: Path):
     assert not (tmp_path / "data_preprocessed_preprocessed.csv").exists()
 
 
+def test_import_default_skips_preprocessed_write(tmp_path: Path):
+    tsv = _write(
+        tmp_path / "data.tsv",
+        "ID\tScore\tSource\tPerturbation\tObserved node\tCategorization\n"
+        "1\t1.0\tA=1\tB KO, C CA\tD\tSome\n",
+    )
+
+    exps = import_NAV_exps(tsv)
+    assert exps[0].outcome == "Some"
+    assert not (tmp_path / "data_preprocessed.csv").exists()
+
+
 def test_preprocessed_csv_always_overwritten(tmp_path: Path):
     tsv = _write(
         tmp_path / "data.tsv",
@@ -122,7 +134,7 @@ def test_preprocessed_csv_always_overwritten(tmp_path: Path):
     )
     preprocessed = _write(tmp_path / "data_preprocessed.csv", "sentinel\n")
 
-    import_NAV_exps(tsv)
+    import_NAV_exps(tsv, write_preprocessed=True)
 
     text = preprocessed.read_text(encoding="utf-8")
     assert "sentinel" not in text
@@ -524,7 +536,7 @@ def test_import_comparative_outcomes(tmp_path: Path):
         "4,0.5,,,C,same as 3\n",
     )
 
-    exps = import_NAV_exps(csv_path)
+    exps = import_NAV_exps(csv_path, write_preprocessed=True)
     assert exps[0].outcome == ComparativeOutcome(relation="higher", other_id=2)
     assert exps[1].outcome == ComparativeOutcome(relation="lower", other_id=1)
     assert exps[2].outcome == ComparativeOutcome(relation="same", other_id=4)
@@ -563,6 +575,7 @@ def test_import_comparative_outcome_range_uses_entity_max_level(tmp_path: Path):
             "Proliferation_3",
             "Proliferation_4",
         ],
+        write_preprocessed=True,
     )
 
     preprocessed = tmp_path / "data_preprocessed.csv"
@@ -705,7 +718,11 @@ def test_provenance_triple_weights_mixed_and_writes_preprocessed(tmp_path: Path)
     )
     original = csv_path.read_bytes()
 
-    exps = import_NAV_exps(csv_path, weight_mode="provenance_triple")
+    exps = import_NAV_exps(
+        csv_path,
+        weight_mode="provenance_triple",
+        write_preprocessed=True,
+    )
     assert [exp.weight for exp in exps] == pytest.approx([1.0, 0.75, 0.75, 0.75, 0.75])
     assert sum(exp.weight for exp in exps) == pytest.approx(4.0)
     assert csv_path.read_bytes() == original
@@ -716,6 +733,20 @@ def test_provenance_triple_weights_mixed_and_writes_preprocessed(tmp_path: Path)
         rows = list(csv.reader(f))
     assert rows[0][1] == "Score"
     assert [row[1] for row in rows[1:]] == ["1", "0.75", "0.75", "0.75", "0.75"]
+
+
+def test_provenance_triple_default_skips_preprocessed_write(tmp_path: Path):
+    csv_path = _write(
+        tmp_path / "data.csv",
+        "ID,Score,Source,Perturbation,Observed node,Categorization,Provenance\n"
+        "1,9.0,A=1,,B,ON,Fig1\n"
+        "2,9.0,A=0,,B,higher than 3,Fig1\n"
+        "3,9.0,C=0,,B,lower than 2,Fig1\n",
+    )
+
+    exps = import_NAV_exps(csv_path, weight_mode="provenance_triple")
+    assert [exp.weight for exp in exps] == pytest.approx([1.0, 1.0, 1.0])
+    assert not (tmp_path / "data_preprocessed.csv").exists()
 
 
 def test_provenance_triple_weights_comparative_only(tmp_path: Path):
@@ -731,6 +762,7 @@ def test_provenance_triple_weights_comparative_only(tmp_path: Path):
     exps = import_NAV_exps(csv_path, weight_mode="provenance_triple")
     # 4 unique triples, 0 absolute → each of 4 comps gets 1.0
     assert [exp.weight for exp in exps] == pytest.approx([1.0, 1.0, 1.0, 1.0])
+    assert not (tmp_path / "data_preprocessed.csv").exists()
 
 
 def test_provenance_triple_missing_column_raises(tmp_path: Path):
@@ -754,7 +786,11 @@ def test_provenance_triple_on_preprocessed_input_skips_write(tmp_path: Path):
         '3,9.0,,,B,lower than 2,P,"0.5,1.0"\n',
     )
 
-    exps = import_NAV_exps(csv_path, weight_mode="provenance_triple")
+    exps = import_NAV_exps(
+        csv_path,
+        weight_mode="provenance_triple",
+        write_preprocessed=True,
+    )
     # N=3 triples, 1 abs, 2 comps → comps share 2 → weight 1 each
     assert [exp.weight for exp in exps] == pytest.approx([1.0, 1.0, 1.0])
     assert not (tmp_path / "data_preprocessed_preprocessed.csv").exists()
