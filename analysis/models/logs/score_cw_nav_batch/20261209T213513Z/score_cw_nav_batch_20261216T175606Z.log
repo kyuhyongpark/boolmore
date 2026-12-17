@@ -1,0 +1,270 @@
+run_dir: /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z
+config:  /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/config.json
+data:    /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/data.csv
+log:     /home/troonmel/Boolmore/boolmore/analysis/models/logs/score_cw_nav_batch/20261209T213513Z/score_cw_nav_batch_20261216T175606Z.log
+SMOKE:   False
+N_WALKERS=2048  N_TIME_STEPS=None  T_WINDOW=None
+UPDATE_SCHEME=asynchronous_set  SET_UPDATE_PROB=0.5
+drug column: Drug treatment/intervention
+checking CubeWalkers / CUDA …
+CubeWalkers OK
+building full evaluator …
+Loading base model from /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/base.pkl
+Base model loaded.
+Loading experimental data from /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/data.csv
+Experimental data loaded.
+experiments: 854
+total weight: 667.0
+distinct interventions: 215
+outcomes: {'1.0': 148, '0.0': 96, '0.1': 1, '0.25': 4, '0.5': 2, '0.75': 1, '0.8': 2, '0.2': 1, '0.6': 1, '0.02': 3, '0.04': 2, '0.32': 1, '0.06': 1, '0.28': 1}
+comparative outcomes: 590
+
+multi_objective: Cell line='MCF7' (199 experiments, weight 158.0)
+
+drug assignments: 854 rows, 569 non-empty
+seeds to score: 30
+experiments: 854  unique fixes: 215
+
+=== seed 000  seed_000_9326_gen54.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 441.75 / 667.0 (66.2%); partial: 125.09 / 158.0 (79.2%)  (0.05s)
+  cw1:  score: 383.11 / 667.0 (57.4%); partial: 111.5 / 158.0 (70.6%)  (84.15s)
+  cw2:  score: 380.42 / 667.0 (57.0%); partial: 111.28 / 158.0 (70.4%)  (82.94s)
+  cw3:  score: 371.85 / 667.0 (55.7%); partial: 107.31 / 158.0 (67.9%)  (170.78s)
+  deltas (cw3 - x):  d3_1=-11.265  d3_2=-8.574  d3_ldoi=-69.898
+
+=== seed 001  seed_001_9920_gen37.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 433.29 / 667.0 (65.0%); partial: 119.31 / 158.0 (75.5%)  (0.05s)
+  cw1:  score: 400.56 / 667.0 (60.1%); partial: 104.68 / 158.0 (66.3%)  (84.70s)
+  cw2:  score: 407.87 / 667.0 (61.2%); partial: 107.37 / 158.0 (68.0%)  (41.78s)
+  cw3:  score: 401.15 / 667.0 (60.1%); partial: 105.12 / 158.0 (66.5%)  (169.14s)
+  deltas (cw3 - x):  d3_1=+0.594  d3_2=-6.718  d3_ldoi=-32.136
+
+=== seed 002  seed_002_9929_gen68.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 414.89 / 667.0 (62.2%); partial: 122.71 / 158.0 (77.7%)  (0.04s)
+  cw1:  score: 364.8 / 667.0 (54.7%); partial: 104.79 / 158.0 (66.3%)  (85.76s)
+  cw2:  score: 370.91 / 667.0 (55.6%); partial: 108.53 / 158.0 (68.7%)  (67.42s)
+  cw3:  score: 365.21 / 667.0 (54.8%); partial: 105.72 / 158.0 (66.9%)  (232.93s)
+  deltas (cw3 - x):  d3_1=+0.414  d3_2=-5.695  d3_ldoi=-49.682
+
+=== seed 003  seed_003_9821_gen66.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 437.67 / 667.0 (65.6%); partial: 120.5 / 158.0 (76.3%)  (0.04s)
+  cw1:  score: 385.2 / 667.0 (57.8%); partial: 102.96 / 158.0 (65.2%)  (87.03s)
+  cw2:  score: 391.99 / 667.0 (58.8%); partial: 104.72 / 158.0 (66.3%)  (42.33s)
+  cw3:  score: 368.24 / 667.0 (55.2%); partial: 93.48 / 158.0 (59.2%)  (353.11s)
+  deltas (cw3 - x):  d3_1=-16.952  d3_2=-23.744  d3_ldoi=-69.421
+
+=== seed 004  seed_004_9928_gen64.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 406.37 / 667.0 (60.9%); partial: 122.21 / 158.0 (77.3%)  (0.04s)
+  cw1:  score: 383.19 / 667.0 (57.4%); partial: 105.71 / 158.0 (66.9%)  (87.24s)
+  cw2:  score: 382.0 / 667.0 (57.3%); partial: 106.09 / 158.0 (67.1%)  (112.24s)
+  cw3:  score: 379.63 / 667.0 (56.9%); partial: 105.01 / 158.0 (66.5%)  (353.84s)
+  deltas (cw3 - x):  d3_1=-3.562  d3_2=-2.372  d3_ldoi=-26.741
+
+=== seed 005  seed_005_9937_gen81.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 447.6 / 667.0 (67.1%); partial: 121.87 / 158.0 (77.1%)  (0.06s)
+  cw1:  score: 400.51 / 667.0 (60.0%); partial: 109.83 / 158.0 (69.5%)  (85.87s)
+  cw2:  score: 402.3 / 667.0 (60.3%); partial: 109.45 / 158.0 (69.3%)  (39.46s)
+  cw3:  score: 394.51 / 667.0 (59.1%); partial: 105.99 / 158.0 (67.1%)  (352.44s)
+  deltas (cw3 - x):  d3_1=-6.004  d3_2=-7.785  d3_ldoi=-53.089
+
+=== seed 006  seed_006_9934_gen68.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 412.07 / 667.0 (61.8%); partial: 121.71 / 158.0 (77.0%)  (0.09s)
+  cw1:  score: 365.61 / 667.0 (54.8%); partial: 102.41 / 158.0 (64.8%)  (84.42s)
+  cw2:  score: 370.69 / 667.0 (55.6%); partial: 105.41 / 158.0 (66.7%)  (62.90s)
+  cw3:  score: 363.7 / 667.0 (54.5%); partial: 101.94 / 158.0 (64.5%)  (344.68s)
+  deltas (cw3 - x):  d3_1=-1.916  d3_2=-6.992  d3_ldoi=-48.374
+
+=== seed 007  seed_007_9881_gen53.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 426.15 / 667.0 (63.9%); partial: 121.82 / 158.0 (77.1%)  (0.05s)
+  cw1:  score: 346.35 / 667.0 (51.9%); partial: 93.44 / 158.0 (59.1%)  (85.53s)
+  cw2:  score: 348.67 / 667.0 (52.3%); partial: 93.4 / 158.0 (59.1%)  (90.78s)
+  cw3:  score: 331.49 / 667.0 (49.7%); partial: 88.36 / 158.0 (55.9%)  (349.53s)
+  deltas (cw3 - x):  d3_1=-14.856  d3_2=-17.179  d3_ldoi=-94.652
+
+=== seed 008  seed_008_9826_gen63.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 450.04 / 667.0 (67.5%); partial: 120.31 / 158.0 (76.1%)  (0.05s)
+  cw1:  score: 404.96 / 667.0 (60.7%); partial: 107.75 / 158.0 (68.2%)  (85.77s)
+  cw2:  score: 408.94 / 667.0 (61.3%); partial: 109.45 / 158.0 (69.3%)  (39.27s)
+  cw3:  score: 400.9 / 667.0 (60.1%); partial: 105.46 / 158.0 (66.7%)  (349.11s)
+  deltas (cw3 - x):  d3_1=-4.054  d3_2=-8.036  d3_ldoi=-49.142
+
+=== seed 009  seed_009_9634_gen70.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 412.18 / 667.0 (61.8%); partial: 123.39 / 158.0 (78.1%)  (0.05s)
+  cw1:  score: 372.9 / 667.0 (55.9%); partial: 108.49 / 158.0 (68.7%)  (86.97s)
+  cw2:  score: 377.45 / 667.0 (56.6%); partial: 110.13 / 158.0 (69.7%)  (71.74s)
+  cw3:  score: 368.9 / 667.0 (55.3%); partial: 104.81 / 158.0 (66.3%)  (353.42s)
+  deltas (cw3 - x):  d3_1=-4.006  d3_2=-8.555  d3_ldoi=-43.279
+
+=== seed 010  seed_010_9720_gen60.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 448.94 / 667.0 (67.3%); partial: 120.64 / 158.0 (76.4%)  (0.05s)
+  cw1:  score: 396.19 / 667.0 (59.4%); partial: 106.17 / 158.0 (67.2%)  (86.15s)
+  cw2:  score: 397.31 / 667.0 (59.6%); partial: 105.5 / 158.0 (66.8%)  (44.35s)
+  cw3:  score: 389.53 / 667.0 (58.4%); partial: 103.12 / 158.0 (65.3%)  (352.27s)
+  deltas (cw3 - x):  d3_1=-6.660  d3_2=-7.774  d3_ldoi=-59.413
+
+=== seed 011  seed_011_9489_gen51.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 441.32 / 667.0 (66.2%); partial: 121.59 / 158.0 (77.0%)  (0.05s)
+  cw1:  score: 357.75 / 667.0 (53.6%); partial: 94.47 / 158.0 (59.8%)  (88.53s)
+  cw2:  score: 357.56 / 667.0 (53.6%); partial: 95.38 / 158.0 (60.4%)  (82.57s)
+  cw3:  score: 351.1 / 667.0 (52.6%); partial: 93.77 / 158.0 (59.3%)  (357.02s)
+  deltas (cw3 - x):  d3_1=-6.649  d3_2=-6.460  d3_ldoi=-90.215
+
+=== seed 012  seed_012_9926_gen69.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 457.53 / 667.0 (68.6%); partial: 124.59 / 158.0 (78.9%)  (0.04s)
+  cw1:  score: 392.37 / 667.0 (58.8%); partial: 100.71 / 158.0 (63.7%)  (86.30s)
+  cw2:  score: 384.83 / 667.0 (57.7%); partial: 98.11 / 158.0 (62.1%)  (76.34s)
+  cw3:  score: 357.18 / 667.0 (53.6%); partial: 91.06 / 158.0 (57.6%)  (348.21s)
+  deltas (cw3 - x):  d3_1=-35.191  d3_2=-27.650  d3_ldoi=-100.348
+
+=== seed 013  seed_013_7725_gen53.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 447.28 / 667.0 (67.1%); partial: 120.54 / 158.0 (76.3%)  (0.05s)
+  cw1:  score: 403.99 / 667.0 (60.6%); partial: 109.78 / 158.0 (69.5%)  (84.03s)
+  cw2:  score: 406.01 / 667.0 (60.9%); partial: 109.79 / 158.0 (69.5%)  (39.85s)
+  cw3:  score: 398.33 / 667.0 (59.7%); partial: 105.96 / 158.0 (67.1%)  (342.58s)
+  deltas (cw3 - x):  d3_1=-5.663  d3_2=-7.678  d3_ldoi=-48.948
+
+=== seed 014  seed_014_8122_gen54.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 445.2 / 667.0 (66.7%); partial: 120.56 / 158.0 (76.3%)  (0.05s)
+  cw1:  score: 407.94 / 667.0 (61.2%); partial: 109.79 / 158.0 (69.5%)  (86.61s)
+  cw2:  score: 410.72 / 667.0 (61.6%); partial: 109.49 / 158.0 (69.3%)  (40.46s)
+  cw3:  score: 404.77 / 667.0 (60.7%); partial: 108.02 / 158.0 (68.4%)  (353.11s)
+  deltas (cw3 - x):  d3_1=-3.175  d3_2=-5.949  d3_ldoi=-40.434
+
+=== seed 015  seed_015_9730_gen66.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 435.49 / 667.0 (65.3%); partial: 130.89 / 158.0 (82.8%)  (0.04s)
+  cw1:  score: 403.84 / 667.0 (60.5%); partial: 122.42 / 158.0 (77.5%)  (86.72s)
+  cw2:  score: 401.97 / 667.0 (60.3%); partial: 118.47 / 158.0 (75.0%)  (78.20s)
+  cw3:  score: 358.17 / 667.0 (53.7%); partial: 105.39 / 158.0 (66.7%)  (353.54s)
+  deltas (cw3 - x):  d3_1=-45.669  d3_2=-43.796  d3_ldoi=-77.318
+
+=== seed 016  seed_016_9439_gen62.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 407.59 / 667.0 (61.1%); partial: 123.13 / 158.0 (77.9%)  (0.04s)
+  cw1:  score: 391.28 / 667.0 (58.7%); partial: 110.01 / 158.0 (69.6%)  (87.39s)
+  cw2:  score: 390.38 / 667.0 (58.5%); partial: 109.4 / 158.0 (69.2%)  (109.84s)
+  cw3:  score: 387.46 / 667.0 (58.1%); partial: 108.27 / 158.0 (68.5%)  (355.48s)
+  deltas (cw3 - x):  d3_1=-3.815  d3_2=-2.918  d3_ldoi=-20.130
+
+=== seed 017  seed_017_9933_gen74.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 429.4 / 667.0 (64.4%); partial: 126.68 / 158.0 (80.2%)  (0.04s)
+  cw1:  score: 402.73 / 667.0 (60.4%); partial: 116.58 / 158.0 (73.8%)  (86.63s)
+  cw2:  score: 403.98 / 667.0 (60.6%); partial: 116.71 / 158.0 (73.9%)  (60.80s)
+  cw3:  score: 405.36 / 667.0 (60.8%); partial: 116.57 / 158.0 (73.8%)  (355.03s)
+  deltas (cw3 - x):  d3_1=+2.629  d3_2=+1.383  d3_ldoi=-24.041
+
+=== seed 018  seed_018_9920_gen66.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 450.16 / 667.0 (67.5%); partial: 123.39 / 158.0 (78.1%)  (0.05s)
+  cw1:  score: 397.19 / 667.0 (59.5%); partial: 106.3 / 158.0 (67.3%)  (84.68s)
+  cw2:  score: 406.81 / 667.0 (61.0%); partial: 110.25 / 158.0 (69.8%)  (40.41s)
+  cw3:  score: 394.64 / 667.0 (59.2%); partial: 104.82 / 158.0 (66.3%)  (343.10s)
+  deltas (cw3 - x):  d3_1=-2.556  d3_2=-12.177  d3_ldoi=-55.526
+
+=== seed 019  seed_019_9938_gen46.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 394.33 / 667.0 (59.1%); partial: 126.15 / 158.0 (79.8%)  (0.04s)
+  cw1:  score: 392.38 / 667.0 (58.8%); partial: 122.86 / 158.0 (77.8%)  (87.10s)
+  cw2:  score: 390.32 / 667.0 (58.5%); partial: 122.15 / 158.0 (77.3%)  (89.36s)
+  cw3:  score: 375.06 / 667.0 (56.2%); partial: 111.31 / 158.0 (70.4%)  (354.40s)
+  deltas (cw3 - x):  d3_1=-17.316  d3_2=-15.260  d3_ldoi=-19.265
+
+=== seed 020  seed_020_9834_gen61.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 440.56 / 667.0 (66.1%); partial: 127.93 / 158.0 (81.0%)  (0.04s)
+  cw1:  score: 416.88 / 667.0 (62.5%); partial: 121.53 / 158.0 (76.9%)  (89.43s)
+  cw2:  score: 412.51 / 667.0 (61.8%); partial: 124.02 / 158.0 (78.5%)  (69.54s)
+  cw3:  score: 395.59 / 667.0 (59.3%); partial: 111.74 / 158.0 (70.7%)  (363.32s)
+  deltas (cw3 - x):  d3_1=-21.295  d3_2=-16.916  d3_ldoi=-44.973
+
+=== seed 021  seed_021_9639_gen50.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 447.97 / 667.0 (67.2%); partial: 127.15 / 158.0 (80.5%)  (0.04s)
+  cw1:  score: 377.71 / 667.0 (56.6%); partial: 108.01 / 158.0 (68.4%)  (86.90s)
+  cw2:  score: 377.9 / 667.0 (56.7%); partial: 107.34 / 158.0 (67.9%)  (71.70s)
+  cw3:  score: 359.38 / 667.0 (53.9%); partial: 102.15 / 158.0 (64.6%)  (352.45s)
+  deltas (cw3 - x):  d3_1=-18.328  d3_2=-18.516  d3_ldoi=-88.592
+
+=== seed 022  seed_022_9723_gen66.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 417.91 / 667.0 (62.7%); partial: 123.51 / 158.0 (78.2%)  (0.04s)
+  cw1:  score: 347.09 / 667.0 (52.0%); partial: 102.19 / 158.0 (64.7%)  (86.48s)
+  cw2:  score: 354.52 / 667.0 (53.2%); partial: 102.28 / 158.0 (64.7%)  (104.08s)
+  cw3:  score: 344.11 / 667.0 (51.6%); partial: 100.24 / 158.0 (63.4%)  (354.28s)
+  deltas (cw3 - x):  d3_1=-2.986  d3_2=-10.410  d3_ldoi=-73.798
+
+=== seed 023  seed_023_9327_gen59.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 406.46 / 667.0 (60.9%); partial: 124.63 / 158.0 (78.9%)  (0.04s)
+  cw1:  score: 382.69 / 667.0 (57.4%); partial: 110.65 / 158.0 (70.0%)  (88.13s)
+  cw2:  score: 384.47 / 667.0 (57.6%); partial: 110.32 / 158.0 (69.8%)  (113.80s)
+  cw3:  score: 380.65 / 667.0 (57.1%); partial: 108.9 / 158.0 (68.9%)  (360.75s)
+  deltas (cw3 - x):  d3_1=-2.040  d3_2=-3.823  d3_ldoi=-25.808
+
+=== seed 024  seed_024_9438_gen26.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 410.9 / 667.0 (61.6%); partial: 121.16 / 158.0 (76.7%)  (0.04s)
+  cw1:  score: 391.3 / 667.0 (58.7%); partial: 113.3 / 158.0 (71.7%)  (86.32s)
+  cw2:  score: 389.75 / 667.0 (58.4%); partial: 111.27 / 158.0 (70.4%)  (77.16s)
+  cw3:  score: 383.74 / 667.0 (57.5%); partial: 108.96 / 158.0 (69.0%)  (353.25s)
+  deltas (cw3 - x):  d3_1=-7.564  d3_2=-6.015  d3_ldoi=-27.164
+
+=== seed 025  seed_025_9624_gen64.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 456.22 / 667.0 (68.4%); partial: 122.31 / 158.0 (77.4%)  (0.05s)
+  cw1:  score: 405.65 / 667.0 (60.8%); partial: 107.88 / 158.0 (68.3%)  (84.98s)
+  cw2:  score: 407.55 / 667.0 (61.1%); partial: 107.59 / 158.0 (68.1%)  (42.34s)
+  cw3:  score: 402.07 / 667.0 (60.3%); partial: 106.78 / 158.0 (67.6%)  (349.44s)
+  deltas (cw3 - x):  d3_1=-3.576  d3_2=-5.477  d3_ldoi=-54.152
+
+=== seed 026  seed_026_9637_gen73.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 453.37 / 667.0 (68.0%); partial: 122.79 / 158.0 (77.7%)  (0.05s)
+  cw1:  score: 410.66 / 667.0 (61.6%); partial: 111.09 / 158.0 (70.3%)  (86.04s)
+  cw2:  score: 411.15 / 667.0 (61.6%); partial: 111.67 / 158.0 (70.7%)  (40.74s)
+  cw3:  score: 403.38 / 667.0 (60.5%); partial: 105.81 / 158.0 (67.0%)  (350.12s)
+  deltas (cw3 - x):  d3_1=-7.282  d3_2=-7.768  d3_ldoi=-49.994
+
+=== seed 027  seed_027_6922_gen52.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 450.76 / 667.0 (67.6%); partial: 120.31 / 158.0 (76.1%)  (0.05s)
+  cw1:  score: 404.56 / 667.0 (60.7%); partial: 107.1 / 158.0 (67.8%)  (85.01s)
+  cw2:  score: 409.27 / 667.0 (61.4%); partial: 109.37 / 158.0 (69.2%)  (40.23s)
+  cw3:  score: 401.07 / 667.0 (60.1%); partial: 105.46 / 158.0 (66.7%)  (346.29s)
+  deltas (cw3 - x):  d3_1=-3.488  d3_2=-8.194  d3_ldoi=-49.684
+
+=== seed 028  seed_028_9821_gen57.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 448.94 / 667.0 (67.3%); partial: 120.56 / 158.0 (76.3%)  (0.05s)
+  cw1:  score: 401.97 / 667.0 (60.3%); partial: 106.46 / 158.0 (67.4%)  (85.69s)
+  cw2:  score: 409.44 / 667.0 (61.4%); partial: 108.38 / 158.0 (68.6%)  (45.17s)
+  cw3:  score: 402.08 / 667.0 (60.3%); partial: 106.22 / 158.0 (67.2%)  (349.29s)
+  deltas (cw3 - x):  d3_1=+0.104  d3_2=-7.362  d3_ldoi=-46.860
+
+=== seed 029  seed_029_9932_gen64.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 448.74 / 667.0 (67.3%); partial: 124.57 / 158.0 (78.8%)  (0.04s)
+  cw1:  score: 373.4 / 667.0 (56.0%); partial: 102.87 / 158.0 (65.1%)  (86.16s)
+  cw2:  score: 371.22 / 667.0 (55.7%); partial: 102.08 / 158.0 (64.6%)  (78.07s)
+  cw3:  score: 362.55 / 667.0 (54.4%); partial: 96.24 / 158.0 (60.9%)  (350.29s)
+  deltas (cw3 - x):  d3_1=-10.846  d3_2=-8.669  d3_ldoi=-86.190
+
+wrote CSV: /home/troonmel/Boolmore/boolmore/analysis/models/logs/score_cw_nav_batch/20261209T213513Z/cw_nav_scores_20261216T175606Z.csv
+wrote scatter: /home/troonmel/Boolmore/boolmore/analysis/models/logs/score_cw_nav_batch/20261209T213513Z/cw_nav_vs_cw3_20261216T175606Z.png
+done.

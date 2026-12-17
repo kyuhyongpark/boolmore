@@ -1,0 +1,30 @@
+run_dir: /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z
+config:  /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/config.json
+data:    /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/data.csv
+log:     /home/troonmel/Boolmore/boolmore/analysis/models/logs/score_cw_nav_batch/20261209T213513Z/score_cw_nav_batch_20261216T175535Z.log
+SMOKE:   False
+N_WALKERS=2048  N_TIME_STEPS=None  T_WINDOW=None
+UPDATE_SCHEME=asynchronous_set  SET_UPDATE_PROB=0.5
+drug column: Drug treatment/intervention
+checking CubeWalkers / CUDA …
+CubeWalkers OK
+building full evaluator …
+Loading base model from /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/base.pkl
+Base model loaded.
+Loading experimental data from /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261209T213513Z/data.csv
+Experimental data loaded.
+experiments: 854
+total weight: 667.0
+distinct interventions: 215
+outcomes: {'1.0': 148, '0.0': 96, '0.1': 1, '0.25': 4, '0.5': 2, '0.75': 1, '0.8': 2, '0.2': 1, '0.6': 1, '0.02': 3, '0.04': 2, '0.32': 1, '0.06': 1, '0.28': 1}
+comparative outcomes: 590
+
+multi_objective: Cell line='MCF7' (199 experiments, weight 158.0)
+
+drug assignments: 854 rows, 569 non-empty
+seeds to score: 30
+experiments: 854  unique fixes: 215
+
+=== seed 000  seed_000_9326_gen54.pkl ===
+  N=211  T=1055  T_window=263  walkers=2048
+  ldoi: score: 441.75 / 667.0 (66.2%); partial: 125.09 / 158.0 (79.2%)  (0.04s)

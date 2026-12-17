@@ -83,7 +83,7 @@ N_TIME_STEPS: int | None = None
 T_WINDOW: int | None = None
 # RTX 5080: maxThreadsPerBlock=1024, so (32, 32) is fine (cubewalkers default).
 # Repo DEFAULT_THREADS_PER_BLOCK=(16, 16) was for small GPUs (e.g. MX150).
-THREADS_PER_BLOCK: tuple[int, int] = (32, 32)
+THREADS_PER_BLOCK: tuple[int, int] = (16, 16)
 # Multi-node random updates (``asynchronous_set``); each node updates with
 # probability SET_UPDATE_PROB independently each step. Other options:
 # ``asynchronous`` (one node/step), ``synchronous`` (all nodes).
