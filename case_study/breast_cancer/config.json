@@ -29,6 +29,7 @@
         "regulate": {
             "ABL1": [
                 "Dasatinib",
+                "RB_3",
                 "SRC"
             ],
             "ABL2": [
@@ -108,7 +109,6 @@
                 "SRC"
             ],
             "CASP9": [
-                "CASP3",
                 "CYCS"
             ],
             "CREB1": [
@@ -121,7 +121,8 @@
             "CycD1_1": [
                 "ERtranscription_1",
                 "GSK3B",
-                "JUN"
+                "JUN",
+                "Translation"
             ],
             "CycECDK2t": [
                 "E2F_2"
@@ -158,6 +159,9 @@
             "EIF4": [
                 "EIF4EBP1"
             ],
+            "ERtranscription_1": [
+                "NF1"
+            ],
             "ERtranscription_2": [
                 "FOXA1",
                 "KMT2D",
@@ -167,11 +171,11 @@
                 "AKT",
                 "ER",
                 "ERK_1",
-                "ES",
                 "Fulvestrant",
                 "Tamoxifen"
             ],
             "ESR1_2": [
+                "ES",
                 "FOXO3",
                 "Tamoxifen"
             ],
@@ -219,6 +223,7 @@
                 "Trastuzumab"
             ],
             "HER2HER3c_2": [
+                "Erlotinib",
                 "Lapatinib",
                 "NRG1",
                 "Pertuzumab"
@@ -236,6 +241,7 @@
                 "NICD"
             ],
             "HRAS": [
+                "NF1",
                 "SOS"
             ],
             "IGF1R_1": [
@@ -245,12 +251,6 @@
             ],
             "IL1B": [
                 "NFKB"
-            ],
-            "IL6R": [
-                "STAT3"
-            ],
-            "IL8": [
-                "STAT5"
             ],
             "INSR": [
                 "INS"
@@ -269,7 +269,6 @@
             "JUN": [
                 "ATF1",
                 "GSK3B",
-                "JUN",
                 "MAPK8"
             ],
             "LATS": [
@@ -323,7 +322,6 @@
                 "MYOD1"
             ],
             "NEDD4L": [
-                "PRKACA",
                 "SGK1"
             ],
             "NF2": [
@@ -386,9 +384,11 @@
             ],
             "RAF1_1": [
                 "HRAS",
-                "RAS_1"
+                "RAS_1",
+                "RAS_2"
             ],
             "RAS_1": [
+                "NF1",
                 "SOS"
             ],
             "RPS6": [
@@ -402,8 +402,7 @@
             ],
             "STAT1": [
                 "EGFRc",
-                "JAK2",
-                "SRC"
+                "JAK2"
             ],
             "STAT3": [
                 "JAK1",
@@ -457,6 +456,12 @@
             "p53": [
                 "PTEN_1",
                 "p38"
+            ],
+            "pRB_2": [
+                "CycD1CDK46c_1"
+            ],
+            "pRB_3": [
+                "CycECDK2c"
             ]
         },
         "necessary": {
@@ -564,21 +569,21 @@
                 "SGK1"
             ],
             "HER2HER2c": [
-                "HER2"
+                "HER2_2"
             ],
             "HER2HER3c_1": [
-                "HER2",
+                "HER2_1",
                 "HER3_1"
             ],
             "HER2HER3c_2": [
                 "HER2HER3c_1",
                 "Neratinib"
             ],
+            "HER2_2": [
+                "HER2_1"
+            ],
             "HER3_2": [
                 "HER3_1"
-            ],
-            "HRAS": [
-                "NF1"
             ],
             "IGF1R_2": [
                 "IGF1R_1"
