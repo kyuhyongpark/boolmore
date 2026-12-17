@@ -7,15 +7,20 @@
 # Edit the config cell below to point at another dataset. Prefer
 # `CONTEXT_COLS` / `INTERVENTION_COLS` for breast-cancer-style data. Legacy
 # `FIXES_COLS` (+ `FIXES_ALLOW_OVERRIDE`) remains available for ABA-style CSVs.
+#
+# Console output is also written under
+# `analysis/scoring_data/logs/check_nav_import/`.
 
 # %%
 from __future__ import annotations
 
 import csv
 import re
+import sys
 from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 from boolmore.evaluation.agreement import check_co_located_outcomes
@@ -34,8 +39,27 @@ from boolmore.io.nav import (
     _resolve_single_column,
     import_NAV_exps,
 )
+from boolmore.io.paths import project_root
 from boolmore.outcome import ComparativeOutcome, OutcomeType, parse_outcome
 from boolmore.types import Assignment
+
+
+class Tee:
+    """Write to stdout and a log file."""
+
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, data: str) -> int:
+        for stream in self.streams:
+            stream.write(data)
+            stream.flush()
+        return len(data)
+
+    def flush(self) -> None:
+        for stream in self.streams:
+            stream.flush()
+
 
 # %% [markdown]
 # ## Config
@@ -44,8 +68,15 @@ from boolmore.types import Assignment
 # intervention as ``None`` (and ``FIXES_COLS`` as ``None``) for import defaults.
 
 # %%
-REPO = Path(__file__).resolve().parents[1]
+REPO = project_root()
 DATA = REPO / "case_study" / "breast_cancer" / "data.csv"
+
+LOG_DIR = Path(__file__).resolve().parent / "logs" / "check_nav_import"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+STAMP = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+LOG_PATH = LOG_DIR / f"check_nav_import_{STAMP}.log"
+_log_file = open(LOG_PATH, "w", encoding="utf-8")
+sys.stdout = Tee(sys.__stdout__, _log_file)
 
 CONTEXT_COLS: Sequence[str] | None = (
     "Culture Signals",
@@ -59,14 +90,16 @@ FIXES_COLS: Sequence[str] | None = None
 FIXES_ALLOW_OVERRIDE = False
 
 # Metadata columns for report-only uniqueness checks (breast-cancer style).
+# Culture + Culture notes → unique Culture Signals.
+# Cell line → unique profile / ER / HER status columns.
 CULTURE_COL = "Culture"
 CULTURE_NOTES_COL = "Culture notes"
 CULTURE_SIGNALS_COL = "Culture Signals"
 CELL_LINE_COL = "Cell line"
 CELL_LINE_UNIQUE_COLS: tuple[str, ...] = (
-    "Cell-induced signals",
     "Cell line characteristic profile",
-    "Additional features of the cell population",
+    "ER",
+    "HER2",
 )
 
 # %%
@@ -235,9 +268,16 @@ def _collect_uniqueness_violations(
     rows: Sequence[dict[str, str]],
     *,
     id_col: str,
+    headers: Sequence[str],
 ) -> list[tuple[str, str]]:
-    """Report-only Culture / Cell-line uniqueness violations."""
+    """Report-only Culture / Cell-line uniqueness violations.
+
+    - ``(Culture, Culture notes)`` must determine ``Culture Signals``.
+    - ``Cell line`` must determine each of ``CELL_LINE_UNIQUE_COLS``
+      (profile, ER, HER2).
+    """
     violations: list[tuple[str, str]] = []
+    header_set = set(headers)
 
     by_culture: dict[tuple[str, str], dict[str, list[str]]] = defaultdict(
         lambda: defaultdict(list)
@@ -269,6 +309,9 @@ def _collect_uniqueness_violations(
                 )
 
     for col in CELL_LINE_UNIQUE_COLS:
+        if col not in header_set:
+            print(f"uniqueness skip: column {col!r} not in headers")
+            continue
         by_line: dict[str, dict[str, list[str]]] = defaultdict(
             lambda: defaultdict(list)
         )
@@ -329,6 +372,7 @@ else:
     resolved_intervention = []
 
 print(f"file: {DATA}")
+print(f"log:  {LOG_PATH}")
 print(f"rows: {len(rows)}")
 print("headers:")
 for h in headers:
@@ -386,11 +430,14 @@ except Exception as exc:
 # %% [markdown]
 # ## 3. Report-only uniqueness assertions
 #
-# Culture+notes → unique Culture Signals; Cell line → unique cell-line
-# feature columns. Violations are reported but do not drop trial rows.
+# Culture+notes → unique Culture Signals; Cell line → unique
+# characteristic profile / ER / HER2. Violations are reported but do not
+# drop trial rows.
 
 # %%
-uniqueness_violations = _collect_uniqueness_violations(rows, id_col=ID_COL)
+uniqueness_violations = _collect_uniqueness_violations(
+    rows, id_col=ID_COL, headers=headers
+)
 _report_grouped(
     "uniqueness violations (report-only; not dropped)",
     uniqueness_violations,

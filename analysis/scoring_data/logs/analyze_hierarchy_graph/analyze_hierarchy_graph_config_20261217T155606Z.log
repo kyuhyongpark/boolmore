@@ -1,0 +1,81 @@
+config: case_study/breast_cancer/config.json
+log:    /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/analyze_hierarchy_graph_config_20261217T155606Z.log
+experiments: 916
+hierarchy (scoring): True
+generate_defaults: False
+default_sources (resolved): {}
+definitive experiments: 178  |  comparative skipped: 738
+nodes: 178  |  full subset edges: 49
+hierarchy pools (observed, context): 137
+co-located entities (≥2 ids): 0
+after prune: 178 nodes, 37 edges (removed 12 shortcuts)
+graph depth histogram: {0: 148, 1: 19, 2: 11}
+experiments: 178
+ancestor-id count histogram: {0: 148, 1: 15, 2: 12, 3: 2, 4: 1}
+saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/ancestor_id_hist_config_20261217T155606Z.png
+per observed (9 with edges, 47 isolated omitted):
+ observed  n  depth_min  depth_max  max_anc_ids
+      AKT 16          0          2            2
+     MOMP  9          0          1            2
+Apoptosis  8          0          2            4
+    ERK_1  8          0          1            1
+      S6K  8          0          1            1
+    CASP3  6          0          2            3
+   RAF1_1  6          0          2            2
+    CASP7  5          0          2            3
+   PRAS40  5          0          2            2
+
+top 40 / 178 by ancestor-id count (delta fixes truncated; full rows in `table`):
+ observed  depth  n_anc  n_anc_ids  n_pred  ids                             fixes
+Apoptosis      2      4          4       2  510 Alpelisib=1,Navitoclax=1,S63845=1
+    CASP3      2      3          3       2  504 Alpelisib=1,Navitoclax=1,S63845=1
+    CASP7      2      3          3       2  431              Alpelisib=1,S63845=1
+      AKT      2      2          2       1 1236                           FOXO3=0
+      AKT      2      2          2       1 6584              HER3_1=1,Lapatinib=1
+      AKT      2      2          2       1 6593              HER3_1=1,Lapatinib=1
+    CASP3      2      2          2       1  505                           FOXO3=0
+    CASP7      2      2          2       1  432                           FOXO3=0
+   PRAS40      2      2          2       1 1237                           FOXO3=0
+   RAF1_1      2      2          2       1 1223                           FOXO3=0
+   RAF1_1      2      2          2       1 1233                           FOXO3=0
+Apoptosis      1      2          2       2  509             Navitoclax=1,S63845=1
+     MOMP      1      2          2       2  439          Alpelisib=1,Everolimus=1
+     MOMP      1      2          2       2  438         Alpelisib=1,Fulvestrant=1
+     MOMP      1      2          2       2  441              Alpelisib=1,S63845=1
+      AKT      1      1          1       1 1239                          AKTinh=1
+      AKT      1      1          1       1 6556              HER3_1=0,Lapatinib=1
+      AKT      1      1          1       1 6569              HER3_1=0,Lapatinib=1
+      AKT      1      1          1       1 6577                           RAS_1=0
+      AKT      1      1          1       1 6586                           RAS_1=0
+    CASP3      1      1          1       1  502                       Alpelisib=1
+    CASP3      1      1          1       1  503             Navitoclax=1,S63845=1
+    CASP7      1      1          1       1  429                       Alpelisib=1
+    CASP7      1      1          1       1  430                          S63845=1
+    ERK_1      1      1          1       1 1221                           FOXO3=0
+    ERK_1      1      1          1       1 1232                           FOXO3=0
+   PRAS40      1      1          1       1 1240                          AKTinh=1
+   RAF1_1      1      1          1       1 1229                       Alpelisib=1
+   RAF1_1      1      1          1       1 1235                       Alpelisib=1
+      S6K      1      1          1       1 1238                           FOXO3=0
+      AKT      0      0          0       0    1                            (none)
+      AKT      0      0          0       0   25                            (none)
+      AKT      0      0          0       0   49                            (none)
+      AKT      0      0          0       0  301                            (none)
+      AKT      0      0          0       0  401                            (none)
+      AKT      0      0          0       0  511                            (none)
+      AKT      0      0          0       0 6551                            (none)
+      AKT      0      0          0       0 6564                            (none)
+Apoptosis      0      0          0       0  508                       Alpelisib=1
+Apoptosis      0      0          0       0  537                      Everolimus=1
+focus: observed=Apoptosis  depth=2  ids=[510]  ancestors=4
+roots (full fixes):
+  [506]  S63845=1
+  [507]  Navitoclax=1
+  [508]  Alpelisib=1
+edges (predecessor → successor +delta):
+  [506] → [509]  +Navitoclax=1
+  [507] → [509]  +S63845=1
+  [508] → [510]  +Navitoclax=1,S63845=1
+  [509] → [510]  +Alpelisib=1
+focus full fixes: Alpelisib=1,Navitoclax=1,S63845=1
+saved: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_hierarchy_graph/focus_cone_config_Apoptosis_ids510_20261217T155606Z.png

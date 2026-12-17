@@ -3,6 +3,8 @@
 #
 # Entity = `(context, intervention, observed)`. Only `ComparativeOutcome`
 # rows (`higher` / `lower` / `same`) are included; absolute rows are dropped.
+# Context labels use cell type (`Cell line`) and culture notes from metadata,
+# omitting a field when it is shared by every node in the peer set.
 #
 # Primary graph `U` is an undirected `MultiGraph`: one edge per unordered
 # `{id, id}` relationship, with `relation="ordered"` or `"same"`. Ordered
@@ -106,22 +108,101 @@ def fmt_asn(asn) -> str:
     return ",".join(f"{n}={v}" for n, v in asn) if asn else "-"
 
 
-def label(ent) -> str:
-    ctx, interv, obs = ent
+def meta_context_of(exp) -> tuple[str, str, str]:
+    """Cell type / culture media fields from experiment metadata."""
+    m = exp.metadata
     return (
-        f"{obs} [ctx={fmt_asn(ctx)} | int={fmt_asn(interv)}] "
-        f"ids={sorted(entity_to_ids[ent])}"
+        (m.get("Cell line") or "").strip() or "?",
+        (m.get("Culture") or "").strip() or "?",
+        (m.get("Culture notes") or "").strip(),
     )
+
+
+def context_show_flags(metas: set[tuple[str, str, str]]) -> tuple[bool, bool]:
+    """Show cell / notes only when that field is not uniform across ``metas``."""
+    cells = {m[0] for m in metas}
+    notes = {m[2] for m in metas}
+    return len(cells) > 1, len(notes) > 1
+
+
+def fmt_context_label(
+    meta: tuple[str, str, str],
+    *,
+    show_cell: bool,
+    show_notes: bool,
+) -> str:
+    """Relative context label, e.g. ``MCF7 full`` (no field prefixes)."""
+    cell, _, notes = meta
+    parts: list[str] = []
+    if show_cell and cell:
+        parts.append(cell)
+    if show_notes and notes:
+        parts.append(notes)
+    return " ".join(parts)
+
+
+def shared_context_title(metas: set[tuple[str, str, str]]) -> str:
+    """Title fragment for fields shared by every meta (omit when mixed)."""
+    cells = {m[0] for m in metas}
+    notes = {m[2] for m in metas}
+    parts: list[str] = []
+    if len(cells) == 1 and next(iter(cells)):
+        parts.append(next(iter(cells)))
+    if len(notes) == 1 and next(iter(notes)):
+        parts.append(next(iter(notes)))
+    return " ".join(parts)
+
+
+def label(
+    ent,
+    *,
+    show_cell: bool = True,
+    show_notes: bool = True,
+) -> str:
+    _, interv, obs = ent
+    ctx = fmt_context_label(
+        entity_to_meta[ent], show_cell=show_cell, show_notes=show_notes
+    )
+    interv_s = fmt_asn(interv)
+    ids = sorted(entity_to_ids[ent])
+    parts = [obs]
+    if ctx:
+        parts.append(ctx)
+    parts.append(interv_s)
+    parts.append(str(ids))
+    return " ".join(parts)
 
 
 def short_ent(ent) -> str:
     _, interv, obs = ent
-    return f"{obs} int={fmt_asn(interv)} ids={sorted(entity_to_ids[ent])}"
+    return f"{obs} {fmt_asn(interv)} {sorted(entity_to_ids[ent])}"
 
 
 entity_to_ids: dict[tuple, set[int]] = defaultdict(set)
+_entity_meta_vals: dict[tuple, set[tuple[str, str, str]]] = defaultdict(set)
 for e in exps:
-    entity_to_ids[entity_of(e)].add(e.id)
+    ent = entity_of(e)
+    entity_to_ids[ent].add(e.id)
+    _entity_meta_vals[ent].add(meta_context_of(e))
+
+
+def _collapse_metas(metas: set[tuple[str, str, str]]) -> tuple[str, str, str]:
+    """Collapse possibly-conflicting metadata rows for one entity."""
+    if len(metas) == 1:
+        return next(iter(metas))
+    cells = sorted({m[0] for m in metas})
+    cultures = sorted({m[1] for m in metas})
+    notes = sorted({m[2] for m in metas if m[2]})
+    return (
+        cells[0] if len(cells) == 1 else "|".join(cells),
+        cultures[0] if len(cultures) == 1 else "|".join(cultures),
+        "|".join(notes),
+    )
+
+
+entity_to_meta: dict[tuple, tuple[str, str, str]] = {
+    ent: _collapse_metas(metas) for ent, metas in _entity_meta_vals.items()
+}
 
 U = nx.MultiGraph()
 seen_id_pairs: set[frozenset[int]] = set()
@@ -218,53 +299,17 @@ if self_pairs:
 # %%
 def wcc_shared_fields(nodes) -> dict:
     contexts = {ent[0] for ent in nodes}
+    metas = {entity_to_meta[ent] for ent in nodes}
     observeds = {ent[2] for ent in nodes}
     return {
         "n": len(nodes),
         "contexts": contexts,
+        "metas": metas,
         "observeds": observeds,
         "shared_context": next(iter(contexts)) if len(contexts) == 1 else None,
+        "shared_meta": next(iter(metas)) if len(metas) == 1 else None,
         "shared_observed": next(iter(observeds)) if len(observeds) == 1 else None,
     }
-
-
-def varying_context_keys(contexts: set) -> list[str]:
-    """Keys whose presence/value is not identical across all contexts."""
-    maps = [dict(ctx) for ctx in contexts]
-    keys = sorted({k for m in maps for k in m})
-    varying = []
-    for key in keys:
-        vals = {m.get(key, None) for m in maps}
-        if len(vals) > 1:
-            varying.append(key)
-    return varying
-
-
-def shared_context_asn(contexts: set) -> tuple:
-    """Assignments present with the same value in every context."""
-    maps = [dict(ctx) for ctx in contexts]
-    if not maps:
-        return ()
-    common_keys = set(maps[0])
-    for m in maps[1:]:
-        common_keys &= set(m)
-    shared = []
-    for key in sorted(common_keys):
-        vals = {m[key] for m in maps}
-        if len(vals) == 1:
-            shared.append((key, next(iter(vals))))
-    return tuple(shared)
-
-
-def context_delta(ctx, varying_keys: list[str]) -> str:
-    m = dict(ctx)
-    parts = []
-    for key in varying_keys:
-        if key in m:
-            parts.append(f"{key}={m[key]}")
-        else:
-            parts.append(f"{key}=∅")
-    return ",".join(parts) if parts else "-"
 
 
 # %% [markdown]
@@ -287,16 +332,18 @@ for pair in sorted(
     key=lambda k: (-len(multi_entity_edges[k]), short_ent(next(iter(k)))),
 ):
     edges = multi_entity_edges[pair]
-    contexts = {ent[0] for ent in pair}
+    metas = {entity_to_meta[ent] for ent in pair}
+    show_cell, show_notes = context_show_flags(metas)
+    shared_title = shared_context_title(metas)
     print(f"  {len(edges)} id-pairs  observed={sorted({e[2] for e in pair})}")
-    if len(contexts) == 1:
-        print(f"    ctx={fmt_asn(next(iter(contexts)))}")
-    else:
-        vkeys = varying_context_keys(contexts)
-        print(f"    shared ctx={fmt_asn(shared_context_asn(contexts))}")
-        print(f"    Δkeys={vkeys}")
+    if shared_title:
+        print(f"    {shared_title}")
+    if show_cell or show_notes:
         for ent in sorted(pair, key=short_ent):
-            print(f"      Δctx={context_delta(ent[0], vkeys)}  {short_ent(ent)}")
+            rel = fmt_context_label(
+                entity_to_meta[ent], show_cell=show_cell, show_notes=show_notes
+            )
+            print(f"      {rel}  {short_ent(ent)}" if rel else f"      {short_ent(ent)}")
     ents = sorted(pair, key=short_ent)
     for data in sorted(edges, key=lambda d: (d["relation"], d["ids"])):
         if data["relation"] == "same":
@@ -340,24 +387,27 @@ else:
 if mixed_ctx:
     print("counter-example(s): component with multiple contexts")
     for i, info in mixed_ctx[:10]:
-        vkeys = varying_context_keys(info["contexts"])
-        shared_ctx = shared_context_asn(info["contexts"])
+        show_cell, show_notes = context_show_flags(info["metas"])
+        shared_title = shared_context_title(info["metas"])
         print(
             f"  cc#{i} size={info['n']}  "
             f"n_contexts={len(info['contexts'])}  "
             f"observed={sorted(info['observeds'])}"
         )
-        print(f"    shared ctx={fmt_asn(shared_ctx)}")
-        print(f"    Δkeys={vkeys}")
+        if shared_title:
+            print(f"    {shared_title}")
         delta_to_ents: dict[str, list] = defaultdict(list)
         for ent in cc_list[i]:
-            delta_to_ents[context_delta(ent[0], vkeys)].append(ent)
+            rel = fmt_context_label(
+                entity_to_meta[ent], show_cell=show_cell, show_notes=show_notes
+            )
+            delta_to_ents[rel or "-"].append(ent)
         for delta in sorted(delta_to_ents):
             ents = delta_to_ents[delta]
             ids = sorted({rid for e in ents for rid in entity_to_ids[e]})
-            print(f"    Δctx={delta}")
-            print(f"      ids={ids}")
-            print(f"      ints={[fmt_asn(e[1]) for e in ents[:5]]}")
+            print(f"    {delta}")
+            print(f"      {ids}")
+            print(f"      {[fmt_asn(e[1]) for e in ents[:5]]}")
     if len(mixed_ctx) > 10:
         print(f"  … and {len(mixed_ctx) - 10} more")
 else:
@@ -373,22 +423,22 @@ else:
 def node_plot_label(
     ent,
     *,
-    show_context: bool,
+    show_cell: bool,
+    show_notes: bool,
     show_observed: bool,
-    varying_keys: list[str] | None = None,
 ) -> str:
-    ctx, interv, obs = ent
+    _, interv, obs = ent
     ids = sorted(entity_to_ids[ent])
     lines = []
     if show_observed:
         lines.append(obs)
-    if show_context:
-        if varying_keys is not None:
-            lines.append(f"Δctx={context_delta(ctx, varying_keys)}")
-        else:
-            lines.append(f"ctx={fmt_asn(ctx)}")
-    lines.append(f"int={fmt_asn(interv)}")
-    lines.append(f"ids={ids}")
+    ctx = fmt_context_label(
+        entity_to_meta[ent], show_cell=show_cell, show_notes=show_notes
+    )
+    if ctx:
+        lines.append(ctx)
+    lines.append(fmt_asn(interv))
+    lines.append(str(ids))
     return "\n".join(lines)
 
 
@@ -397,11 +447,9 @@ def plot_largest_component(U: nx.MultiGraph, D: nx.DiGraph, path: Path) -> tuple
     HU = U.subgraph(cc).copy()
     HD = D.subgraph(cc).copy()
     shared = wcc_shared_fields(HU.nodes())
-    show_context = shared["shared_context"] is None
     show_observed = shared["shared_observed"] is None
-    varying_keys = (
-        varying_context_keys(shared["contexts"]) if show_context else None
-    )
+    show_cell, show_notes = context_show_flags(shared["metas"])
+    shared_title = shared_context_title(shared["metas"])
 
     # Layer by ordered digraph view when it is a DAG; else spring on U.
     if HD.number_of_edges() and nx.is_directed_acyclic_graph(HD):
@@ -441,12 +489,11 @@ def plot_largest_component(U: nx.MultiGraph, D: nx.DiGraph, path: Path) -> tuple
         title_lines.append(f"observed = {shared['shared_observed']}")
     else:
         title_lines.append(f"observed = mixed {sorted(shared['observeds'])}")
-    if shared["shared_context"] is not None:
-        title_lines.append(f"context = {fmt_asn(shared['shared_context'])}")
-    else:
+    if shared_title:
+        title_lines.append(shared_title)
+    elif show_cell or show_notes:
         title_lines.append(
-            f"context = mixed ({len(shared['contexts'])} distinct; "
-            f"nodes show Δctx on {varying_keys})"
+            f"mixed context ({len(shared['contexts'])} distinct)"
         )
 
     fig, ax = plt.subplots(figsize=(24, 14))
@@ -501,9 +548,9 @@ def plot_largest_component(U: nx.MultiGraph, D: nx.DiGraph, path: Path) -> tuple
         labels={
             n: node_plot_label(
                 n,
-                show_context=show_context,
+                show_cell=show_cell,
+                show_notes=show_notes,
                 show_observed=show_observed,
-                varying_keys=varying_keys,
             )
             for n in HU.nodes()
         },
@@ -653,15 +700,23 @@ notable = groups[(~groups["path"]) | (groups["depth"] >= 3)]
 for _, s in notable.iterrows():
     shape = "path" if s["path"] else "branch"
     same_note = f"  same_edges={s['n_same_edges']}" if s["n_same_edges"] else ""
+    metas = {entity_to_meta[ent] for ent in s["H"].nodes()}
+    show_cell, show_notes = context_show_flags(metas)
+    shared_title = shared_context_title(metas)
+    shared_bit = f"  {shared_title}" if shared_title else ""
     print(
-        f"depth={s['depth']}  size={s['size']}  {shape}  {s['observed']}{same_note}"
+        f"depth={s['depth']}  size={s['size']}  {shape}  "
+        f"{s['observed']}{shared_bit}{same_note}"
     )
     if s["depth"] and s["depth"] >= 3:
         for ent in s["ascent"]:
-            print(f"  {label(ent)}")
+            print(f"  {label(ent, show_cell=show_cell, show_notes=show_notes)}")
     elif not s["path"]:
         hubs = sorted(
             ((d, ent) for ent, d in s["H"].degree() if d >= 3), reverse=True
         )
         for d, ent in hubs[:3]:
-            print(f"  hub deg={d}: {label(ent)}")
+            print(
+                f"  hub deg={d}: "
+                f"{label(ent, show_cell=show_cell, show_notes=show_notes)}"
+            )
