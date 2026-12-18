@@ -22,3 +22,6 @@ Sibling of `edge_effectiveness.py`. Re-scores every exported seed model on whole
 
 **`drug_trajectories.py`**  
 Per cell line: LDOI-score all models on that cell line's partial experiment set, keep the LDOI top-N, and plot delayed-drug trajectories (`PLOT_DRUG` clamped to 1 at `PHASE_STEPS`). Outputs go under `logs/drug_trajectories/<batch_run_id>/<drug>/`, with CSVs/plots under each `<cell_line>/`. Partial scores are cached in `logs/score_cache/<batch_run_id>/`. Trajectories are cached in `logs/traj_cache/<batch_run_id>/` and reused unless `OVERWRITE_TRAJ=1`.
+
+**`combo_synergy.py`**  
+Per cell line: take the model with the best cached partial score, then simulate delayed full-media trajectories for untreated, 18 single drugs, and all 153 pairs. For each pair, score the untreated / A / B / A+B quadruple against training Apoptosis and Proliferation rows (coverage out of 10 pooled slots; last 50 steps as NAV). Plot pairs where the model is synergistic (A+B proliferation below both singles, or A+B apoptosis above both singles). Outputs go under `logs/combo_synergy/<batch_run_id>/`. Smoke with `CELL_LINE_FILTER` and `PAIR_FILTER`. Trajectories are cached in `logs/traj_cache/<batch_run_id>/` with a `_full_` tag.
