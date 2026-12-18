@@ -12,8 +12,9 @@ For a batch:
    last ``NAV_STEPS`` of Apoptosis and Proliferation, then compare to the
    training experiments. Coverage is out of 10 slots (4 absolute + 6
    pairwise); a slot counts if either phenotype has a matching entry.
-4. Plot pairs where the model is synergistic: A+B proliferation below both
-   singles, or A+B apoptosis above both singles.
+4. Plot pairs where the model is synergistic: A+B proliferation at least
+   ``SYNERGY_THRESHOLD`` below both singles, or A+B apoptosis at least
+   ``SYNERGY_THRESHOLD`` above both singles.
 
 Writes under
 ``analysis/models/logs/combo_synergy/<batch_run_id>/``:
@@ -134,6 +135,8 @@ PAIR_FILTER: set[tuple[str, str]] | None = None
 # Delayed-drug horizon: PHASE_STEPS before + PHASE_STEPS after drug onset.
 PHASE_STEPS = 100
 NAV_STEPS = 50
+# A+B must differ from both A and B by at least this NAV amount to plot.
+SYNERGY_THRESHOLD = 0.1
 N_WALKERS = 2048
 THREADS_PER_BLOCK: tuple[int, int] = (16, 16)
 UPDATE_SCHEME = "asynchronous_set"
@@ -932,15 +935,20 @@ def _is_synergy(
     navs: Mapping[tuple[str, ...], Mapping[str, float]],
     drug_a: str,
     drug_b: str,
+    *,
+    threshold: float = SYNERGY_THRESHOLD,
 ) -> tuple[bool, bool, bool]:
     a = navs[(drug_a,)]
     b = navs[(drug_b,)]
     ab = navs[_condition_key((drug_a, drug_b))]
-    prolif = float(ab["Proliferation"]) < min(
-        float(a["Proliferation"]), float(b["Proliferation"])
+    gap = float(threshold)
+    prolif = (
+        float(a["Proliferation"]) - float(ab["Proliferation"]) >= gap
+        and float(b["Proliferation"]) - float(ab["Proliferation"]) >= gap
     )
-    apop = float(ab["Apoptosis"]) > max(
-        float(a["Apoptosis"]), float(b["Apoptosis"])
+    apop = (
+        float(ab["Apoptosis"]) - float(a["Apoptosis"]) >= gap
+        and float(ab["Apoptosis"]) - float(b["Apoptosis"]) >= gap
     )
     return prolif or apop, prolif, apop
 
@@ -1136,7 +1144,7 @@ def main() -> None:
     print(f"PAIR_FILTER: {PAIR_FILTER}")
     print(
         f"PHASE_STEPS={PHASE_STEPS}  NAV_STEPS={NAV_STEPS}  "
-        f"N_WALKERS={N_WALKERS}"
+        f"N_WALKERS={N_WALKERS}  SYNERGY_THRESHOLD={SYNERGY_THRESHOLD}"
     )
     print(
         f"UPDATE_SCHEME={UPDATE_SCHEME}  SET_UPDATE_PROB={SET_UPDATE_PROB}  "
