@@ -149,3 +149,13 @@ def test_plot_overfitting_writes_plots_and_tables(tmp_path: Path):
     assert "real_x_real" in table
     assert "median" in table
     assert (run_dir / "score_boxplots.png").is_file()
+    pvalues = (run_dir / "pvalues_vs_real_x_real.csv").read_text(encoding="utf-8")
+    assert "wilcoxon_signed_rank" in pvalues
+    assert "real_x_scramble_data" in pvalues
+    assert "scramble_x_real" in pvalues
+    assert "scramble_x_scramble" in pvalues
+    assert plot_overfitting.format_pvalue(0.0625) == "p=0.0625"
+    assert plot_overfitting.format_pvalue(0.00012) == "p=1.2e-04"
+    assert plot_overfitting.percent_of_max(10, 20) == 50.0
+    train_table = (run_dir / "train_scores.csv").read_text(encoding="utf-8")
+    assert "10" in train_table
