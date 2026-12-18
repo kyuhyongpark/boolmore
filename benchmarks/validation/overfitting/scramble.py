@@ -406,6 +406,64 @@ def comparative_pairs(rows: Sequence[dict[str, str]]) -> list[tuple[str, str, st
     return pairs
 
 
+TRAIN_FRACTION = 0.8
+
+
+def split_train_valid_rows(
+    rows: Sequence[dict[str, str]],
+    rng: random.Random,
+    *,
+    train_fraction: float = TRAIN_FRACTION,
+) -> tuple[list[dict[str, str]], list[dict[str, str]], dict[str, int | float]]:
+    """Split NAV rows into train/validation, keeping comparative partners together.
+
+    Train membership is filled first with about ``train_fraction`` of the
+    comparative pairs, then with absolute observations until the train set
+    reaches about ``train_fraction`` of all rows.
+    """
+    if not 0.0 < train_fraction < 1.0:
+        raise ValueError(f"train_fraction must be in (0, 1), got {train_fraction}")
+
+    pairs = comparative_pairs(rows)
+    absolutes = [row for row in rows if not is_comparative(row["Value"])]
+    n_train_pairs = int(round(train_fraction * len(pairs)))
+    n_train_total = int(round(train_fraction * len(rows)))
+    n_train_abs = n_train_total - 2 * n_train_pairs
+    if n_train_pairs > len(pairs):
+        raise ValueError("Requested more train pairs than available")
+    if n_train_abs < 0:
+        raise ValueError(
+            "Comparative train rows already exceed the train-size target"
+        )
+    if n_train_abs > len(absolutes):
+        raise ValueError(
+            "Not enough absolute observations to fill the train split"
+        )
+
+    train_pairs = rng.sample(pairs, n_train_pairs) if n_train_pairs else []
+    train_abs = rng.sample(absolutes, n_train_abs) if n_train_abs else []
+    train_ids = {row["id"] for row in train_abs}
+    for left_id, right_id, _relation in train_pairs:
+        train_ids.add(left_id)
+        train_ids.add(right_id)
+
+    train_rows = [dict(row) for row in rows if row["id"] in train_ids]
+    valid_rows = [dict(row) for row in rows if row["id"] not in train_ids]
+    stats: dict[str, int | float] = {
+        "train_fraction": train_fraction,
+        "n_rows": len(rows),
+        "n_pairs": len(pairs),
+        "n_absolute": len(absolutes),
+        "n_train_pairs": n_train_pairs,
+        "n_train_absolute": n_train_abs,
+        "n_train_rows": len(train_rows),
+        "n_valid_rows": len(valid_rows),
+        "n_valid_pairs": len(pairs) - n_train_pairs,
+        "n_valid_absolute": len(absolutes) - n_train_abs,
+    }
+    return train_rows, valid_rows, stats
+
+
 def scramble_data_rows(
     rows: Sequence[dict[str, str]],
     rng: random.Random,
@@ -492,16 +550,14 @@ def relative_to_root(path: Path) -> str:
         return resolved.as_posix()
 
 
-def scramble_breast_cancer(
+def scramble_model(
     *,
-    seed: int = DEFAULT_SEED,
-    n_swaps: int | None = None,
+    seed: int,
     base_path: Path = DEFAULT_BASE,
     config_path: Path = DEFAULT_CONFIG,
-    data_path: Path = DEFAULT_DATA,
-    output_dir: Path | None = None,
-) -> dict:
-    """Scramble the breast-cancer graph and data, then write artifacts."""
+    n_swaps: int | None = None,
+) -> tuple[Model, dict, dict, list[Edge]]:
+    """Scramble the base graph and rebuild a constraint-satisfying model."""
     config = load_json_config(config_path)
     constraints = config["constraints"]
     model = load_model(base_path)
@@ -523,6 +579,38 @@ def scramble_breast_cancer(
     scrambled_constraints = constraints_from_edges(scrambled_edges, constraints)
     if not check_model_constraints(scrambled_model, scrambled_constraints):
         raise RuntimeError("Scrambled model does not satisfy scrambled constraints")
+
+    swap_stats = {
+        **swap_stats,
+        "n_swappable_edges": n_swappable,
+        "n_edges": len(original_edges),
+        "n_self_loops": sum(1 for edge in original_edges if edge.is_self_loop),
+        "n_same_entity_edges": sum(
+            1
+            for edge in original_edges
+            if edge.is_same_entity and not edge.is_self_loop
+        ),
+    }
+    return scrambled_model, scrambled_constraints, swap_stats, original_edges
+
+
+def scramble_breast_cancer(
+    *,
+    seed: int = DEFAULT_SEED,
+    n_swaps: int | None = None,
+    base_path: Path = DEFAULT_BASE,
+    config_path: Path = DEFAULT_CONFIG,
+    data_path: Path = DEFAULT_DATA,
+    output_dir: Path | None = None,
+) -> dict:
+    """Scramble the breast-cancer graph and data, then write artifacts."""
+    config = load_json_config(config_path)
+    scrambled_model, scrambled_constraints, swap_stats, _original = scramble_model(
+        seed=seed,
+        base_path=base_path,
+        config_path=config_path,
+        n_swaps=n_swaps,
+    )
 
     fieldnames, rows = read_csv_rows(data_path)
     data_rng = random.Random(seed)
@@ -557,14 +645,6 @@ def scramble_breast_cancer(
 
     meta = {
         "seed": seed,
-        "n_swappable_edges": n_swappable,
-        "n_edges": len(original_edges),
-        "n_self_loops": sum(1 for edge in original_edges if edge.is_self_loop),
-        "n_same_entity_edges": sum(
-            1
-            for edge in original_edges
-            if edge.is_same_entity and not edge.is_self_loop
-        ),
         **swap_stats,
         **data_stats,
         "base": relative_to_root(base_path),

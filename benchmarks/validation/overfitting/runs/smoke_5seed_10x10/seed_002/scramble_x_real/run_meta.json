@@ -1,0 +1,59 @@
+{
+  "config_overrides": {},
+  "core": 4,
+  "environment": {
+    "MKL_NUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "cwd": "/home/kyuhyongpark/Boolmore/boolmore",
+    "hostname": "LAPTOP-KHP",
+    "ldoi_closure_engine": "fast",
+    "ldoi_cython": true,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.5 (main, Jun  1 2026, 10:49:00) [GCC 13.3.0]",
+    "python_executable": "/home/kyuhyongpark/.pyenv/versions/3.14.5/bin/python",
+    "regulate_repair_mode": "remutate",
+    "uni_rr_cython": true,
+    "uni_rr_cython_min_k": 1
+  },
+  "finished_utc": "2026-12-18T20:05:34.817252+00:00",
+  "git": {
+    "branch": "case_study/breast_cancer",
+    "commit": "9bfee3a6012466d0baeadb7bd88fe413b7ad18cc",
+    "commit_short": "9bfee3a",
+    "describe": "v0.1.2-406-g9bfee3a-dirty",
+    "dirty": true,
+    "dirty_paths": [
+      "M benchmarks/validation/overfitting/run_overfitting.py",
+      " M benchmarks/validation/overfitting/scramble.py",
+      "?? benchmarks/validation/overfitting/runs/",
+      "?? tests/test_overfitting_runs.py"
+    ]
+  },
+  "parameter_overrides": {
+    "edge_prob": 0.0,
+    "keep": 10,
+    "mix": 10,
+    "order_by": [
+      "n_extra_edges",
+      "n_eff_self_edges",
+      "n_eff_edges",
+      "n_prime_implicants"
+    ],
+    "per_iter": 10,
+    "prob": {
+      "1": 0.5,
+      "11": 0.01
+    },
+    "starting_gen": 0,
+    "stop_if_max": true,
+    "total_iter": 10
+  },
+  "schema_version": 1,
+  "seeds": [
+    2
+  ],
+  "source_config": "/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_002/configs/scramble_x_real.json",
+  "started_utc": "2026-12-18T20:05:29.359931+00:00"
+}

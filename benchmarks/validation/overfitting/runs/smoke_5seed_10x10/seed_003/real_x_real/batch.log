@@ -1,0 +1,19 @@
+batch_dir=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_003/real_x_real
+source_config=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_003/configs/real_x_real.json
+data=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_003/real_x_real/data.csv
+base=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_003/real_x_real/base.pkl
+n_starts=1
+start[0]=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_003/real_x_real/start.pkl
+config_overrides={}
+parameter_overrides={'stop_if_max': True, 'starting_gen': 0, 'total_iter': 10, 'per_iter': 10, 'keep': 10, 'mix': 10, 'prob': {'1': 0.5, '11': 0.01}, 'edge_prob': 0.0, 'order_by': ['n_extra_edges', 'n_eff_self_edges', 'n_eff_edges', 'n_prime_implicants']}
+seeds=[3]
+core=4
+git=v0.1.2-406-g9bfee3a-dirty  ldoi_closure_engine='fast'  ldoi_cython=True  uni_rr_cython=True  regulate_repair_mode='remutate'
+
+[2026-12-18T20:05:43.568813+00:00] start seed=3 dir=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_003/real_x_real/seed_003
+[2026-12-18T20:05:50.299786+00:00] done  seed=3 elapsed=0:00:06.730973
+  iter 10/10 | generated 100 | best id  80 | gen  6 | score 246.7/560 (44.1%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 554 | n_prime_implicants 881
+
+--- summary ---
+seed=3  elapsed=0:00:06.730973
+  iter 10/10 | generated 100 | best id  80 | gen  6 | score 246.7/560 (44.1%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 554 | n_prime_implicants 881

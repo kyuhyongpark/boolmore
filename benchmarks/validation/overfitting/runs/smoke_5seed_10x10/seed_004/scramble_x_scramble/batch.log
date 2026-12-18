@@ -1,0 +1,19 @@
+batch_dir=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_004/scramble_x_scramble
+source_config=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_004/configs/scramble_x_scramble.json
+data=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_004/scramble_x_scramble/data.csv
+base=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_004/scramble_x_scramble/base.pkl
+n_starts=1
+start[0]=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_004/scramble_x_scramble/start.pkl
+config_overrides={}
+parameter_overrides={'stop_if_max': True, 'starting_gen': 0, 'total_iter': 10, 'per_iter': 10, 'keep': 10, 'mix': 10, 'prob': {'1': 0.5, '11': 0.01}, 'edge_prob': 0.0, 'order_by': ['n_extra_edges', 'n_eff_self_edges', 'n_eff_edges', 'n_prime_implicants']}
+seeds=[4]
+core=4
+git=v0.1.2-406-g9bfee3a-dirty  ldoi_closure_engine='fast'  ldoi_cython=True  uni_rr_cython=True  regulate_repair_mode='remutate'
+
+[2026-12-18T20:06:51.252073+00:00] start seed=4 dir=/home/kyuhyongpark/Boolmore/boolmore/benchmarks/validation/overfitting/runs/smoke_5seed_10x10/seed_004/scramble_x_scramble/seed_004
+[2026-12-18T20:07:00.243991+00:00] done  seed=4 elapsed=0:00:08.991918
+  iter 10/10 | generated 100 | best id  87 | gen  8 | score 228.1/557 (41.0%) | n_extra_edges 0 | n_eff_self_edges 38 | n_eff_edges 566 | n_prime_implicants 980
+
+--- summary ---
+seed=4  elapsed=0:00:08.991918
+  iter 10/10 | generated 100 | best id  87 | gen  8 | score 228.1/557 (41.0%) | n_extra_edges 0 | n_eff_self_edges 38 | n_eff_edges 566 | n_prime_implicants 980

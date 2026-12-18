@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Plot overfitting train/validation boxplots and score tables from a run folder."""
+
+from __future__ import annotations
+
+import csv
+from collections import defaultdict
+from collections.abc import Sequence
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+HERE = Path(__file__).resolve().parent
+# Edit this path to choose which overfitting run to plot.
+RUN_DIR = HERE / "runs" / "smoke_5seed_10x10"
+
+# Biology-style condition table: left-side row labels with +/- under each lane.
+CONDITIONS = (
+    ("real_x_real", "-", "-"),
+    ("real_x_scramble_data", "-", "+"),
+    ("scramble_x_real", "+", "-"),
+    ("scramble_x_scramble", "+", "+"),
+)
+CONDITION_IDS = [name for name, _graph, _data in CONDITIONS]
+CONDITION_MARKS = {
+    name: {"Scramble graph": graph, "Scramble data": data}
+    for name, graph, data in CONDITIONS
+}
+CONDITION_ROWS = ("Scramble graph", "Scramble data")
+# Closer lane spacing, with extra side margin left of the first and right of the last box.
+CONDITION_POSITIONS = (1.15, 1.7, 2.25, 2.8)
+CONDITION_XLIM = (0.55, 3.4)
+BOX_WIDTH = 0.4
+
+
+def load_scores(run_dir: Path) -> list[dict[str, str]]:
+    """Load ``scores.csv`` from a run directory."""
+    path = run_dir / "scores.csv"
+    if not run_dir.is_dir():
+        raise FileNotFoundError(f"Run directory does not exist: {run_dir}")
+    if not path.is_file():
+        raise FileNotFoundError(f"Could not find scores.csv in {run_dir}")
+    with path.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    if not rows:
+        raise ValueError(f"No score rows in {path}")
+    return rows
+
+
+def scores_by_condition(
+    rows: Sequence[dict[str, str]],
+    metric: str,
+) -> dict[str, list[tuple[int, float]]]:
+    """Group ``(seed, score)`` pairs by condition for one metric."""
+    grouped: dict[str, list[tuple[int, float]]] = defaultdict(list)
+    for row in rows:
+        grouped[row["condition"]].append((int(row["seed"]), float(row[metric])))
+    for condition in grouped:
+        grouped[condition].sort(key=lambda item: item[0])
+    missing = [name for name in CONDITION_IDS if name not in grouped]
+    if missing:
+        raise ValueError(f"scores.csv is missing conditions: {missing}")
+    return grouped
+
+
+def write_metric_table(
+    path: Path,
+    grouped: dict[str, list[tuple[int, float]]],
+) -> Path:
+    """Write a condition × seed score table with a median column."""
+    seeds = sorted({seed for values in grouped.values() for seed, _score in values})
+    fieldnames = ["condition", *[f"seed_{seed}" for seed in seeds], "median"]
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for condition in CONDITION_IDS:
+            values = [score for _seed, score in grouped[condition]]
+            ordered = sorted(values)
+            mid = len(ordered) // 2
+            if len(ordered) % 2:
+                median = ordered[mid]
+            else:
+                median = 0.5 * (ordered[mid - 1] + ordered[mid])
+            row = {"condition": condition, "median": f"{median:.6g}"}
+            by_seed = dict(grouped[condition])
+            for seed in seeds:
+                row[f"seed_{seed}"] = f"{by_seed[seed]:.6g}"
+            writer.writerow(row)
+    return path
+
+
+def draw_boxplot(
+    ax: plt.Axes,
+    grouped: dict[str, list[tuple[int, float]]],
+    *,
+    title: str,
+    ylabel: str,
+) -> None:
+    """Draw a four-condition box plot with per-seed dots overlaid."""
+    data = [
+        [score for _seed, score in grouped[condition]]
+        for condition in CONDITION_IDS
+    ]
+    ax.boxplot(
+        data,
+        positions=CONDITION_POSITIONS,
+        widths=BOX_WIDTH,
+        showfliers=False,
+        medianprops={"color": "black", "linewidth": 1.5},
+    )
+    for position, condition in zip(CONDITION_POSITIONS, CONDITION_IDS, strict=True):
+        values = grouped[condition]
+        xs = [
+            position + (i - (len(values) - 1) / 2) * 0.05
+            for i in range(len(values))
+        ]
+        ys = [score for _seed, score in values]
+        ax.scatter(xs, ys, color="black", s=22, zorder=3)
+    ax.set_title(title)
+    ax.set_ylabel(ylabel, labelpad=2)
+    ax.set_xlim(*CONDITION_XLIM)
+    ax.set_xticks(CONDITION_POSITIONS)
+    ax.tick_params(axis="x", labelbottom=False, length=0)
+
+
+def annotate_condition_table(ax: plt.Axes) -> None:
+    """Draw biology-style +/- condition labels under the shared x axis."""
+    ax.set_xlabel("")
+    y0 = -0.10
+    row_gap = 0.09
+    # Align the row labels with the left edge of the y-axis title.
+    fig = ax.figure
+    fig.canvas.draw()
+    ylabel_box = ax.yaxis.label.get_window_extent(fig.canvas.get_renderer())
+    label_x = ax.transAxes.inverted().transform((ylabel_box.x0, ylabel_box.y0))[0]
+    for row_index, row_name in enumerate(CONDITION_ROWS):
+        y = y0 - row_index * row_gap
+        ax.text(
+            label_x,
+            y,
+            row_name,
+            transform=ax.transAxes,
+            ha="left",
+            va="center",
+            fontsize=9,
+            clip_on=False,
+        )
+        for position, condition in zip(CONDITION_POSITIONS, CONDITION_IDS, strict=True):
+            ax.text(
+                position,
+                y,
+                CONDITION_MARKS[condition][row_name],
+                transform=ax.get_xaxis_transform(),
+                ha="center",
+                va="center",
+                fontsize=12,
+                fontweight="bold",
+                clip_on=False,
+            )
+
+
+def plot_boxplots(
+    path: Path,
+    train: dict[str, list[tuple[int, float]]],
+    valid: dict[str, list[tuple[int, float]]],
+) -> Path:
+    """Write stacked train/validation box plots that share the condition axis."""
+    fig, (train_ax, valid_ax) = plt.subplots(
+        2,
+        1,
+        figsize=(6.8, 7.6),
+        sharex=True,
+    )
+    draw_boxplot(
+        train_ax,
+        train,
+        title="Training score by condition",
+        ylabel="Training score",
+    )
+    draw_boxplot(
+        valid_ax,
+        valid,
+        title="Validation score on held-out real 20%",
+        ylabel="Validation score",
+    )
+    fig.subplots_adjust(left=0.18, right=0.98, top=0.94, bottom=0.12, hspace=0.18)
+    annotate_condition_table(valid_ax)
+    fig.savefig(path, dpi=150, bbox_inches="tight", pad_inches=0.05)
+    plt.close(fig)
+    return path
+
+
+def plot_run(run_dir: Path) -> dict[str, Path]:
+    """Write boxplots and score tables for one overfitting run directory."""
+    run_dir = Path(run_dir)
+    rows = load_scores(run_dir)
+    out = run_dir
+
+    train = scores_by_condition(rows, "train_score")
+    valid = scores_by_condition(rows, "valid_score")
+    outputs = {
+        "plot": plot_boxplots(out / "score_boxplots.png", train, valid),
+        "train_table": write_metric_table(out / "train_scores.csv", train),
+        "valid_table": write_metric_table(out / "valid_scores.csv", valid),
+    }
+    return outputs
+
+
+def main() -> None:
+    """Plot the run directory set in ``RUN_DIR``."""
+    outputs = plot_run(RUN_DIR)
+    for path in outputs.values():
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
