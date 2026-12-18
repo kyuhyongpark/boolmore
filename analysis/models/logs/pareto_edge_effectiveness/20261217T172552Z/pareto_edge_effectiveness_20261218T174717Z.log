@@ -1,0 +1,547 @@
+run_dir:    /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z
+group:      Cell line
+log:        /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/pareto_edge_effectiveness_20261218T174717Z.log
+OVERWRITE_SCORES: False
+specificity = cell_line% − whole%  (per cell line)
+heatmap row order: specific → general  (top = cell-line/partial high, bottom = whole score high)
+heatmap edges: cluster by EE profile, then stable-sort by r(EE, specificity) anti → pro (cluster = equal-r tie-break)
+filtered scatter: |r| ≥ 0.75; volcano + subset heatmap: |r|≥0.75 & EE range≥0.4
+exported models: 30
+building full evaluator …
+Loading base model from /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/base.pkl
+Base model loaded.
+Loading experimental data from /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/data.csv
+Experimental data loaded.
+experiments: 908
+total weight: 670.0
+distinct interventions: 229
+outcomes: {'1.0': 99, '0.0': 59, '0.1': 1, '0.25': 4, '0.5': 2, '0.75': 1, '0.8': 2, '0.2': 1, '0.6': 1, '0.02': 3, '0.04': 2, '0.32': 1, '0.06': 1, '0.28': 1}
+comparative outcomes: 730
+
+building partial evaluators for Cell line …
+  BT474: 173 experiments, max_score=122
+  ER+HER2+: 2 experiments, max_score=2
+  ER+HER2-: 55 experiments, max_score=55
+  HCC1954: 130 experiments, max_score=85
+  MCF7: 208 experiments, max_score=170
+  SKBR3: 115 experiments, max_score=75
+  T47D: 177 experiments, max_score=137
+score cache: loaded /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/score_cache/20261217T172552Z/scores.json  models=32  whole=32  partial=224
+
+=== [1/30] seed_000  seed_000_9816_gen104.pkl ===
+  whole: cache hit  score: 413.8 / 670 (61.8%)
+  BT474: cache hit  score: 58.13 / 122 (47.6%)  n=173
+  ER+HER2+: cache hit  score: 2 / 2 (100.0%)  n=2
+  ER+HER2-: cache hit  score: 25.62 / 55 (46.6%)  n=55
+  HCC1954: cache hit  score: 63.46 / 85 (74.7%)  n=130
+  MCF7: cache hit  score: 111 / 170 (65.3%)  n=208
+  SKBR3: cache hit  score: 47.14 / 75 (62.9%)  n=115
+  T47D: cache hit  score: 91.99 / 137 (67.1%)  n=177
+
+=== [2/30] seed_001  seed_001_9908_gen115.pkl ===
+  whole: cache hit  score: 425.6 / 670 (63.5%)
+  BT474: cache hit  score: 62.79 / 122 (51.5%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 23.62 / 55 (43.0%)  n=55
+  HCC1954: cache hit  score: 55.5 / 85 (65.3%)  n=130
+  MCF7: cache hit  score: 118.7 / 170 (69.9%)  n=208
+  SKBR3: cache hit  score: 48.82 / 75 (65.1%)  n=115
+  T47D: cache hit  score: 98.43 / 137 (71.8%)  n=177
+
+=== [3/30] seed_002  seed_002_9924_gen114.pkl ===
+  whole: cache hit  score: 448.7 / 670 (67.0%)
+  BT474: cache hit  score: 58.43 / 122 (47.9%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 35.12 / 55 (63.9%)  n=55
+  HCC1954: cache hit  score: 57.03 / 85 (67.1%)  n=130
+  MCF7: cache hit  score: 119.6 / 170 (70.4%)  n=208
+  SKBR3: cache hit  score: 58.13 / 75 (77.5%)  n=115
+  T47D: cache hit  score: 104 / 137 (75.9%)  n=177
+
+=== [4/30] seed_003  seed_003_9911_gen111.pkl ===
+  whole: cache hit  score: 447.2 / 670 (66.7%)
+  BT474: cache hit  score: 70.42 / 122 (57.7%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 33.88 / 55 (61.6%)  n=55
+  HCC1954: cache hit  score: 62.13 / 85 (73.1%)  n=130
+  MCF7: cache hit  score: 118.2 / 170 (69.5%)  n=208
+  SKBR3: cache hit  score: 53.24 / 75 (71.0%)  n=115
+  T47D: cache hit  score: 98.02 / 137 (71.5%)  n=177
+
+=== [5/30] seed_004  seed_004_9417_gen108.pkl ===
+  whole: cache hit  score: 406.6 / 670 (60.7%)
+  BT474: cache hit  score: 57.95 / 122 (47.5%)  n=173
+  ER+HER2+: cache hit  score: 2 / 2 (100.0%)  n=2
+  ER+HER2-: cache hit  score: 36.62 / 55 (66.6%)  n=55
+  HCC1954: cache hit  score: 57.53 / 85 (67.7%)  n=130
+  MCF7: cache hit  score: 109.2 / 170 (64.2%)  n=208
+  SKBR3: cache hit  score: 36.03 / 75 (48.0%)  n=115
+  T47D: cache hit  score: 96.98 / 137 (70.8%)  n=177
+
+=== [6/30] seed_005  seed_005_9818_gen109.pkl ===
+  whole: cache hit  score: 404.4 / 670 (60.4%)
+  BT474: cache hit  score: 65.7 / 122 (53.9%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 34.5 / 55 (62.7%)  n=55
+  HCC1954: cache hit  score: 58.03 / 85 (68.3%)  n=130
+  MCF7: cache hit  score: 107.6 / 170 (63.3%)  n=208
+  SKBR3: cache hit  score: 40.95 / 75 (54.6%)  n=115
+  T47D: cache hit  score: 86.35 / 137 (63.0%)  n=177
+
+=== [7/30] seed_006  seed_006_9512_gen107.pkl ===
+  whole: cache hit  score: 436.3 / 670 (65.1%)
+  BT474: cache hit  score: 54.83 / 122 (44.9%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 35.25 / 55 (64.1%)  n=55
+  HCC1954: cache hit  score: 55.83 / 85 (65.7%)  n=130
+  MCF7: cache hit  score: 126.5 / 170 (74.4%)  n=208
+  SKBR3: cache hit  score: 47.58 / 75 (63.4%)  n=115
+  T47D: cache hit  score: 102.3 / 137 (74.7%)  n=177
+
+=== [8/30] seed_007  seed_007_9901_gen113.pkl ===
+  whole: cache hit  score: 428.8 / 670 (64.0%)
+  BT474: cache hit  score: 70.16 / 122 (57.5%)  n=173
+  ER+HER2+: cache hit  score: 2 / 2 (100.0%)  n=2
+  ER+HER2-: cache hit  score: 29.75 / 55 (54.1%)  n=55
+  HCC1954: cache hit  score: 56.03 / 85 (65.9%)  n=130
+  MCF7: cache hit  score: 120.2 / 170 (70.7%)  n=208
+  SKBR3: cache hit  score: 36.28 / 75 (48.4%)  n=115
+  T47D: cache hit  score: 102.1 / 137 (74.5%)  n=177
+
+=== [9/30] seed_008  seed_008_9914_gen96.pkl ===
+  whole: cache hit  score: 464.5 / 670 (69.3%)
+  BT474: cache hit  score: 79.22 / 122 (64.9%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 35.12 / 55 (63.9%)  n=55
+  HCC1954: cache hit  score: 63.16 / 85 (74.3%)  n=130
+  MCF7: cache hit  score: 119.1 / 170 (70.1%)  n=208
+  SKBR3: cache hit  score: 54.11 / 75 (72.1%)  n=115
+  T47D: cache hit  score: 101.6 / 137 (74.2%)  n=177
+
+=== [10/30] seed_009  seed_009_9120_gen115.pkl ===
+  whole: cache hit  score: 453.9 / 670 (67.7%)
+  BT474: cache hit  score: 74.09 / 122 (60.7%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 39.5 / 55 (71.8%)  n=55
+  HCC1954: cache hit  score: 59.73 / 85 (70.3%)  n=130
+  MCF7: cache hit  score: 116.5 / 170 (68.5%)  n=208
+  SKBR3: cache hit  score: 55.59 / 75 (74.1%)  n=115
+  T47D: cache hit  score: 100.4 / 137 (73.3%)  n=177
+
+=== [11/30] seed_010  seed_010_8612_gen101.pkl ===
+  whole: cache hit  score: 432.5 / 670 (64.6%)
+  BT474: cache hit  score: 60.13 / 122 (49.3%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 37.88 / 55 (68.9%)  n=55
+  HCC1954: cache hit  score: 61.63 / 85 (72.5%)  n=130
+  MCF7: cache hit  score: 113.5 / 170 (66.8%)  n=208
+  SKBR3: cache hit  score: 49.59 / 75 (66.1%)  n=115
+  T47D: cache hit  score: 99.88 / 137 (72.9%)  n=177
+
+=== [12/30] seed_011  seed_011_9913_gen116.pkl ===
+  whole: cache hit  score: 426.4 / 670 (63.6%)
+  BT474: cache hit  score: 63.41 / 122 (52.0%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 36 / 55 (65.5%)  n=55
+  HCC1954: cache hit  score: 60.03 / 85 (70.6%)  n=130
+  MCF7: cache hit  score: 115.6 / 170 (68.0%)  n=208
+  SKBR3: cache hit  score: 39.78 / 75 (53.0%)  n=115
+  T47D: cache hit  score: 104.8 / 137 (76.5%)  n=177
+
+=== [13/30] seed_012  seed_012_9913_gen99.pkl ===
+  whole: cache hit  score: 437.7 / 670 (65.3%)
+  BT474: cache hit  score: 65.29 / 122 (53.5%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 27.88 / 55 (50.7%)  n=55
+  HCC1954: cache hit  score: 64.37 / 85 (75.7%)  n=130
+  MCF7: cache hit  score: 119.7 / 170 (70.4%)  n=208
+  SKBR3: cache hit  score: 45.41 / 75 (60.5%)  n=115
+  T47D: cache hit  score: 101.1 / 137 (73.8%)  n=177
+
+=== [14/30] seed_013  seed_013_9910_gen96.pkl ===
+  whole: cache hit  score: 409.4 / 670 (61.1%)
+  BT474: cache hit  score: 59.37 / 122 (48.7%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 26 / 55 (47.3%)  n=55
+  HCC1954: cache hit  score: 55.7 / 85 (65.5%)  n=130
+  MCF7: cache hit  score: 114.3 / 170 (67.2%)  n=208
+  SKBR3: cache hit  score: 49.62 / 75 (66.2%)  n=115
+  T47D: cache hit  score: 91.91 / 137 (67.1%)  n=177
+
+=== [15/30] seed_014  seed_014_9902_gen109.pkl ===
+  whole: cache hit  score: 426.7 / 670 (63.7%)
+  BT474: cache hit  score: 57.48 / 122 (47.1%)  n=173
+  ER+HER2+: cache hit  score: 2 / 2 (100.0%)  n=2
+  ER+HER2-: cache hit  score: 37.25 / 55 (67.7%)  n=55
+  HCC1954: cache hit  score: 66.73 / 85 (78.5%)  n=130
+  MCF7: cache hit  score: 106 / 170 (62.4%)  n=208
+  SKBR3: cache hit  score: 48.78 / 75 (65.0%)  n=115
+  T47D: cache hit  score: 97.12 / 137 (70.9%)  n=177
+
+=== [16/30] seed_015  seed_015_9816_gen117.pkl ===
+  whole: cache hit  score: 450.7 / 670 (67.3%)
+  BT474: cache hit  score: 67.54 / 122 (55.4%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 37.5 / 55 (68.2%)  n=55
+  HCC1954: cache hit  score: 62.26 / 85 (73.2%)  n=130
+  MCF7: cache hit  score: 117.2 / 170 (68.9%)  n=208
+  SKBR3: cache hit  score: 51.44 / 75 (68.6%)  n=115
+  T47D: cache hit  score: 106.3 / 137 (77.6%)  n=177
+
+=== [17/30] seed_016  seed_016_9928_gen101.pkl ===
+  whole: cache hit  score: 441.3 / 670 (65.9%)
+  BT474: cache hit  score: 71.79 / 122 (58.8%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 33.12 / 55 (60.2%)  n=55
+  HCC1954: cache hit  score: 61.68 / 85 (72.6%)  n=130
+  MCF7: cache hit  score: 111.1 / 170 (65.4%)  n=208
+  SKBR3: cache hit  score: 51.09 / 75 (68.1%)  n=115
+  T47D: cache hit  score: 95.76 / 137 (69.9%)  n=177
+
+=== [18/30] seed_017  seed_017_9903_gen110.pkl ===
+  whole: cache hit  score: 446.7 / 670 (66.7%)
+  BT474: cache hit  score: 72.75 / 122 (59.6%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 32.62 / 55 (59.3%)  n=55
+  HCC1954: cache hit  score: 60.99 / 85 (71.8%)  n=130
+  MCF7: cache hit  score: 119.4 / 170 (70.2%)  n=208
+  SKBR3: cache hit  score: 53.19 / 75 (70.9%)  n=115
+  T47D: cache hit  score: 96.68 / 137 (70.6%)  n=177
+
+=== [19/30] seed_018  seed_018_7408_gen69.pkl ===
+  whole: cache hit  score: 409.5 / 670 (61.1%)
+  BT474: cache hit  score: 67.04 / 122 (54.9%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 38 / 55 (69.1%)  n=55
+  HCC1954: cache hit  score: 40.2 / 85 (47.3%)  n=130
+  MCF7: cache hit  score: 120.8 / 170 (71.0%)  n=208
+  SKBR3: cache hit  score: 35.47 / 75 (47.3%)  n=115
+  T47D: cache hit  score: 99.48 / 137 (72.6%)  n=177
+
+=== [20/30] seed_019  seed_019_8702_gen88.pkl ===
+  whole: cache hit  score: 409.6 / 670 (61.1%)
+  BT474: cache hit  score: 62.42 / 122 (51.2%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 25.5 / 55 (46.4%)  n=55
+  HCC1954: cache hit  score: 60.96 / 85 (71.7%)  n=130
+  MCF7: cache hit  score: 106.6 / 170 (62.7%)  n=208
+  SKBR3: cache hit  score: 54.49 / 75 (72.7%)  n=115
+  T47D: cache hit  score: 89.61 / 137 (65.4%)  n=177
+
+=== [21/30] seed_020  seed_020_9905_gen100.pkl ===
+  whole: cache hit  score: 411.6 / 670 (61.4%)
+  BT474: cache hit  score: 68.75 / 122 (56.4%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 23.88 / 55 (43.4%)  n=55
+  HCC1954: cache hit  score: 64.23 / 85 (75.6%)  n=130
+  MCF7: cache hit  score: 102.9 / 170 (60.5%)  n=208
+  SKBR3: cache hit  score: 51.34 / 75 (68.5%)  n=115
+  T47D: cache hit  score: 87.93 / 137 (64.2%)  n=177
+
+=== [22/30] seed_021  seed_021_9919_gen107.pkl ===
+  whole: cache hit  score: 421.8 / 670 (63.0%)
+  BT474: cache hit  score: 67.79 / 122 (55.6%)  n=173
+  ER+HER2+: cache hit  score: 2 / 2 (100.0%)  n=2
+  ER+HER2-: cache hit  score: 29.62 / 55 (53.9%)  n=55
+  HCC1954: cache hit  score: 55.2 / 85 (64.9%)  n=130
+  MCF7: cache hit  score: 118.5 / 170 (69.7%)  n=208
+  SKBR3: cache hit  score: 37.45 / 75 (49.9%)  n=115
+  T47D: cache hit  score: 104.5 / 137 (76.3%)  n=177
+
+=== [23/30] seed_022  seed_022_9805_gen111.pkl ===
+  whole: cache hit  score: 436.5 / 670 (65.1%)
+  BT474: cache hit  score: 64.63 / 122 (53.0%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 38 / 55 (69.1%)  n=55
+  HCC1954: cache hit  score: 52.96 / 85 (62.3%)  n=130
+  MCF7: cache hit  score: 121.3 / 170 (71.4%)  n=208
+  SKBR3: cache hit  score: 45.26 / 75 (60.3%)  n=115
+  T47D: cache hit  score: 104.4 / 137 (76.2%)  n=177
+
+=== [24/30] seed_023  seed_023_9909_gen118.pkl ===
+  whole: cache hit  score: 431.3 / 670 (64.4%)
+  BT474: cache hit  score: 69.29 / 122 (56.8%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 25.5 / 55 (46.4%)  n=55
+  HCC1954: cache hit  score: 63.43 / 85 (74.6%)  n=130
+  MCF7: cache hit  score: 121.6 / 170 (71.5%)  n=208
+  SKBR3: cache hit  score: 49.09 / 75 (65.5%)  n=115
+  T47D: cache hit  score: 96.93 / 137 (70.8%)  n=177
+
+=== [25/30] seed_024  seed_024_9916_gen95.pkl ===
+  whole: cache hit  score: 449 / 670 (67.0%)
+  BT474: cache hit  score: 66.42 / 122 (54.4%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 34.38 / 55 (62.5%)  n=55
+  HCC1954: cache hit  score: 61.93 / 85 (72.9%)  n=130
+  MCF7: cache hit  score: 118.5 / 170 (69.7%)  n=208
+  SKBR3: cache hit  score: 51.59 / 75 (68.8%)  n=115
+  T47D: cache hit  score: 98.65 / 137 (72.0%)  n=177
+
+=== [26/30] seed_025  seed_025_9924_gen105.pkl ===
+  whole: cache hit  score: 404.3 / 670 (60.3%)
+  BT474: cache hit  score: 59.04 / 122 (48.4%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 39.5 / 55 (71.8%)  n=55
+  HCC1954: cache hit  score: 51.2 / 85 (60.2%)  n=130
+  MCF7: cache hit  score: 111.7 / 170 (65.7%)  n=208
+  SKBR3: cache hit  score: 36.11 / 75 (48.2%)  n=115
+  T47D: cache hit  score: 95.4 / 137 (69.6%)  n=177
+
+=== [27/30] seed_026  seed_026_9915_gen121.pkl ===
+  whole: cache hit  score: 458.1 / 670 (68.4%)
+  BT474: cache hit  score: 71.05 / 122 (58.2%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 33.88 / 55 (61.6%)  n=55
+  HCC1954: cache hit  score: 61.11 / 85 (71.9%)  n=130
+  MCF7: cache hit  score: 125.7 / 170 (73.9%)  n=208
+  SKBR3: cache hit  score: 54.49 / 75 (72.7%)  n=115
+  T47D: cache hit  score: 102.7 / 137 (75.0%)  n=177
+
+=== [28/30] seed_027  seed_027_9617_gen118.pkl ===
+  whole: cache hit  score: 426.7 / 670 (63.7%)
+  BT474: cache hit  score: 67.17 / 122 (55.1%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 29.75 / 55 (54.1%)  n=55
+  HCC1954: cache hit  score: 64.16 / 85 (75.5%)  n=130
+  MCF7: cache hit  score: 112.5 / 170 (66.2%)  n=208
+  SKBR3: cache hit  score: 55.87 / 75 (74.5%)  n=115
+  T47D: cache hit  score: 86.37 / 137 (63.0%)  n=177
+
+=== [29/30] seed_028  seed_028_9902_gen116.pkl ===
+  whole: cache hit  score: 417.6 / 670 (62.3%)
+  BT474: cache hit  score: 68.46 / 122 (56.1%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 25.12 / 55 (45.7%)  n=55
+  HCC1954: cache hit  score: 69.46 / 85 (81.7%)  n=130
+  MCF7: cache hit  score: 105.9 / 170 (62.3%)  n=208
+  SKBR3: cache hit  score: 54.76 / 75 (73.0%)  n=115
+  T47D: cache hit  score: 89.24 / 137 (65.1%)  n=177
+
+=== [30/30] seed_029  seed_029_8602_gen81.pkl ===
+  whole: cache hit  score: 405.3 / 670 (60.5%)
+  BT474: cache hit  score: 50.91 / 122 (41.7%)  n=173
+  ER+HER2+: cache hit  score: 0 / 2 (0.0%)  n=2
+  ER+HER2-: cache hit  score: 33.5 / 55 (60.9%)  n=55
+  HCC1954: cache hit  score: 61.49 / 85 (72.3%)  n=130
+  MCF7: cache hit  score: 107.4 / 170 (63.2%)  n=208
+  SKBR3: cache hit  score: 52.67 / 75 (70.2%)  n=115
+  T47D: cache hit  score: 90.93 / 137 (66.4%)  n=177
+score cache: hits=240  misses=0  path=/home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/score_cache/20261217T172552Z/scores.json
+cell lines: BT474, ER+HER2+, ER+HER2-, HCC1954, MCF7, SKBR3, T47D
+
+global Pareto front (whole + BT474): 1 models across seeds [8]
+  seed_008  seed_008_9914_gen96  whole%=69.33  BT474%=64.94  spec=-4.39
+cohort (all models in those seeds): 1 (* = on global front)
+  008_9914_g96*  whole%=69.33  BT474%=64.94  spec=-4.39
+wrote selection CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/BT474/pareto_selection_20261218T174717Z.csv
+
+global Pareto front (whole + ER+HER2+): 2 models across seeds [7, 8]
+  seed_008  seed_008_9914_gen96  whole%=69.33  ER+HER2+%=0.00  spec=-69.33
+  seed_007  seed_007_9901_gen113  whole%=64.01  ER+HER2+%=100.00  spec=35.99
+cohort (all models in those seeds): 2 (* = on global front)
+  008_9914_g96*  whole%=69.33  ER+HER2+%=0.00  spec=-69.33
+  007_9901_g113*  whole%=64.01  ER+HER2+%=100.00  spec=35.99
+wrote selection CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_plus/pareto_selection_20261218T174717Z.csv
+
+global Pareto front (whole + ER+HER2-): 2 models across seeds [8, 9]
+  seed_008  seed_008_9914_gen96  whole%=69.33  ER+HER2-%=63.86  spec=-5.46
+  seed_009  seed_009_9120_gen115  whole%=67.75  ER+HER2-%=71.82  spec=4.07
+cohort (all models in those seeds): 2 (* = on global front)
+  008_9914_g96*  whole%=69.33  ER+HER2-%=63.86  spec=-5.46
+  009_9120_g115*  whole%=67.75  ER+HER2-%=71.82  spec=4.07
+wrote selection CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_minus/pareto_selection_20261218T174717Z.csv
+
+global Pareto front (whole + HCC1954): 4 models across seeds [8, 12, 14, 28]
+  seed_008  seed_008_9914_gen96  whole%=69.33  HCC1954%=74.31  spec=4.98
+  seed_012  seed_012_9913_gen99  whole%=65.33  HCC1954%=75.73  spec=10.40
+  seed_014  seed_014_9902_gen109  whole%=63.68  HCC1954%=78.51  spec=14.83
+  seed_028  seed_028_9902_gen116  whole%=62.33  HCC1954%=81.72  spec=19.39
+cohort (all models in those seeds): 4 (* = on global front)
+  008_9914_g96*  whole%=69.33  HCC1954%=74.31  spec=4.98
+  012_9913_g99*  whole%=65.33  HCC1954%=75.73  spec=10.40
+  014_9902_g109*  whole%=63.68  HCC1954%=78.51  spec=14.83
+  028_9902_g116*  whole%=62.33  HCC1954%=81.72  spec=19.39
+wrote selection CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/HCC1954/pareto_selection_20261218T174717Z.csv
+
+global Pareto front (whole + MCF7): 3 models across seeds [6, 8, 26]
+  seed_008  seed_008_9914_gen96  whole%=69.33  MCF7%=70.09  spec=0.76
+  seed_026  seed_026_9915_gen121  whole%=68.37  MCF7%=73.93  spec=5.56
+  seed_006  seed_006_9512_gen107  whole%=65.12  MCF7%=74.43  spec=9.32
+cohort (all models in those seeds): 3 (* = on global front)
+  008_9914_g96*  whole%=69.33  MCF7%=70.09  spec=0.76
+  026_9915_g121*  whole%=68.37  MCF7%=73.93  spec=5.56
+  006_9512_g107*  whole%=65.12  MCF7%=74.43  spec=9.32
+wrote selection CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/MCF7/pareto_selection_20261218T174717Z.csv
+
+global Pareto front (whole + SKBR3): 4 models across seeds [2, 8, 9, 26]
+  seed_008  seed_008_9914_gen96  whole%=69.33  SKBR3%=72.15  spec=2.82
+  seed_026  seed_026_9915_gen121  whole%=68.37  SKBR3%=72.65  spec=4.28
+  seed_009  seed_009_9120_gen115  whole%=67.75  SKBR3%=74.12  spec=6.37
+  seed_002  seed_002_9924_gen114  whole%=66.96  SKBR3%=77.51  spec=10.55
+cohort (all models in those seeds): 4 (* = on global front)
+  008_9914_g96*  whole%=69.33  SKBR3%=72.15  spec=2.82
+  026_9915_g121*  whole%=68.37  SKBR3%=72.65  spec=4.28
+  009_9120_g115*  whole%=67.75  SKBR3%=74.12  spec=6.37
+  002_9924_g114*  whole%=66.96  SKBR3%=77.51  spec=10.55
+wrote selection CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/SKBR3/pareto_selection_20261218T174717Z.csv
+
+global Pareto front (whole + T47D): 3 models across seeds [8, 15, 26]
+  seed_008  seed_008_9914_gen96  whole%=69.33  T47D%=74.18  spec=4.85
+  seed_026  seed_026_9915_gen121  whole%=68.37  T47D%=74.96  spec=6.59
+  seed_015  seed_015_9816_gen117  whole%=67.26  T47D%=77.58  spec=10.31
+cohort (all models in those seeds): 3 (* = on global front)
+  008_9914_g96*  whole%=69.33  T47D%=74.18  spec=4.85
+  026_9915_g121*  whole%=68.37  T47D%=74.96  spec=6.59
+  015_9816_g117*  whole%=67.26  T47D%=77.58  spec=10.31
+wrote selection CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/T47D/pareto_selection_20261218T174717Z.csv
+wrote combined selection CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/pareto_selection_20261218T174717Z.csv
+
+loading per-model CANA edge strengths (10 unique front models) …
+  008_9914_g96*: loading seed_008_9914_gen96.bnet …
+    wired_edges=546
+  007_9901_g113*: loading seed_007_9901_gen113.bnet …
+    wired_edges=524
+  009_9120_g115*: loading seed_009_9120_gen115.bnet …
+    wired_edges=551
+  012_9913_g99*: loading seed_012_9913_gen99.bnet …
+    wired_edges=540
+  014_9902_g109*: loading seed_014_9902_gen109.bnet …
+    wired_edges=530
+  028_9902_g116*: loading seed_028_9902_gen116.bnet …
+    wired_edges=526
+  026_9915_g121*: loading seed_026_9915_gen121.bnet …
+    wired_edges=548
+  006_9512_g107*: loading seed_006_9512_gen107.bnet …
+    wired_edges=542
+  002_9924_g114*: loading seed_002_9924_gen114.bnet …
+    wired_edges=542
+  015_9816_g117*: loading seed_015_9816_gen117.bnet …
+    wired_edges=546
+front edge union size: 615
+
+--- panel front: global Pareto front  whole + BT474  (1 models) (1 models, 546 edges) ---
+  008_9914_g96*  whole%=69.33  BT474%=64.94  spec=-4.39
+wrote edge-corr CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/BT474/edge_specificity_corr_front_20261218T174717Z.csv
+  edges with finite r: 0/546; CORR_MIN=0.75  EE_RANGE_MIN=0.4; volcano-pass=0
+  edge order: cluster EE profiles → stable-sort by r; approx equal-r edges for tie-break: 545
+wrote full EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/BT474/edge_strength_heatmap_effectiveness_front_20261218T174717Z.png
+warning: no volcano-pass edges for panel front
+wrote all-edge EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/BT474/edge_ee_vs_specificity_all_front_20261218T174717Z.png
+wrote filtered EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/BT474/edge_ee_vs_specificity_corr_front_20261218T174717Z.png
+  volcano color: |r|≥0.75 & EE range≥0.4 → n=0
+wrote corr vs EE-range volcano (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/BT474/edge_corr_vs_ee_range_volcano_front_20261218T174717Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/BT474
+front only: full EE heatmap + volcano-pass EE heatmap + EE-vs-specificity scatters (all, |r|≥CORR_MIN) + corr-vs-EE-range volcano
+
+--- panel front: global Pareto front  whole + ER+HER2+  (2 models) (2 models, 587 edges) ---
+  007_9901_g113*  whole%=64.01  ER+HER2+%=100.00  spec=35.99
+  008_9914_g96*  whole%=69.33  ER+HER2+%=0.00  spec=-69.33
+wrote edge-corr CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_plus/edge_specificity_corr_front_20261218T174717Z.csv
+  edges with finite r: 427/587; CORR_MIN=0.75  EE_RANGE_MIN=0.4; volcano-pass=66
+  strongest |r|: CycD1_1->CycD1_2  r=+1.000
+  edge order: cluster EE profiles → stable-sort by r; approx equal-r edges for tie-break: 584
+wrote full EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_plus/edge_strength_heatmap_effectiveness_front_20261218T174717Z.png
+wrote volcano-pass EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_plus/edge_strength_heatmap_effectiveness_corr_front_20261218T174717Z.png
+wrote all-edge EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_plus/edge_ee_vs_specificity_all_front_20261218T174717Z.png
+wrote filtered EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_plus/edge_ee_vs_specificity_corr_front_20261218T174717Z.png
+  volcano color: |r|≥0.75 & EE range≥0.4 → n=66
+wrote corr vs EE-range volcano (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_plus/edge_corr_vs_ee_range_volcano_front_20261218T174717Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_plus
+front only: full EE heatmap + volcano-pass EE heatmap + EE-vs-specificity scatters (all, |r|≥CORR_MIN) + corr-vs-EE-range volcano
+
+--- panel front: global Pareto front  whole + ER+HER2-  (2 models) (2 models, 582 edges) ---
+  009_9120_g115*  whole%=67.75  ER+HER2-%=71.82  spec=4.07
+  008_9914_g96*  whole%=69.33  ER+HER2-%=63.86  spec=-5.46
+wrote edge-corr CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_minus/edge_specificity_corr_front_20261218T174717Z.csv
+  edges with finite r: 403/582; CORR_MIN=0.75  EE_RANGE_MIN=0.4; volcano-pass=36
+  strongest |r|: ABL1->MYOD1  r=-1.000
+  edge order: cluster EE profiles → stable-sort by r; approx equal-r edges for tie-break: 579
+wrote full EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_minus/edge_strength_heatmap_effectiveness_front_20261218T174717Z.png
+wrote volcano-pass EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_minus/edge_strength_heatmap_effectiveness_corr_front_20261218T174717Z.png
+wrote all-edge EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_minus/edge_ee_vs_specificity_all_front_20261218T174717Z.png
+wrote filtered EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_minus/edge_ee_vs_specificity_corr_front_20261218T174717Z.png
+  volcano color: |r|≥0.75 & EE range≥0.4 → n=36
+wrote corr vs EE-range volcano (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_minus/edge_corr_vs_ee_range_volcano_front_20261218T174717Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/ER_plusHER2_minus
+front only: full EE heatmap + volcano-pass EE heatmap + EE-vs-specificity scatters (all, |r|≥CORR_MIN) + corr-vs-EE-range volcano
+
+--- panel front: global Pareto front  whole + HCC1954  (4 models) (4 models, 610 edges) ---
+  028_9902_g116*  whole%=62.33  HCC1954%=81.72  spec=19.39
+  014_9902_g109*  whole%=63.68  HCC1954%=78.51  spec=14.83
+  012_9913_g99*  whole%=65.33  HCC1954%=75.73  spec=10.40
+  008_9914_g96*  whole%=69.33  HCC1954%=74.31  spec=4.98
+wrote edge-corr CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/HCC1954/edge_specificity_corr_front_20261218T174717Z.csv
+  edges with finite r: 488/610; CORR_MIN=0.75  EE_RANGE_MIN=0.4; volcano-pass=35
+  strongest |r|: ERK_2->CASP8  r=-0.991
+  edge order: cluster EE profiles → stable-sort by r; approx equal-r edges for tie-break: 232
+wrote full EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/HCC1954/edge_strength_heatmap_effectiveness_front_20261218T174717Z.png
+wrote volcano-pass EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/HCC1954/edge_strength_heatmap_effectiveness_corr_front_20261218T174717Z.png
+wrote all-edge EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/HCC1954/edge_ee_vs_specificity_all_front_20261218T174717Z.png
+wrote filtered EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/HCC1954/edge_ee_vs_specificity_corr_front_20261218T174717Z.png
+  volcano color: |r|≥0.75 & EE range≥0.4 → n=35
+wrote corr vs EE-range volcano (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/HCC1954/edge_corr_vs_ee_range_volcano_front_20261218T174717Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/HCC1954
+front only: full EE heatmap + volcano-pass EE heatmap + EE-vs-specificity scatters (all, |r|≥CORR_MIN) + corr-vs-EE-range volcano
+
+--- panel front: global Pareto front  whole + MCF7  (3 models) (3 models, 599 edges) ---
+  006_9512_g107*  whole%=65.12  MCF7%=74.43  spec=9.32
+  026_9915_g121*  whole%=68.37  MCF7%=73.93  spec=5.56
+  008_9914_g96*  whole%=69.33  MCF7%=70.09  spec=0.76
+wrote edge-corr CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/MCF7/edge_specificity_corr_front_20261218T174717Z.csv
+  edges with finite r: 458/599; CORR_MIN=0.75  EE_RANGE_MIN=0.4; volcano-pass=53
+  strongest |r|: HER3_2->HER2HER3c_2  r=-1.000
+  edge order: cluster EE profiles → stable-sort by r; approx equal-r edges for tie-break: 298
+wrote full EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/MCF7/edge_strength_heatmap_effectiveness_front_20261218T174717Z.png
+wrote volcano-pass EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/MCF7/edge_strength_heatmap_effectiveness_corr_front_20261218T174717Z.png
+wrote all-edge EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/MCF7/edge_ee_vs_specificity_all_front_20261218T174717Z.png
+wrote filtered EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/MCF7/edge_ee_vs_specificity_corr_front_20261218T174717Z.png
+  volcano color: |r|≥0.75 & EE range≥0.4 → n=53
+wrote corr vs EE-range volcano (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/MCF7/edge_corr_vs_ee_range_volcano_front_20261218T174717Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/MCF7
+front only: full EE heatmap + volcano-pass EE heatmap + EE-vs-specificity scatters (all, |r|≥CORR_MIN) + corr-vs-EE-range volcano
+
+--- panel front: global Pareto front  whole + SKBR3  (4 models) (4 models, 606 edges) ---
+  002_9924_g114*  whole%=66.96  SKBR3%=77.51  spec=10.55
+  009_9120_g115*  whole%=67.75  SKBR3%=74.12  spec=6.37
+  026_9915_g121*  whole%=68.37  SKBR3%=72.65  spec=4.28
+  008_9914_g96*  whole%=69.33  SKBR3%=72.15  spec=2.82
+wrote edge-corr CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/SKBR3/edge_specificity_corr_front_20261218T174717Z.csv
+  edges with finite r: 477/606; CORR_MIN=0.75  EE_RANGE_MIN=0.4; volcano-pass=36
+  strongest |r|: Palbociclib->CycD1CDK46c_1  r=-1.000
+  edge order: cluster EE profiles → stable-sort by r; approx equal-r edges for tie-break: 240
+wrote full EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/SKBR3/edge_strength_heatmap_effectiveness_front_20261218T174717Z.png
+wrote volcano-pass EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/SKBR3/edge_strength_heatmap_effectiveness_corr_front_20261218T174717Z.png
+wrote all-edge EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/SKBR3/edge_ee_vs_specificity_all_front_20261218T174717Z.png
+wrote filtered EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/SKBR3/edge_ee_vs_specificity_corr_front_20261218T174717Z.png
+  volcano color: |r|≥0.75 & EE range≥0.4 → n=36
+wrote corr vs EE-range volcano (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/SKBR3/edge_corr_vs_ee_range_volcano_front_20261218T174717Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/SKBR3
+front only: full EE heatmap + volcano-pass EE heatmap + EE-vs-specificity scatters (all, |r|≥CORR_MIN) + corr-vs-EE-range volcano
+
+--- panel front: global Pareto front  whole + T47D  (3 models) (3 models, 604 edges) ---
+  015_9816_g117*  whole%=67.26  T47D%=77.58  spec=10.31
+  026_9915_g121*  whole%=68.37  T47D%=74.96  spec=6.59
+  008_9914_g96*  whole%=69.33  T47D%=74.18  spec=4.85
+wrote edge-corr CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/T47D/edge_specificity_corr_front_20261218T174717Z.csv
+  edges with finite r: 465/604; CORR_MIN=0.75  EE_RANGE_MIN=0.4; volcano-pass=34
+  strongest |r|: FOXA1->ERtranscription_2  r=-1.000
+  edge order: cluster EE profiles → stable-sort by r; approx equal-r edges for tie-break: 299
+wrote full EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/T47D/edge_strength_heatmap_effectiveness_front_20261218T174717Z.png
+wrote volcano-pass EE heatmap (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/T47D/edge_strength_heatmap_effectiveness_corr_front_20261218T174717Z.png
+wrote all-edge EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/T47D/edge_ee_vs_specificity_all_front_20261218T174717Z.png
+wrote filtered EE vs specificity scatter (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/T47D/edge_ee_vs_specificity_corr_front_20261218T174717Z.png
+  volcano color: |r|≥0.75 & EE range≥0.4 → n=34
+wrote corr vs EE-range volcano (front): /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/T47D/edge_corr_vs_ee_range_volcano_front_20261218T174717Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z/T47D
+front only: full EE heatmap + volcano-pass EE heatmap + EE-vs-specificity scatters (all, |r|≥CORR_MIN) + corr-vs-EE-range volcano
+
+shared outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/pareto_edge_effectiveness/20261217T172552Z
+done.

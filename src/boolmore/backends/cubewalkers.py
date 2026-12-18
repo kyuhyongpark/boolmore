@@ -233,7 +233,10 @@ def make_model_namer() -> Callable[[str], str]:
     def next_name(prefix: str) -> str:
         nonlocal counter
         counter += 1
-        return f"{prefix}_{counter}"
+        safe = re.sub(r"[^A-Za-z0-9_]", "_", prefix)
+        if not safe or not (safe[0].isalpha() or safe[0] == "_"):
+            safe = f"k_{safe}"
+        return f"{safe}_{counter}"
 
     return next_name
 

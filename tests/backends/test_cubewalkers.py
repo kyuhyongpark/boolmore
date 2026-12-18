@@ -97,6 +97,14 @@ def test_make_model_namer_unique():
     assert namer("x").startswith("x_")
 
 
+def test_make_model_namer_sanitizes_cuda_identifiers():
+    namer = make_model_namer()
+    name = namer("traj_ER+HER2+_Alpelisib")
+    assert "+" not in name
+    assert name.startswith("traj_ER_HER2__Alpelisib_")
+    assert name.replace("_", "").isalnum()
+
+
 def test_align_walker_nav_reorders_rows():
     walker_nav = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
     aligned = align_walker_nav(walker_nav, ["A", "B", "C"], ["C", "A"])

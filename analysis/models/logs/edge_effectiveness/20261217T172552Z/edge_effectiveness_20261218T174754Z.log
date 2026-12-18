@@ -1,0 +1,288 @@
+run_dir: /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z
+log:     /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/seed_best_edge_strength_20261218T174754Z.log
+top=40  metrics=['activity', 'normalized_activity', 'edge_effectiveness', 'relative_edge_effectiveness']
+models: 30  seeds: 30
+  000_9816  seed_000_9816_gen104.bnet
+  001_9908  seed_001_9908_gen115.bnet
+  002_9924  seed_002_9924_gen114.bnet
+  003_9911  seed_003_9911_gen111.bnet
+  004_9417  seed_004_9417_gen108.bnet
+  005_9818  seed_005_9818_gen109.bnet
+  006_9512  seed_006_9512_gen107.bnet
+  007_9901  seed_007_9901_gen113.bnet
+  008_9914  seed_008_9914_gen96.bnet
+  009_9120  seed_009_9120_gen115.bnet
+  010_8612  seed_010_8612_gen101.bnet
+  011_9913  seed_011_9913_gen116.bnet
+  012_9913  seed_012_9913_gen99.bnet
+  013_9910  seed_013_9910_gen96.bnet
+  014_9902  seed_014_9902_gen109.bnet
+  015_9816  seed_015_9816_gen117.bnet
+  016_9928  seed_016_9928_gen101.bnet
+  017_9903  seed_017_9903_gen110.bnet
+  018_7408  seed_018_7408_gen69.bnet
+  019_8702  seed_019_8702_gen88.bnet
+  020_9905  seed_020_9905_gen100.bnet
+  021_9919  seed_021_9919_gen107.bnet
+  022_9805  seed_022_9805_gen111.bnet
+  023_9909  seed_023_9909_gen118.bnet
+  024_9916  seed_024_9916_gen95.bnet
+  025_9924  seed_025_9924_gen105.bnet
+  026_9915  seed_026_9915_gen121.bnet
+  027_9617  seed_027_9617_gen118.bnet
+  028_9902  seed_028_9902_gen116.bnet
+  029_8602  seed_029_8602_gen81.bnet
+loading per-model CANA edge strengths …
+  000_9816: loading seed_000_9816_gen104.bnet …
+    wired_edges=535
+  001_9908: loading seed_001_9908_gen115.bnet …
+    wired_edges=521
+  002_9924: loading seed_002_9924_gen114.bnet …
+    wired_edges=542
+  003_9911: loading seed_003_9911_gen111.bnet …
+    wired_edges=565
+  004_9417: loading seed_004_9417_gen108.bnet …
+    wired_edges=517
+  005_9818: loading seed_005_9818_gen109.bnet …
+    wired_edges=539
+  006_9512: loading seed_006_9512_gen107.bnet …
+    wired_edges=542
+  007_9901: loading seed_007_9901_gen113.bnet …
+    wired_edges=524
+  008_9914: loading seed_008_9914_gen96.bnet …
+    wired_edges=546
+  009_9120: loading seed_009_9120_gen115.bnet …
+    wired_edges=551
+  010_8612: loading seed_010_8612_gen101.bnet …
+    wired_edges=550
+  011_9913: loading seed_011_9913_gen116.bnet …
+    wired_edges=532
+  012_9913: loading seed_012_9913_gen99.bnet …
+    wired_edges=540
+  013_9910: loading seed_013_9910_gen96.bnet …
+    wired_edges=536
+  014_9902: loading seed_014_9902_gen109.bnet …
+    wired_edges=530
+  015_9816: loading seed_015_9816_gen117.bnet …
+    wired_edges=546
+  016_9928: loading seed_016_9928_gen101.bnet …
+    wired_edges=563
+  017_9903: loading seed_017_9903_gen110.bnet …
+    wired_edges=547
+  018_7408: loading seed_018_7408_gen69.bnet …
+    wired_edges=536
+  019_8702: loading seed_019_8702_gen88.bnet …
+    wired_edges=548
+  020_9905: loading seed_020_9905_gen100.bnet …
+    wired_edges=545
+  021_9919: loading seed_021_9919_gen107.bnet …
+    wired_edges=538
+  022_9805: loading seed_022_9805_gen111.bnet …
+    wired_edges=542
+  023_9909: loading seed_023_9909_gen118.bnet …
+    wired_edges=534
+  024_9916: loading seed_024_9916_gen95.bnet …
+    wired_edges=556
+  025_9924: loading seed_025_9924_gen105.bnet …
+    wired_edges=544
+  026_9915: loading seed_026_9915_gen121.bnet …
+    wired_edges=548
+  027_9617: loading seed_027_9617_gen118.bnet …
+    wired_edges=547
+  028_9902: loading seed_028_9902_gen116.bnet …
+    wired_edges=526
+  029_8602: loading seed_029_8602_gen81.bnet …
+    wired_edges=527
+edge union size: 617
+
+=== Activity (ordered by σ across models) ===
+σ = stdev across models; present = wired count
+edge                                  pres models seeds  median    mean       σ
+-------------------------------------------------------------------------------
+ESR1_1->HSP90AA1                        22     30    30  0.5000  0.6000  0.4235
+ESR1_2->HSP90AA1                        16     30    30  0.5000  0.4000  0.4235
+MYC_1->CDKN2A                           19     30    30  0.5000  0.4667  0.4138
+MYC_2->CDKN2A                           21     30    30  0.5000  0.5333  0.4138
+CEBPB->PPARG                            23     30    30  0.5000  0.6167  0.4086
+GATA3->PPARG                            16     30    30  0.5000  0.3833  0.4086
+EGFR->KRT14                             20     30    30  0.5000  0.4667  0.3925
+PAK2->KRT14                             22     30    30  0.5000  0.5333  0.3925
+TWIST1->NF1                             21     30    30  0.5000  0.4833  0.3824
+p53->NF1                                22     30    30  0.5000  0.5167  0.3824
+ABL2->CEBPB                             26     30    30  1.0000  0.7000  0.3620
+CREB1->CEBPB                            14     30    30  0.0000  0.3000  0.3620
+MYOG->PAX7                              25     30    30  0.5000  0.6000  0.3572
+NOTCH1->PAX7                            19     30    30  0.5000  0.4000  0.3572
+AKT->PRKACA                             26     30    30  0.5000  0.6667  0.3556
+WNT1->PRKACA                            16     30    30  0.5000  0.3333  0.3556
+ABL1->MYOD1                             20     30    30  0.2500  0.3333  0.3239
+Proliferation_2->Proliferation_3        30     30    30  0.7500  0.6354  0.3191
+EGFR->CycB1                             24     30    30  0.5000  0.4083  0.3147
+RAS_1->RAS_2                            30     30    30  0.6094  0.5990  0.3108
+ERtranscription_1->ERtranscription_2    30     30    30  0.2188  0.4146  0.3034
+HES1->MYOD1                             25     30    30  0.5000  0.4667  0.2989
+RBt->pRB_1                              30     30    30  0.6875  0.7125  0.2883
+S63845->MCL1                            30     30    30  0.3750  0.4615  0.2878
+FOXA1it->FOXA1                          29     30    30  1.0000  0.7500  0.2862
+FOXO3->FOXA1                            14     30    30  0.0000  0.2500  0.2862
+TCF7L2->PAK1                            18     30    30  0.2500  0.2583  0.2823
+RAS_2->RAS_3                            30     30    30  0.6875  0.6687  0.2805
+RAF1_1->RAF1_2                          30     30    30  0.5879  0.5928  0.2803
+E2F_3->CycECDK2t                        15     30    30  0.1250  0.2333  0.2780
+PTEN_1->HER3_1                          20     30    30  0.1250  0.2458  0.2756
+Proliferation_1->Proliferation_2        30     30    30  0.6250  0.6583  0.2745
+Dasatinib->SRC                          30     30    30  0.5000  0.6333  0.2686
+HER3_1->CycB1                           22     30    30  0.2500  0.3083  0.2682
+PRKACA->NEDD4L                          18     30    30  0.2500  0.2583  0.2665
+PTEN_1->PTEN_2                          30     30    30  0.5000  0.5250  0.2655
+HER2_2->HER2HER2c                       30     30    30  0.3750  0.4750  0.2655
+PIP3_1->PIP3_2                          30     30    30  0.7500  0.7208  0.2640
+MYC_1->MYC_2                            30     30    30  0.6094  0.6112  0.2631
+NF2->MYOD1                              18     30    30  0.2500  0.2500  0.2626
+
+=== Normalized activity (ordered by σ across models) ===
+σ = stdev across models; present = wired count
+edge                                  pres models seeds  median    mean       σ
+-------------------------------------------------------------------------------
+ESR1_1->HSP90AA1                        22     30    30  0.5000  0.6000  0.4235
+ESR1_2->HSP90AA1                        16     30    30  0.5000  0.4000  0.4235
+MYC_1->CDKN2A                           19     30    30  0.5000  0.4667  0.4138
+MYC_2->CDKN2A                           21     30    30  0.5000  0.5333  0.4138
+CEBPB->PPARG                            23     30    30  0.5000  0.6167  0.4086
+GATA3->PPARG                            16     30    30  0.5000  0.3833  0.4086
+EGFR->KRT14                             20     30    30  0.5000  0.4667  0.3925
+PAK2->KRT14                             22     30    30  0.5000  0.5333  0.3925
+TWIST1->NF1                             21     30    30  0.5000  0.4833  0.3824
+p53->NF1                                22     30    30  0.5000  0.5167  0.3824
+ABL2->CEBPB                             26     30    30  1.0000  0.7000  0.3620
+CREB1->CEBPB                            14     30    30  0.0000  0.3000  0.3620
+MYOG->PAX7                              25     30    30  0.5000  0.6000  0.3572
+NOTCH1->PAX7                            19     30    30  0.5000  0.4000  0.3572
+AKT->PRKACA                             26     30    30  0.5000  0.6667  0.3556
+WNT1->PRKACA                            16     30    30  0.5000  0.3333  0.3556
+ABL1->MYOD1                             20     30    30  0.2000  0.3189  0.3152
+EGFR->CycB1                             24     30    30  0.3333  0.3689  0.2976
+FOXA1it->FOXA1                          29     30    30  1.0000  0.7500  0.2862
+FOXO3->FOXA1                            14     30    30  0.0000  0.2500  0.2862
+HES1->MYOD1                             25     30    30  0.5000  0.4422  0.2801
+RBt->pRB_1                              30     30    30  0.5500  0.7003  0.2769
+RAS_2->RAS_3                            30     30    30  0.5029  0.6101  0.2744
+RAS_1->RAS_2                            30     30    30  0.5000  0.5575  0.2695
+Dasatinib->SRC                          30     30    30  0.5000  0.6200  0.2692
+Proliferation_2->Proliferation_3        30     30    30  0.6000  0.6023  0.2665
+RAF1_1->RAF1_2                          30     30    30  0.4306  0.5136  0.2658
+DLL->NOTCH1                             30     30    30  0.6000  0.7189  0.2565
+NF2->MYOD1                              18     30    30  0.2000  0.2389  0.2560
+HER3_1->CycB1                           22     30    30  0.1833  0.2789  0.2548
+PIP3_1->PIP3_2                          30     30    30  0.6000  0.6722  0.2546
+EIF4->Translation                       30     30    30  0.7500  0.7500  0.2543
+MYOD1->MYOG                             30     30    30  0.7500  0.7500  0.2543
+STK11->PRKAA2                           30     30    30  0.7500  0.7500  0.2543
+WNT1->FZD                               30     30    30  0.7500  0.7500  0.2543
+CREB1->FZD                              15     30    30  0.2500  0.2500  0.2543
+HEY1->MYOG                              15     30    30  0.2500  0.2500  0.2543
+PRKACA->PRKAA2                          15     30    30  0.2500  0.2500  0.2543
+S6K->Translation                        15     30    30  0.2500  0.2500  0.2543
+PIP3_1->mTORC2pm                        30     30    30  1.0000  0.7667  0.2537
+
+=== Edge effectiveness (ordered by σ across models) ===
+σ = stdev across models; present = wired count
+edge                                  pres models seeds  median    mean       σ
+-------------------------------------------------------------------------------
+ESR1_2->HSP90AA1                        16     30    30  0.6250  0.4333  0.4352
+GATA3->PPARG                            16     30    30  0.6250  0.4208  0.4236
+MYC_1->CDKN2A                           19     30    30  0.6250  0.5083  0.4216
+ESR1_1->HSP90AA1                        22     30    30  0.6250  0.6333  0.4190
+MYC_2->CDKN2A                           21     30    30  0.6250  0.5750  0.4147
+EGFR->KRT14                             20     30    30  0.6250  0.5167  0.4017
+CEBPB->PPARG                            23     30    30  0.6250  0.6542  0.4016
+PAK2->KRT14                             22     30    30  0.6250  0.5833  0.3930
+TWIST1->NF1                             21     30    30  0.6250  0.5375  0.3900
+CREB1->CEBPB                            14     30    30  0.0000  0.3417  0.3897
+p53->NF1                                22     30    30  0.6250  0.5708  0.3852
+WNT1->PRKACA                            16     30    30  0.6250  0.3833  0.3841
+NOTCH1->PAX7                            19     30    30  0.6250  0.4583  0.3790
+MYOG->PAX7                              25     30    30  0.6250  0.6583  0.3457
+ABL2->CEBPB                             26     30    30  1.0000  0.7417  0.3426
+ABL1->MYOD1                             20     30    30  0.3750  0.4028  0.3413
+FOXO3->FOXA1                            14     30    30  0.0000  0.3042  0.3375
+AKT->PRKACA                             26     30    30  0.6250  0.7167  0.3363
+E2F_3->CycECDK2t                        15     30    30  0.1875  0.2944  0.3228
+EGFR->CycB1                             24     30    30  0.6250  0.4973  0.3212
+CREB1->FZD                              15     30    30  0.3125  0.3125  0.3178
+HEY1->MYOG                              15     30    30  0.3125  0.3125  0.3178
+PRKACA->PRKAA2                          15     30    30  0.3125  0.3125  0.3178
+S6K->Translation                        15     30    30  0.3125  0.3125  0.3178
+ABL1->JAK2                              16     30    30  0.6250  0.3333  0.3171
+ERK_2->ATF1                             16     30    30  0.6250  0.3333  0.3171
+SRC->PAK2                               16     30    30  0.6250  0.3333  0.3171
+PIP3_2->mTORC2pm                        14     30    30  0.0000  0.2917  0.3171
+HSP90AA1->NOS3                          17     30    30  0.6250  0.3542  0.3150
+p38->p38                                13     30    30  0.0000  0.2708  0.3150
+TCF7L2->PAK1                            18     30    30  0.3750  0.3292  0.3144
+FOXO3->INSR                             18     30    30  0.6250  0.3750  0.3114
+PRKACA->NEDD4L                          18     30    30  0.3750  0.3306  0.3071
+MEK_2->ERK_2                            11     30    30  0.0000  0.2292  0.3063
+HES1->MYOD1                             25     30    30  0.6250  0.5507  0.3028
+ABL1->SRC                               17     30    30  0.3750  0.3229  0.3024
+ERK_2->TWIST1                           19     30    30  0.3958  0.3549  0.3016
+NF2->MYOD1                              18     30    30  0.3750  0.3215  0.3008
+PTEN_1->HER3_1                          20     30    30  0.2396  0.3234  0.3002
+LCK->LCK                                10     30    30  0.0000  0.2083  0.2997
+
+=== Relative edge effectiveness (ordered by σ across models) ===
+σ = stdev across models; present = wired count
+edge                                  pres models seeds  median    mean       σ
+-------------------------------------------------------------------------------
+ESR1_1->HSP90AA1                        22     30    30  0.5000  0.6000  0.4235
+ESR1_2->HSP90AA1                        16     30    30  0.5000  0.4000  0.4235
+MYC_1->CDKN2A                           19     30    30  0.5000  0.4667  0.4138
+MYC_2->CDKN2A                           21     30    30  0.5000  0.5333  0.4138
+CEBPB->PPARG                            23     30    30  0.5000  0.6167  0.4086
+GATA3->PPARG                            16     30    30  0.5000  0.3833  0.4086
+EGFR->KRT14                             20     30    30  0.5000  0.4667  0.3925
+PAK2->KRT14                             22     30    30  0.5000  0.5333  0.3925
+TWIST1->NF1                             21     30    30  0.5000  0.4833  0.3824
+p53->NF1                                22     30    30  0.5000  0.5167  0.3824
+ABL2->CEBPB                             26     30    30  1.0000  0.7000  0.3620
+CREB1->CEBPB                            14     30    30  0.0000  0.3000  0.3620
+MYOG->PAX7                              25     30    30  0.5000  0.6000  0.3572
+NOTCH1->PAX7                            19     30    30  0.5000  0.4000  0.3572
+AKT->PRKACA                             26     30    30  0.5000  0.6667  0.3556
+WNT1->PRKACA                            16     30    30  0.5000  0.3333  0.3556
+ABL1->MYOD1                             20     30    30  0.2400  0.3216  0.3083
+RAS_2->RAS_3                            30     30    30  0.4088  0.5499  0.3082
+RAF1_1->RAF1_2                          30     30    30  0.3076  0.4271  0.3022
+RBt->pRB_1                              30     30    30  0.5100  0.6835  0.2877
+FOXA1it->FOXA1                          29     30    30  1.0000  0.7500  0.2862
+FOXO3->FOXA1                            14     30    30  0.0000  0.2500  0.2862
+EGFR->CycB1                             24     30    30  0.3281  0.3607  0.2860
+RAS_1->RAS_2                            30     30    30  0.4172  0.4957  0.2793
+PIP3_1->PIP3_2                          30     30    30  0.5200  0.6357  0.2718
+HES1->MYOD1                             25     30    30  0.5000  0.4329  0.2707
+Proliferation_2->Proliferation_3        30     30    30  0.5100  0.5583  0.2704
+Dasatinib->SRC                          30     30    30  0.5000  0.6173  0.2663
+MYC_1->MYC_2                            30     30    30  0.3758  0.4611  0.2637
+DLL->NOTCH1                             30     30    30  0.5200  0.7082  0.2630
+Apoptosis->Proliferation_1              30     30    30  0.5577  0.6762  0.2580
+Proliferation_1->Proliferation_2        30     30    30  0.5100  0.6262  0.2569
+IGF1R_1->IGF1R_2                        30     30    30  0.2929  0.3918  0.2566
+EIF4->Translation                       30     30    30  0.7500  0.7500  0.2543
+MYOD1->MYOG                             30     30    30  0.7500  0.7500  0.2543
+STK11->PRKAA2                           30     30    30  0.7500  0.7500  0.2543
+WNT1->FZD                               30     30    30  0.7500  0.7500  0.2543
+CREB1->FZD                              15     30    30  0.2500  0.2500  0.2543
+HEY1->MYOG                              15     30    30  0.2500  0.2500  0.2543
+PRKACA->PRKAA2                          15     30    30  0.2500  0.2500  0.2543
+
+wrote long CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/edge_strength_long_20261218T174754Z.csv
+wrote consensus CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/edge_strength_consensus_20261218T174754Z.csv
+wrote strip overview: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/edge_strength_strips_20261218T174754Z.png
+  edge mean-effectiveness ties: 24 groups, 158/617 edges; EE clustering used as tie-break
+wrote full heatmaps: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/edge_strength_heatmaps_all_20261218T174754Z.png
+wrote edge-effectiveness heatmap: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/edge_strength_heatmap_effectiveness_20261218T174754Z.png
+wrote metric-pair scatters: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/edge_strength_metric_pairs_20261218T174754Z.png
+wrote metric-σ scatters: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/edge_strength_metric_stdev_pairs_20261218T174754Z.png
+wrote metric-mean scatters: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z/edge_strength_metric_mean_pairs_20261218T174754Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/seed_best_edge_strength/20261217T172552Z

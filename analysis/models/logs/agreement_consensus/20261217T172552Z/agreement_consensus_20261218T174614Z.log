@@ -1,0 +1,104 @@
+run_dir: /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z
+data:    /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/data.csv
+log:     /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/agreement_consensus/20261217T172552Z/agreement_consensus_20261218T174614Z.log
+min_n=10  top=all
+models with scores: 30  seeds: 30
+loading per-model group agreements …
+  000_9816: overall agree=0.622  rows=908  file=seed_000_9816_gen104_score.csv
+  001_9908: overall agree=0.640  rows=908  file=seed_001_9908_gen115_score.csv
+  002_9924: overall agree=0.666  rows=908  file=seed_002_9924_gen114_score.csv
+  003_9911: overall agree=0.661  rows=908  file=seed_003_9911_gen111_score.csv
+  004_9417: overall agree=0.587  rows=908  file=seed_004_9417_gen108_score.csv
+  005_9818: overall agree=0.597  rows=908  file=seed_005_9818_gen109_score.csv
+  006_9512: overall agree=0.640  rows=908  file=seed_006_9512_gen107_score.csv
+  007_9901: overall agree=0.625  rows=908  file=seed_007_9901_gen113_score.csv
+  008_9914: overall agree=0.682  rows=908  file=seed_008_9914_gen96_score.csv
+  009_9120: overall agree=0.656  rows=908  file=seed_009_9120_gen115_score.csv
+  010_8612: overall agree=0.648  rows=908  file=seed_010_8612_gen101_score.csv
+  011_9913: overall agree=0.614  rows=908  file=seed_011_9913_gen116_score.csv
+  012_9913: overall agree=0.652  rows=908  file=seed_012_9913_gen99_score.csv
+  013_9910: overall agree=0.606  rows=908  file=seed_013_9910_gen96_score.csv
+  014_9902: overall agree=0.640  rows=908  file=seed_014_9902_gen109_score.csv
+  015_9816: overall agree=0.657  rows=908  file=seed_015_9816_gen117_score.csv
+  016_9928: overall agree=0.671  rows=908  file=seed_016_9928_gen101_score.csv
+  017_9903: overall agree=0.661  rows=908  file=seed_017_9903_gen110_score.csv
+  018_7408: overall agree=0.600  rows=908  file=seed_018_7408_gen69_score.csv
+  019_8702: overall agree=0.615  rows=908  file=seed_019_8702_gen88_score.csv
+  020_9905: overall agree=0.619  rows=908  file=seed_020_9905_gen100_score.csv
+  021_9919: overall agree=0.609  rows=908  file=seed_021_9919_gen107_score.csv
+  022_9805: overall agree=0.645  rows=908  file=seed_022_9805_gen111_score.csv
+  023_9909: overall agree=0.638  rows=908  file=seed_023_9909_gen118_score.csv
+  024_9916: overall agree=0.663  rows=908  file=seed_024_9916_gen95_score.csv
+  025_9924: overall agree=0.591  rows=908  file=seed_025_9924_gen105_score.csv
+  026_9915: overall agree=0.678  rows=908  file=seed_026_9915_gen121_score.csv
+  027_9617: overall agree=0.643  rows=908  file=seed_027_9617_gen118_score.csv
+  028_9902: overall agree=0.610  rows=908  file=seed_028_9902_gen116_score.csv
+  029_8602: overall agree=0.593  rows=908  file=seed_029_8602_gen81_score.csv
+
+per-model overall agreement: median=0.640  mean=0.634  σ=0.028
+
+=== by observed node (ordered by σ across models) ===
+σ = stdev of mean agreement across models
+group                            n models seeds  median    mean       σ
+-----------------------------------------------------------------------
+MYC                             12     30    30   0.000   0.289   0.384
+ESR1                            12     30    30   0.167   0.338   0.335
+PIM                             12     30    30   0.500   0.594   0.285
+pRB                             33     30    30   0.545   0.504   0.244
+ERK_1                           44     30    30   0.807   0.669   0.211
+ERtranscription                 12     30    30   0.667   0.628   0.201
+FOXO3                           17     30    30   0.426   0.495   0.154
+CASP3                           14     30    30   0.393   0.427   0.124
+Apoptosis                       72     30    30   0.537   0.545   0.092
+AKT                             78     30    30   0.676   0.680   0.067
+RPS6                            33     30    30   0.758   0.757   0.054
+Proliferation                  345     30    30   0.639   0.632   0.051
+S6K                             52     30    30   0.788   0.781   0.049
+
+=== observed: n-weighted agreement signature correlation across models ===
+pairwise r: median=0.374  mean=0.356  min=-0.609  max=0.974  (n_pairs=435, dims=13)
+
+=== by Cell line (ordered by σ across models) ===
+σ = stdev of mean agreement across models
+group                            n models seeds  median    mean       σ
+-----------------------------------------------------------------------
+SKBR3                          126     30    30   0.684   0.646   0.096
+ER+HER2-                        55     30    30   0.616   0.590   0.092
+HCC1954                        137     30    30   0.704   0.691   0.057
+BT474                          181     30    30   0.530   0.528   0.050
+T47D                           187     30    30   0.677   0.673   0.042
+MCF7                           220     30    30   0.668   0.662   0.036
+
+=== cell_line: n-weighted agreement signature correlation across models ===
+pairwise r: median=0.584  mean=0.535  min=-0.686  max=0.984  (n_pairs=435, dims=6)
+
+=== by intervened node (ordered by σ across models) ===
+σ = stdev of mean agreement across models
+group                            n models seeds  median    mean       σ
+-----------------------------------------------------------------------
+AKTinh                          17     30    30   0.529   0.573   0.200
+Trametinib                      21     30    30   0.476   0.465   0.176
+RAS_1                           14     30    30   0.464   0.495   0.166
+Lapatinib                       13     30    30   0.462   0.474   0.133
+HER3_1                          32     30    30   0.344   0.398   0.131
+Erlotinib                       61     30    30   0.721   0.664   0.123
+Fulvestrant                     43     30    30   0.651   0.650   0.109
+FOXO3                           18     30    30   0.556   0.552   0.096
+Pertuzumab                      70     30    30   0.671   0.630   0.095
+S63845                          15     30    30   0.583   0.590   0.090
+Palbociclib                     19     30    30   0.888   0.902   0.080
+Navitoclax                      16     30    30   0.500   0.497   0.067
+Ipatasertib                     16     30    30   0.812   0.797   0.067
+Trastuzumab                     85     30    30   0.628   0.622   0.060
+Everolimus                      49     30    30   0.793   0.792   0.057
+Alpelisib                      253     30    30   0.577   0.567   0.052
+
+=== intervened: n-weighted agreement signature correlation across models ===
+pairwise r: median=0.621  mean=0.597  min=0.047  max=0.967  (n_pairs=435, dims=16)
+
+wrote long CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/agreement_consensus/20261217T172552Z/agreement_long_20261218T174614Z.csv
+wrote consensus CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/agreement_consensus/20261217T172552Z/consensus_20261218T174614Z.csv
+wrote strip overview: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/agreement_consensus/20261217T172552Z/agreement_strips_20261218T174614Z.png
+wrote heatmap overview: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/agreement_consensus/20261217T172552Z/agreement_heatmaps_20261218T174614Z.png
+
+outputs in /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/agreement_consensus/20261217T172552Z

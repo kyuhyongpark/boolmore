@@ -389,7 +389,7 @@ def build_partial_evaluator(
 ) -> Evaluator:
     """Build a cell-line (or group) evaluator: filter, drop cross-group, reweight.
 
-    Mirrors ``analysis/models/score_cell_line_batch.py``: keep experiments whose
+    Mirrors ``analysis/models/score_cell_line_vs_whole.py``: keep experiments whose
     ``column`` equals ``value``, drop dangling/cross-group comparatives, then
     recompute provenance-triple weights on the remainder.
     """

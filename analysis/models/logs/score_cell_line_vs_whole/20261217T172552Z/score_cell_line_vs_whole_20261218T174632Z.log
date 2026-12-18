@@ -1,0 +1,387 @@
+run_dir: /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z
+config:  /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/config.json
+data:    /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/data.csv
+log:     /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/all_models_cell_line_vs_whole/20261217T172552Z/all_models_cell_line_vs_whole_20261218T174632Z.log
+group:   Cell line
+OVERWRITE_SCORES: False
+models:  32  (base=1, starts=1, seeds=30)
+starts matching base: 1/1
+building full evaluator …
+Loading base model from /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/base.pkl
+Base model loaded.
+Loading experimental data from /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/data.csv
+Experimental data loaded.
+experiments: 908
+total weight: 670.0
+distinct interventions: 229
+outcomes: {'1.0': 99, '0.0': 59, '0.1': 1, '0.25': 4, '0.5': 2, '0.75': 1, '0.8': 2, '0.2': 1, '0.6': 1, '0.02': 3, '0.04': 2, '0.32': 1, '0.06': 1, '0.28': 1}
+comparative outcomes: 730
+
+score cache: empty (/home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/score_cache/20261217T172552Z/scores.json)
+cross-Cell line comparative ids dropped: 48
+  ids: [1093, 1094, 1095, 1096, 1097, 1098, 2142, 2143, 2144, 2145, 2146, 2147, 2148, 2149, 2150, 2151, 2152, 2153, 2154, 2155, 2156, 2157, 2158, 2159, 5063, 5064, 5065, 5066, 5067, 5068, 5069, 5070, 5071, 5072, 5073, 5074, 5075, 5076, 6603, 6604, 6605, 6606, 6607, 6608, 6629, 6630, 6631, 6632]
+  BT474: candidates→kept 181→173  reweighted max_score=122
+  ER+HER2+: candidates→kept 2→2  reweighted max_score=2
+  ER+HER2-: candidates→kept 55→55  reweighted max_score=55
+  HCC1954: candidates→kept 137→130  reweighted max_score=85
+  MCF7: candidates→kept 220→208  reweighted max_score=170
+  SKBR3: candidates→kept 126→115  reweighted max_score=75
+  T47D: candidates→kept 187→177  reweighted max_score=137
+
+=== [1/32] base seed=—  base.pkl ===
+  whole: score: 167.89 / 670.0 (25.1%)  (0.10s)
+  BT474: score: 32.58 / 122.0 (26.7%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 3.0 / 55.0 (5.5%)  n=55  (0.02s)
+  HCC1954: score: 29.7 / 85.0 (34.9%)  n=130  (0.03s)
+  MCF7: score: 38.5 / 170.0 (22.6%)  n=208  (0.03s)
+  SKBR3: score: 23.78 / 75.0 (31.7%)  n=115  (0.02s)
+  T47D: score: 40.33 / 137.0 (29.4%)  n=177  (0.03s)
+
+=== [2/32] start seed=—  start.pkl ===
+  whole: score: 167.89 / 670.0 (25.1%)  (0.07s)
+  BT474: score: 32.58 / 122.0 (26.7%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.02s)
+  ER+HER2-: score: 3.0 / 55.0 (5.5%)  n=55  (0.02s)
+  HCC1954: score: 29.7 / 85.0 (34.9%)  n=130  (0.02s)
+  MCF7: score: 38.5 / 170.0 (22.6%)  n=208  (0.03s)
+  SKBR3: score: 23.78 / 75.0 (31.7%)  n=115  (0.02s)
+  T47D: score: 40.33 / 137.0 (29.4%)  n=177  (0.03s)
+
+=== [3/32] seed seed=000  seed_000_9816_gen104.pkl ===
+  whole: score: 413.81 / 670.0 (61.8%)  (0.08s)
+  BT474: score: 58.13 / 122.0 (47.6%)  n=173  (0.03s)
+  ER+HER2+: score: 2.0 / 2.0 (100.0%)  n=2  (0.02s)
+  ER+HER2-: score: 25.62 / 55.0 (46.6%)  n=55  (0.01s)
+  HCC1954: score: 63.46 / 85.0 (74.7%)  n=130  (0.02s)
+  MCF7: score: 110.97 / 170.0 (65.3%)  n=208  (0.02s)
+  SKBR3: score: 47.14 / 75.0 (62.9%)  n=115  (0.02s)
+  T47D: score: 91.99 / 137.0 (67.1%)  n=177  (0.02s)
+
+=== [4/32] seed seed=001  seed_001_9908_gen115.pkl ===
+  whole: score: 425.6 / 670.0 (63.5%)  (0.06s)
+  BT474: score: 62.79 / 122.0 (51.5%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 23.62 / 55.0 (43.0%)  n=55  (0.02s)
+  HCC1954: score: 55.5 / 85.0 (65.3%)  n=130  (0.02s)
+  MCF7: score: 118.75 / 170.0 (69.9%)  n=208  (0.02s)
+  SKBR3: score: 48.82 / 75.0 (65.1%)  n=115  (0.02s)
+  T47D: score: 98.43 / 137.0 (71.8%)  n=177  (0.02s)
+
+=== [5/32] seed seed=002  seed_002_9924_gen114.pkl ===
+  whole: score: 448.66 / 670.0 (67.0%)  (0.06s)
+  BT474: score: 58.43 / 122.0 (47.9%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 35.12 / 55.0 (63.9%)  n=55  (0.02s)
+  HCC1954: score: 57.03 / 85.0 (67.1%)  n=130  (0.02s)
+  MCF7: score: 119.61 / 170.0 (70.4%)  n=208  (0.02s)
+  SKBR3: score: 58.13 / 75.0 (77.5%)  n=115  (0.02s)
+  T47D: score: 103.98 / 137.0 (75.9%)  n=177  (0.02s)
+
+=== [6/32] seed seed=003  seed_003_9911_gen111.pkl ===
+  whole: score: 447.17 / 670.0 (66.7%)  (0.06s)
+  BT474: score: 70.42 / 122.0 (57.7%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 33.88 / 55.0 (61.6%)  n=55  (0.02s)
+  HCC1954: score: 62.13 / 85.0 (73.1%)  n=130  (0.02s)
+  MCF7: score: 118.18 / 170.0 (69.5%)  n=208  (0.03s)
+  SKBR3: score: 53.24 / 75.0 (71.0%)  n=115  (0.03s)
+  T47D: score: 98.02 / 137.0 (71.5%)  n=177  (0.02s)
+
+=== [7/32] seed seed=004  seed_004_9417_gen108.pkl ===
+  whole: score: 406.59 / 670.0 (60.7%)  (0.10s)
+  BT474: score: 57.95 / 122.0 (47.5%)  n=173  (0.03s)
+  ER+HER2+: score: 2.0 / 2.0 (100.0%)  n=2  (0.01s)
+  ER+HER2-: score: 36.62 / 55.0 (66.6%)  n=55  (0.02s)
+  HCC1954: score: 57.53 / 85.0 (67.7%)  n=130  (0.02s)
+  MCF7: score: 109.2 / 170.0 (64.2%)  n=208  (0.02s)
+  SKBR3: score: 36.03 / 75.0 (48.0%)  n=115  (0.02s)
+  T47D: score: 96.98 / 137.0 (70.8%)  n=177  (0.03s)
+
+=== [8/32] seed seed=005  seed_005_9818_gen109.pkl ===
+  whole: score: 404.41 / 670.0 (60.4%)  (0.07s)
+  BT474: score: 65.7 / 122.0 (53.9%)  n=173  (0.03s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.02s)
+  ER+HER2-: score: 34.5 / 55.0 (62.7%)  n=55  (0.01s)
+  HCC1954: score: 58.03 / 85.0 (68.3%)  n=130  (0.02s)
+  MCF7: score: 107.59 / 170.0 (63.3%)  n=208  (0.03s)
+  SKBR3: score: 40.95 / 75.0 (54.6%)  n=115  (0.02s)
+  T47D: score: 86.35 / 137.0 (63.0%)  n=177  (0.02s)
+
+=== [9/32] seed seed=006  seed_006_9512_gen107.pkl ===
+  whole: score: 436.29 / 670.0 (65.1%)  (0.05s)
+  BT474: score: 54.83 / 122.0 (44.9%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 35.25 / 55.0 (64.1%)  n=55  (0.01s)
+  HCC1954: score: 55.83 / 85.0 (65.7%)  n=130  (0.02s)
+  MCF7: score: 126.54 / 170.0 (74.4%)  n=208  (0.02s)
+  SKBR3: score: 47.58 / 75.0 (63.4%)  n=115  (0.02s)
+  T47D: score: 102.33 / 137.0 (74.7%)  n=177  (0.02s)
+
+=== [10/32] seed seed=007  seed_007_9901_gen113.pkl ===
+  whole: score: 428.85 / 670.0 (64.0%)  (0.05s)
+  BT474: score: 70.16 / 122.0 (57.5%)  n=173  (0.02s)
+  ER+HER2+: score: 2.0 / 2.0 (100.0%)  n=2  (0.01s)
+  ER+HER2-: score: 29.75 / 55.0 (54.1%)  n=55  (0.01s)
+  HCC1954: score: 56.03 / 85.0 (65.9%)  n=130  (0.02s)
+  MCF7: score: 120.16 / 170.0 (70.7%)  n=208  (0.03s)
+  SKBR3: score: 36.28 / 75.0 (48.4%)  n=115  (0.02s)
+  T47D: score: 102.11 / 137.0 (74.5%)  n=177  (0.03s)
+
+=== [11/32] seed seed=008  seed_008_9914_gen96.pkl ===
+  whole: score: 464.48 / 670.0 (69.3%)  (0.06s)
+  BT474: score: 79.22 / 122.0 (64.9%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 35.12 / 55.0 (63.9%)  n=55  (0.02s)
+  HCC1954: score: 63.16 / 85.0 (74.3%)  n=130  (0.02s)
+  MCF7: score: 119.15 / 170.0 (70.1%)  n=208  (0.02s)
+  SKBR3: score: 54.11 / 75.0 (72.1%)  n=115  (0.02s)
+  T47D: score: 101.62 / 137.0 (74.2%)  n=177  (0.02s)
+
+=== [12/32] seed seed=009  seed_009_9120_gen115.pkl ===
+  whole: score: 453.9 / 670.0 (67.7%)  (0.05s)
+  BT474: score: 74.09 / 122.0 (60.7%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 39.5 / 55.0 (71.8%)  n=55  (0.02s)
+  HCC1954: score: 59.73 / 85.0 (70.3%)  n=130  (0.02s)
+  MCF7: score: 116.45 / 170.0 (68.5%)  n=208  (0.03s)
+  SKBR3: score: 55.59 / 75.0 (74.1%)  n=115  (0.02s)
+  T47D: score: 100.38 / 137.0 (73.3%)  n=177  (0.03s)
+
+=== [13/32] seed seed=010  seed_010_8612_gen101.pkl ===
+  whole: score: 432.51 / 670.0 (64.6%)  (0.06s)
+  BT474: score: 60.13 / 122.0 (49.3%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.02s)
+  ER+HER2-: score: 37.88 / 55.0 (68.9%)  n=55  (0.02s)
+  HCC1954: score: 61.63 / 85.0 (72.5%)  n=130  (0.02s)
+  MCF7: score: 113.48 / 170.0 (66.8%)  n=208  (0.03s)
+  SKBR3: score: 49.59 / 75.0 (66.1%)  n=115  (0.02s)
+  T47D: score: 99.88 / 137.0 (72.9%)  n=177  (0.02s)
+
+=== [14/32] seed seed=011  seed_011_9913_gen116.pkl ===
+  whole: score: 426.44 / 670.0 (63.6%)  (0.06s)
+  BT474: score: 63.41 / 122.0 (52.0%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 36.0 / 55.0 (65.5%)  n=55  (0.02s)
+  HCC1954: score: 60.03 / 85.0 (70.6%)  n=130  (0.02s)
+  MCF7: score: 115.57 / 170.0 (68.0%)  n=208  (0.02s)
+  SKBR3: score: 39.78 / 75.0 (53.0%)  n=115  (0.02s)
+  T47D: score: 104.79 / 137.0 (76.5%)  n=177  (0.02s)
+
+=== [15/32] seed seed=012  seed_012_9913_gen99.pkl ===
+  whole: score: 437.71 / 670.0 (65.3%)  (0.06s)
+  BT474: score: 65.29 / 122.0 (53.5%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 27.88 / 55.0 (50.7%)  n=55  (0.02s)
+  HCC1954: score: 64.37 / 85.0 (75.7%)  n=130  (0.02s)
+  MCF7: score: 119.72 / 170.0 (70.4%)  n=208  (0.02s)
+  SKBR3: score: 45.41 / 75.0 (60.5%)  n=115  (0.02s)
+  T47D: score: 101.12 / 137.0 (73.8%)  n=177  (0.02s)
+
+=== [16/32] seed seed=013  seed_013_9910_gen96.pkl ===
+  whole: score: 409.42 / 670.0 (61.1%)  (0.05s)
+  BT474: score: 59.37 / 122.0 (48.7%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 26.0 / 55.0 (47.3%)  n=55  (0.02s)
+  HCC1954: score: 55.7 / 85.0 (65.5%)  n=130  (0.02s)
+  MCF7: score: 114.32 / 170.0 (67.2%)  n=208  (0.03s)
+  SKBR3: score: 49.62 / 75.0 (66.2%)  n=115  (0.02s)
+  T47D: score: 91.91 / 137.0 (67.1%)  n=177  (0.02s)
+
+=== [17/32] seed seed=014  seed_014_9902_gen109.pkl ===
+  whole: score: 426.67 / 670.0 (63.7%)  (0.06s)
+  BT474: score: 57.48 / 122.0 (47.1%)  n=173  (0.02s)
+  ER+HER2+: score: 2.0 / 2.0 (100.0%)  n=2  (0.01s)
+  ER+HER2-: score: 37.25 / 55.0 (67.7%)  n=55  (0.03s)
+  HCC1954: score: 66.73 / 85.0 (78.5%)  n=130  (0.02s)
+  MCF7: score: 106.0 / 170.0 (62.4%)  n=208  (0.03s)
+  SKBR3: score: 48.78 / 75.0 (65.0%)  n=115  (0.02s)
+  T47D: score: 97.12 / 137.0 (70.9%)  n=177  (0.02s)
+
+=== [18/32] seed seed=015  seed_015_9816_gen117.pkl ===
+  whole: score: 450.67 / 670.0 (67.3%)  (0.06s)
+  BT474: score: 67.54 / 122.0 (55.4%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 37.5 / 55.0 (68.2%)  n=55  (0.02s)
+  HCC1954: score: 62.26 / 85.0 (73.2%)  n=130  (0.02s)
+  MCF7: score: 117.15 / 170.0 (68.9%)  n=208  (0.02s)
+  SKBR3: score: 51.44 / 75.0 (68.6%)  n=115  (0.02s)
+  T47D: score: 106.28 / 137.0 (77.6%)  n=177  (0.02s)
+
+=== [19/32] seed seed=016  seed_016_9928_gen101.pkl ===
+  whole: score: 441.34 / 670.0 (65.9%)  (0.05s)
+  BT474: score: 71.79 / 122.0 (58.8%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 33.12 / 55.0 (60.2%)  n=55  (0.02s)
+  HCC1954: score: 61.68 / 85.0 (72.6%)  n=130  (0.02s)
+  MCF7: score: 111.1 / 170.0 (65.4%)  n=208  (0.02s)
+  SKBR3: score: 51.09 / 75.0 (68.1%)  n=115  (0.02s)
+  T47D: score: 95.76 / 137.0 (69.9%)  n=177  (0.02s)
+
+=== [20/32] seed seed=017  seed_017_9903_gen110.pkl ===
+  whole: score: 446.65 / 670.0 (66.7%)  (0.05s)
+  BT474: score: 72.75 / 122.0 (59.6%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 32.62 / 55.0 (59.3%)  n=55  (0.01s)
+  HCC1954: score: 60.99 / 85.0 (71.8%)  n=130  (0.02s)
+  MCF7: score: 119.39 / 170.0 (70.2%)  n=208  (0.02s)
+  SKBR3: score: 53.19 / 75.0 (70.9%)  n=115  (0.02s)
+  T47D: score: 96.68 / 137.0 (70.6%)  n=177  (0.03s)
+
+=== [21/32] seed seed=018  seed_018_7408_gen69.pkl ===
+  whole: score: 409.53 / 670.0 (61.1%)  (0.05s)
+  BT474: score: 67.04 / 122.0 (54.9%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 38.0 / 55.0 (69.1%)  n=55  (0.02s)
+  HCC1954: score: 40.2 / 85.0 (47.3%)  n=130  (0.02s)
+  MCF7: score: 120.75 / 170.0 (71.0%)  n=208  (0.03s)
+  SKBR3: score: 35.47 / 75.0 (47.3%)  n=115  (0.02s)
+  T47D: score: 99.48 / 137.0 (72.6%)  n=177  (0.03s)
+
+=== [22/32] seed seed=019  seed_019_8702_gen88.pkl ===
+  whole: score: 409.64 / 670.0 (61.1%)  (0.06s)
+  BT474: score: 62.42 / 122.0 (51.2%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 25.5 / 55.0 (46.4%)  n=55  (0.02s)
+  HCC1954: score: 60.96 / 85.0 (71.7%)  n=130  (0.02s)
+  MCF7: score: 106.6 / 170.0 (62.7%)  n=208  (0.02s)
+  SKBR3: score: 54.49 / 75.0 (72.7%)  n=115  (0.02s)
+  T47D: score: 89.61 / 137.0 (65.4%)  n=177  (0.02s)
+
+=== [23/32] seed seed=020  seed_020_9905_gen100.pkl ===
+  whole: score: 411.56 / 670.0 (61.4%)  (0.05s)
+  BT474: score: 68.75 / 122.0 (56.4%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 23.88 / 55.0 (43.4%)  n=55  (0.01s)
+  HCC1954: score: 64.23 / 85.0 (75.6%)  n=130  (0.02s)
+  MCF7: score: 102.91 / 170.0 (60.5%)  n=208  (0.02s)
+  SKBR3: score: 51.34 / 75.0 (68.5%)  n=115  (0.02s)
+  T47D: score: 87.93 / 137.0 (64.2%)  n=177  (0.02s)
+
+=== [24/32] seed seed=021  seed_021_9919_gen107.pkl ===
+  whole: score: 421.79 / 670.0 (63.0%)  (0.06s)
+  BT474: score: 67.79 / 122.0 (55.6%)  n=173  (0.02s)
+  ER+HER2+: score: 2.0 / 2.0 (100.0%)  n=2  (0.01s)
+  ER+HER2-: score: 29.62 / 55.0 (53.9%)  n=55  (0.02s)
+  HCC1954: score: 55.2 / 85.0 (64.9%)  n=130  (0.02s)
+  MCF7: score: 118.51 / 170.0 (69.7%)  n=208  (0.02s)
+  SKBR3: score: 37.45 / 75.0 (49.9%)  n=115  (0.02s)
+  T47D: score: 104.52 / 137.0 (76.3%)  n=177  (0.02s)
+
+=== [25/32] seed seed=022  seed_022_9805_gen111.pkl ===
+  whole: score: 436.49 / 670.0 (65.1%)  (0.07s)
+  BT474: score: 64.63 / 122.0 (53.0%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 38.0 / 55.0 (69.1%)  n=55  (0.02s)
+  HCC1954: score: 52.96 / 85.0 (62.3%)  n=130  (0.02s)
+  MCF7: score: 121.35 / 170.0 (71.4%)  n=208  (0.03s)
+  SKBR3: score: 45.26 / 75.0 (60.3%)  n=115  (0.02s)
+  T47D: score: 104.37 / 137.0 (76.2%)  n=177  (0.02s)
+
+=== [26/32] seed seed=023  seed_023_9909_gen118.pkl ===
+  whole: score: 431.34 / 670.0 (64.4%)  (0.05s)
+  BT474: score: 69.29 / 122.0 (56.8%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 25.5 / 55.0 (46.4%)  n=55  (0.02s)
+  HCC1954: score: 63.43 / 85.0 (74.6%)  n=130  (0.02s)
+  MCF7: score: 121.6 / 170.0 (71.5%)  n=208  (0.02s)
+  SKBR3: score: 49.09 / 75.0 (65.5%)  n=115  (0.02s)
+  T47D: score: 96.93 / 137.0 (70.8%)  n=177  (0.02s)
+
+=== [27/32] seed seed=024  seed_024_9916_gen95.pkl ===
+  whole: score: 448.98 / 670.0 (67.0%)  (0.06s)
+  BT474: score: 66.42 / 122.0 (54.4%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 34.38 / 55.0 (62.5%)  n=55  (0.02s)
+  HCC1954: score: 61.93 / 85.0 (72.9%)  n=130  (0.02s)
+  MCF7: score: 118.49 / 170.0 (69.7%)  n=208  (0.02s)
+  SKBR3: score: 51.59 / 75.0 (68.8%)  n=115  (0.02s)
+  T47D: score: 98.65 / 137.0 (72.0%)  n=177  (0.02s)
+
+=== [28/32] seed seed=025  seed_025_9924_gen105.pkl ===
+  whole: score: 404.26 / 670.0 (60.3%)  (0.04s)
+  BT474: score: 59.04 / 122.0 (48.4%)  n=173  (0.03s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 39.5 / 55.0 (71.8%)  n=55  (0.02s)
+  HCC1954: score: 51.2 / 85.0 (60.2%)  n=130  (0.02s)
+  MCF7: score: 111.7 / 170.0 (65.7%)  n=208  (0.02s)
+  SKBR3: score: 36.11 / 75.0 (48.2%)  n=115  (0.02s)
+  T47D: score: 95.4 / 137.0 (69.6%)  n=177  (0.02s)
+
+=== [29/32] seed seed=026  seed_026_9915_gen121.pkl ===
+  whole: score: 458.07 / 670.0 (68.4%)  (0.06s)
+  BT474: score: 71.05 / 122.0 (58.2%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 33.88 / 55.0 (61.6%)  n=55  (0.02s)
+  HCC1954: score: 61.11 / 85.0 (71.9%)  n=130  (0.02s)
+  MCF7: score: 125.68 / 170.0 (73.9%)  n=208  (0.02s)
+  SKBR3: score: 54.49 / 75.0 (72.7%)  n=115  (0.02s)
+  T47D: score: 102.7 / 137.0 (75.0%)  n=177  (0.02s)
+
+=== [30/32] seed seed=027  seed_027_9617_gen118.pkl ===
+  whole: score: 426.75 / 670.0 (63.7%)  (0.06s)
+  BT474: score: 67.17 / 122.0 (55.1%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 29.75 / 55.0 (54.1%)  n=55  (0.02s)
+  HCC1954: score: 64.16 / 85.0 (75.5%)  n=130  (0.02s)
+  MCF7: score: 112.5 / 170.0 (66.2%)  n=208  (0.02s)
+  SKBR3: score: 55.87 / 75.0 (74.5%)  n=115  (0.02s)
+  T47D: score: 86.37 / 137.0 (63.0%)  n=177  (0.02s)
+
+=== [31/32] seed seed=028  seed_028_9902_gen116.pkl ===
+  whole: score: 417.59 / 670.0 (62.3%)  (0.05s)
+  BT474: score: 68.46 / 122.0 (56.1%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 25.12 / 55.0 (45.7%)  n=55  (0.01s)
+  HCC1954: score: 69.46 / 85.0 (81.7%)  n=130  (0.02s)
+  MCF7: score: 105.9 / 170.0 (62.3%)  n=208  (0.02s)
+  SKBR3: score: 54.76 / 75.0 (73.0%)  n=115  (0.02s)
+  T47D: score: 89.24 / 137.0 (65.1%)  n=177  (0.02s)
+
+=== [32/32] seed seed=029  seed_029_8602_gen81.pkl ===
+  whole: score: 405.28 / 670.0 (60.5%)  (0.06s)
+  BT474: score: 50.91 / 122.0 (41.7%)  n=173  (0.02s)
+  ER+HER2+: score: 0.0 / 2.0 (0.0%)  n=2  (0.01s)
+  ER+HER2-: score: 33.5 / 55.0 (60.9%)  n=55  (0.03s)
+  HCC1954: score: 61.49 / 85.0 (72.3%)  n=130  (0.02s)
+  MCF7: score: 107.42 / 170.0 (63.2%)  n=208  (0.03s)
+  SKBR3: score: 52.67 / 75.0 (70.2%)  n=115  (0.03s)
+  T47D: score: 90.93 / 137.0 (66.4%)  n=177  (0.03s)
+
+Pareto (maximize whole + BT474): 1/32
+  seed seed=008  seed_008_9914_gen96  whole=69.33%  BT474=64.94%
+
+Pareto (maximize whole + ER+HER2+): 2/32
+  seed seed=007  seed_007_9901_gen113  whole=64.01%  ER+HER2+=100.00%
+  seed seed=008  seed_008_9914_gen96  whole=69.33%  ER+HER2+=0.00%
+
+Pareto (maximize whole + ER+HER2-): 2/32
+  seed seed=008  seed_008_9914_gen96  whole=69.33%  ER+HER2-=63.86%
+  seed seed=009  seed_009_9120_gen115  whole=67.75%  ER+HER2-=71.82%
+
+Pareto (maximize whole + HCC1954): 4/32
+  seed seed=008  seed_008_9914_gen96  whole=69.33%  HCC1954=74.31%
+  seed seed=012  seed_012_9913_gen99  whole=65.33%  HCC1954=75.73%
+  seed seed=014  seed_014_9902_gen109  whole=63.68%  HCC1954=78.51%
+  seed seed=028  seed_028_9902_gen116  whole=62.33%  HCC1954=81.72%
+
+Pareto (maximize whole + MCF7): 3/32
+  seed seed=006  seed_006_9512_gen107  whole=65.12%  MCF7=74.43%
+  seed seed=008  seed_008_9914_gen96  whole=69.33%  MCF7=70.09%
+  seed seed=026  seed_026_9915_gen121  whole=68.37%  MCF7=73.93%
+
+Pareto (maximize whole + SKBR3): 4/32
+  seed seed=002  seed_002_9924_gen114  whole=66.96%  SKBR3=77.51%
+  seed seed=008  seed_008_9914_gen96  whole=69.33%  SKBR3=72.15%
+  seed seed=009  seed_009_9120_gen115  whole=67.75%  SKBR3=74.12%
+  seed seed=026  seed_026_9915_gen121  whole=68.37%  SKBR3=72.65%
+
+Pareto (maximize whole + T47D): 3/32
+  seed seed=008  seed_008_9914_gen96  whole=69.33%  T47D=74.18%
+  seed seed=015  seed_015_9816_gen117  whole=67.26%  T47D=77.58%
+  seed seed=026  seed_026_9915_gen121  whole=68.37%  T47D=74.96%
+
+wrote CSV: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/all_models_cell_line_vs_whole/20261217T172552Z/cell_line_scores_20261218T174632Z.csv
+wrote scatter: /home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/all_models_cell_line_vs_whole/20261217T172552Z/cell_line_vs_whole_20261218T174632Z.png
+score cache: hits=0  misses=256  path=/home/kyuhyongpark/Boolmore/boolmore/analysis/models/logs/score_cache/20261217T172552Z/scores.json
+done.
