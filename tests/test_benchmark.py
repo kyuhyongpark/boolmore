@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 
 from boolmore.benchmark import export_exps, generate_experiments, train_and_valid
+from boolmore.inference.prediction import NAVPrediction
 
 
 def _primes():
@@ -28,16 +29,16 @@ def _hand_exps():
     ]
 
 
-def _fake_model():
-    model = MagicMock()
-    model.predictions = {}
-
-    def _fill(fixes_list):
-        for fixes in fixes_list:
-            model.predictions[fixes] = {"C": 0.2, "D": 0.8}
-
-    model.get_predictions.side_effect = _fill
-    return model
+def _fake_predictions(primes, experiments, **kwargs):
+    predictions = {}
+    for exp in experiments:
+        if exp.fixes in predictions:
+            continue
+        predictions[exp.fixes] = NAVPrediction(
+            fixes=exp.fixes,
+            average_values={"A": 0.0, "B": 1.0, "C": 0.2, "D": 0.8},
+        )
+    return predictions
 
 
 def test_export_exps_and_train_valid(tmp_path: Path):
@@ -71,9 +72,7 @@ def test_export_exps_and_train_valid(tmp_path: Path):
 
 def test_generate_experiments_with_mocked_predictions(tmp_path: Path):
     primes = _primes()
-    fake = _fake_model()
-    with patch("boolmore.benchmark.Model") as ModelCls:
-        ModelCls.import_model.return_value = fake
+    with patch("boolmore.benchmark.get_NAV_prediction", side_effect=_fake_predictions) as pred:
         # Keep n_exps small: this network only yields a handful of
         # unique (fixes, observed) pairs before the generator loops forever.
         exps, fixes = generate_experiments(primes, n_exps=4, seed=1)
@@ -93,4 +92,4 @@ def test_generate_experiments_with_mocked_predictions(tmp_path: Path):
         )
         assert out.is_file()
         assert len(exps2) == 3
-        ModelCls.import_model.assert_called()
+        pred.assert_called()

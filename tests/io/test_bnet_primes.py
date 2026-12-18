@@ -53,6 +53,16 @@ def test_auto_source_for_undefined_regulator():
     assert primes["S"] == [[{"S": 0}], [{"S": 1}]]
 
 
+def test_hyphen_and_leading_digit_node_names():
+    text = "8-nitro-cGMP, NO & ROS\nNO, 1\nROS, 0\nV-ATPase, 8-nitro-cGMP\n"
+    primes = bnet_text_to_primes(text)
+    assert set(primes) == {"8-nitro-cGMP", "NO", "ROS", "V-ATPase"}
+    aba = project_root() / "case_study" / "ABA" / "baseline_models" / "ABA_GA_base_A.bnet"
+    aba_primes = bnet_file_to_primes(aba)
+    assert "8-nitro-cGMP" in aba_primes
+    assert "V-ATPase" in aba_primes
+
+
 def test_header_with_tab_ignored():
     text = "targets,\tfactors\nA, 1\n"
     primes = bnet_text_to_primes(text)

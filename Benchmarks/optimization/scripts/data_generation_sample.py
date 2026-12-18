@@ -1,10 +1,15 @@
 # generate data for optimization
 # run with the location of this script as the working directory
 
-from pyboolnet.external.bnet2primes import bnet_file2primes
-
-from boolmore.core.model import Model
 from boolmore.benchmark import generate_experiments
+from boolmore.genetic.operators.mutation import mutate_model
+from boolmore.io.load import load_model
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from bench_helpers import EMPTY_CONSTRAINTS, export_bnet
 
 base_directory = "../../models"
 
@@ -21,16 +26,11 @@ data_directory = "../data"
 
 ### Generate data
 for model_name in sample_models:
-    base_primes = bnet_file2primes(f"{base_directory}/{model_name}.bnet")
+    base = load_model(f"{base_directory}/{model_name}.bnet")
     for i in range(5):
-        exps, fixes_list = generate_experiments(base_primes, seed = i,
+        exps, fixes_list = generate_experiments(base.primes, seed = i,
                                                 export=True, file_name=f"../data/{model_name}_data_{i+1}.tsv")
         
-        base = Model.import_model(base_primes)
+        start = mutate_model(base, 0.5, 0, EMPTY_CONSTRAINTS, seed=i)
         
-        start = base.mutate(0.5, 0, seed=i)
-
-        start.get_predictions(fixes_list)
-        start.get_model_score(exps)
-        
-        start.export(f"../data/{model_name}_start_{i+1}.bnet")
+        export_bnet(start, f"../data/{model_name}_start_{i+1}")

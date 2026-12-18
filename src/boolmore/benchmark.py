@@ -3,7 +3,8 @@ import os
 
 from pyboolnet.interaction_graphs import primes2igraph
 
-from boolmore.model import Model
+from boolmore.experiment import NAVExperiment
+from boolmore.inference.prediction import get_NAV_prediction
 from boolmore.types import ExpType, FixesType, PrimeType
 
 
@@ -97,9 +98,10 @@ def generate_experiments(primes:dict[str, PrimeType], n_exps:int|None=None,
     while n < n_exps:
         # fixes should be all source nodes + 1 or 2 or 3 or 4 ... other nodes
         fixed_nodes = source_vars.copy()
-        for node in other_nodes:
-            if random.random() < 1/N_other:
-                fixed_nodes.append(node)
+        if N_other:
+            for node in other_nodes:
+                if random.random() < 1/N_other:
+                    fixed_nodes.append(node)
 
         lst = [(node, random.randrange(2)) for node in fixed_nodes]
         fixes = tuple(sorted(lst))
@@ -111,9 +113,10 @@ def generate_experiments(primes:dict[str, PrimeType], n_exps:int|None=None,
 
         # observations should be all sink node + 1 or 2 or 3 or 4 ... other nodes
         observed_nodes = sinks.copy()
-        for node in other_nodes:
-            if random.random() < 1/N_other and node not in fixed_nodes and node not in constants:
-                observed_nodes.append(node)
+        if N_other:
+            for node in other_nodes:
+                if random.random() < 1/N_other and node not in fixed_nodes and node not in constants:
+                    observed_nodes.append(node)
 
         dct[fixes].update(observed_nodes)
 
@@ -127,8 +130,20 @@ def generate_experiments(primes:dict[str, PrimeType], n_exps:int|None=None,
             fixes_list_temp.remove(fixes)
             del dct[fixes]
 
-    model = Model.import_model(primes)
-    model.get_predictions(fixes_list_temp)
+    dummy_exps = []
+    dummy_id = 0
+    for fixes in fixes_list_temp:
+        for observed_node in dct[fixes]:
+            dummy_id += 1
+            dummy_exps.append(
+                NAVExperiment(
+                    id=dummy_id,
+                    observed=observed_node,
+                    outcome="ON",
+                    fixes=fixes,
+                )
+            )
+    predictions = get_NAV_prediction(primes, dummy_exps, method="min_traps")
 
     experiments = []
     exp_id = 0
@@ -137,7 +152,10 @@ def generate_experiments(primes:dict[str, PrimeType], n_exps:int|None=None,
             exp_id += 1
             exp = [exp_id, 1.0, fixes, observed_node]
 
-            value = model.predictions[fixes][observed_node]
+            value = predictions[fixes].average_values[observed_node]
+            if value is None:
+                print("Unexpected value", value)
+                raise Exception("Unexpected experiment output")
 
             if value < 0.0001:
                 exp.append("OFF")

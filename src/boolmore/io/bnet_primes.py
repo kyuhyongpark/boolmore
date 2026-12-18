@@ -13,7 +13,16 @@ __all__ = [
     "canon_primes",
 ]
 
-_IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+# BoolNet names may start with a digit or contain hyphens
+# (ABA uses ``8-nitro-cGMP``, ``V-ATPase``). Pure numeric tokens are
+# reserved for Boolean constants 0/1.
+_IDENT_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_-]*")
+
+
+def _is_node_name(name: str) -> bool:
+    return bool(_IDENT_RE.fullmatch(name)) and not name.isdigit()
+
+
 _CONSTANT_OFF: PrimeType = [[{}], []]
 _CONSTANT_ON: PrimeType = [[], [{}]]
 
@@ -51,7 +60,7 @@ def _parse_bnet_rules(text: str) -> dict[str, str]:
         expr = expr.strip()
         if not name:
             raise ValueError(f"invalid bnet line (empty target): {raw!r}")
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+        if not _is_node_name(name):
             raise ValueError(f"invalid node name: {name!r}")
         rules[name] = expr
     return rules
@@ -61,7 +70,7 @@ def _collect_idents(expr: str) -> set[str]:
     idents: set[str] = set()
     for m in _IDENT_RE.finditer(expr):
         tok = m.group(0)
-        if tok.lower() in ("true", "false"):
+        if tok.lower() in ("true", "false") or not _is_node_name(tok):
             continue
         idents.add(tok)
     return idents
@@ -144,6 +153,8 @@ def _expr_to_pysat_formula(expr: str):
             return Atom(True)
         if low == "false":
             return Atom(False)
+        if not _is_node_name(name):
+            raise ValueError(f"unexpected token {name!r} in {text!r}")
         return Atom(name)
 
     formula = _parse_or()

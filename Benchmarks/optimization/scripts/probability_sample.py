@@ -3,13 +3,18 @@
 import os
 import re
 import itertools as it
+import sys
+from pathlib import Path
 
-from pyboolnet.external.bnet2primes import bnet_file2primes
-
-import boolmore.config
-from boolmore.io.load import import_exps
-from boolmore.core.model import Model
-from boolmore.algo.genetic_algorithm import ga_main
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from bench_helpers import (
+    evaluate_model,
+    load_base_model,
+    load_nav_experiments,
+    load_start_model,
+    make_evaluator,
+    run_ga,
+)
 
 PROB_LIST = [0.01,
              0.05,
@@ -75,32 +80,27 @@ for sample_model in sample_models:
 
         PROB = prob
 
-        boolmore.config.id = 0
         seed += 1
 
-        exps, fixes_list = import_exps(data)
-    
-        base_primes = bnet_file2primes(base_paths[sample_model])
-        base = Model.import_model(base_primes)
-    
-        primes = bnet_file2primes(start_path)
-        start = Model.import_model(primes, boolmore.config.id, 1, base)
-        start.get_predictions(fixes_list)
-        start.get_model_score(exps)
+        base = load_base_model(base_paths[sample_model])
+        start = load_start_model(start_path, base)
+        exps = load_nav_experiments(data, base)
+        evaluator = make_evaluator(base, exps, generate_defaults=True)
+        start_score = evaluate_model(evaluator, start).score
 
-        final, log = ga_main(start, exps, fixes_list,
+        final, log = run_ga(start, evaluator,
                             total_iter=TOTAL_ITERATIONS, per_iter=PER_ITERATION, keep=KEEP, mix=MIX,
                             prob=prob, edge_prob=0,
                             stop_if_max=True, core=6, seed=seed)
 
         fp = open(f"{results_directory}/probability_log.csv", "a")
 
-        fp.write(f"{sample_model},{seed},{TOTAL_ITERATIONS},{PER_ITERATION},{KEEP},{MIX},\"{PROB}\",{start.score}")
-        for iteration in log:
+        fp.write(f"{sample_model},{seed},{TOTAL_ITERATIONS},{PER_ITERATION},{KEEP},{MIX},\"{PROB}\",{start_score}")
+        for score in log:
             # extra commas to make the output csv file neat
             for i in range(int(PER_ITERATION)):
                 fp.write(",")
-            fp.write(f"{iteration[1]}")
+            fp.write(f"{score}")
 
         # if the genetic algorithm ended early, have the final score appended.
         if len(log) != TOTAL_ITERATIONS:
@@ -108,8 +108,7 @@ for sample_model in sample_models:
                 # extra commas to make the output csv file neat
                 for j in range(int(PER_ITERATION)):
                     fp.write(",")
-                fp.write(f"{log[-1][1]}")
+                fp.write(f"{log[-1]}")
                 
         fp.write("\n")
         fp.close()
-

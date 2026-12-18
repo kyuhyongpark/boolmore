@@ -1,19 +1,31 @@
-import sys
-sys.path.insert(0, '../boolmore')
-
 import os
-import io
-import pystablemotifs as sm
+import sys
+from pathlib import Path
 
-from benchmarks import *
-from genetic_algorithm import ga_main
-from contextlib import redirect_stdout
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from bench_helpers import (
+    EMPTY_CONSTRAINTS,
+    evaluate_model,
+    export_bnet,
+    load_base_model,
+    make_evaluator,
+    run_ga,
+    tuples_to_nav,
+)
+
+from boolmore.benchmark import generate_experiments, train_and_valid
+from boolmore.genetic.operators.mutation import mutate_model
 
 
 REPEAT = 5
-DIRECTORY = "benchmark_models"
+DIRECTORY = "../models"
 FILE = "benchmark_log.csv"
 N_LIMIT = 30
+TOTAL_ITERATIONS = 20
+PER_ITERATION = 5
+KEEP = 2
+MIX = 0
+PROB = 0.1
 
 fp = open(FILE, "a")
 fp.write("model_name,N,repeat,start_train,final_train,valid_ids,start_valid,final_valid,")
@@ -23,37 +35,35 @@ fp.close()
 start_from = False
 for model_file in os.listdir(DIRECTORY):
     BASE = model_file
+    if not BASE.endswith(".bnet"):
+        continue
 
-    model_name = BASE.split("/")[-1][:-4]
+    model_name = BASE.split("/")[-1][:-5]
 
-    base_primes = sm.format.import_primes(DIRECTORY+"/"+BASE)
-
-    # skip the model if importing the primes fails
-    if base_primes == None:
+    try:
+        base = load_base_model(DIRECTORY+"/"+BASE)
+    except Exception:
         print(model_name, "- failed to import primes\n")
         continue
 
-    N = len(base_primes)
+    N = len(base.primes)
 
     if N > N_LIMIT:
         print(model_name, f"- has more than {N_LIMIT} nodes\n")
         continue
 
     for i in range(REPEAT):
-        exps, fixes_list = generate_experiments(base_primes, export=True, file_name=model_name+"_data_"+str(i+1)+".tsv")
+        exps, fixes_list = generate_experiments(base.primes, export=True, file_name=model_name+"_data_"+str(i+1)+".tsv")
         train, valid, valid_ids = train_and_valid(exps, ratio=0.2)
 
-        base = Model.import_model(base_primes)
-        base.name = model_name
+        start = mutate_model(base, 0.5, 0, EMPTY_CONSTRAINTS)
+        train_eval = make_evaluator(base, tuples_to_nav(train), generate_defaults=True)
+        valid_eval = make_evaluator(base, tuples_to_nav(valid), generate_defaults=True)
 
-        start = base.mutate(0.5, 0)
-        start.get_predictions(fixes_list)
-        start.get_model_score(train)
-        start.export(model_name+"_start_"+str(i+1)+".txt")
+        export_bnet(start, model_name+"_start_"+str(i+1))
 
-        start_train = start.score
-        start.get_model_score(valid)
-        start_valid = start.score
+        start_train = evaluate_model(train_eval, start).score
+        start_valid = evaluate_model(valid_eval, start).score
 
         print("model name:", model_name)
         print("model size", N)
@@ -61,32 +71,27 @@ for model_file in os.listdir(DIRECTORY):
         print("valid ids:", valid_ids)
         print("start validation score:", start_valid)
 
-        # # set a trap and redirect stdout
-        # trap = io.StringIO()
+        final, log = run_ga(start, train_eval,
+                            total_iter=TOTAL_ITERATIONS, per_iter=PER_ITERATION, keep=KEEP, mix=MIX,
+                            prob=PROB, edge_prob=0,
+                            stop_if_max=True, core=6, seed=i+1)
 
-        # with redirect_stdout(trap):
-        #     final, log = ga_main(start, train, fixes_list, export_name="bench_"+model_name+"_"+str(i))
+        export_bnet(final.model, model_name+"_final_"+str(i+1))
 
-        final, log = ga_main(start, train, fixes_list, export_name="bench_"+model_name+"_"+str(i))
-
-
-        # # getting redirected output
-        # captured_stdout = trap.getvalue()
-        # print(captured_stdout)
-
-        final.export(model_name+"_final_"+str(i+1)+".txt")
-
-        final_train = final.score
-        final.get_model_score(valid)
-        final_valid = final.score
+        final_train = final.eval_result.score
+        final_valid = evaluate_model(valid_eval, final.model).score
 
         print("final training score:", final_train)
         print("final validation score:", final_valid)
-        print("training score curve: "+",".join([str(x[1]) for x in log]))
+        print("training score curve: "+",".join([str(x) for x in log]))
 
         valid_ids_str = "\"" + ",".join([str(x) for x in valid_ids]) + "\""
         lst = [model_name, N, i, start_train, final_train, valid_ids_str, start_valid, final_valid]
-        lst.extend([x[1] for x in log])
+        scores = list(log)
+        if not scores:
+            scores = [final_train]
+        while len(scores) < 100:
+            scores.append(scores[-1])
+        lst.extend(scores[:100])
         with open(FILE, mode="a") as fp:
             fp.write(",".join([str(x) for x in lst]) + "\n")
-    
