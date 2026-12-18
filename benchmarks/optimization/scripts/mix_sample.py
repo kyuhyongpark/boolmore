@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from bench_helpers import (
+from helpers import (
     evaluate_model,
     load_base_model,
     load_nav_experiments,
@@ -16,16 +16,16 @@ from bench_helpers import (
     run_ga,
 )
 
-PROB_LIST = [0.01,
-             0.05,
-             0.1,
-             0.2,
-             0.5,
-             {1: 0.5, 4:0.1}]
+PROB = 0.2
 TOTAL_ITERATIONS = 20
 PER_ITERATION = 5
 KEEP = 2
-MIX = 0
+MIX_LIST = [0,
+            1,
+            2,
+            3,
+            4,
+            5]
 
 
 total = TOTAL_ITERATIONS * PER_ITERATION
@@ -66,7 +66,7 @@ for sample_model in sample_models:
             elif re.match(r".+_start_", filename):
                 start_paths[sample_model].append(f"{data_directory}/{filename}")
 
-fp = open(f"{results_directory}/probability_log.csv", "a")
+fp = open(f"{results_directory}/mix_log.csv", "a")
 fp.write("sample_model,seed,iter,pop,keep,mix,prob")
 for i in range(total + 1):
     fp.write(f",{i}")
@@ -76,9 +76,9 @@ fp.close()
 for sample_model in sample_models:
     print(sample_model)
     seed = 0
-    for prob, data, start_path in it.product(PROB_LIST, data_paths[sample_model], start_paths[sample_model]):
-
-        PROB = prob
+    for mix, data, start_path in it.product(MIX_LIST, data_paths[sample_model], start_paths[sample_model]):
+        
+        MIX = mix
 
         seed += 1
 
@@ -90,10 +90,10 @@ for sample_model in sample_models:
 
         final, log = run_ga(start, evaluator,
                             total_iter=TOTAL_ITERATIONS, per_iter=PER_ITERATION, keep=KEEP, mix=MIX,
-                            prob=prob, edge_prob=0,
+                            prob=PROB, edge_prob=0,
                             stop_if_max=True, core=6, seed=seed)
 
-        fp = open(f"{results_directory}/probability_log.csv", "a")
+        fp = open(f"{results_directory}/mix_log.csv", "a")
 
         fp.write(f"{sample_model},{seed},{TOTAL_ITERATIONS},{PER_ITERATION},{KEEP},{MIX},\"{PROB}\",{start_score}")
         for score in log:

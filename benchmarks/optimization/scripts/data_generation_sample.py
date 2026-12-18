@@ -1,15 +1,14 @@
 # generate data for optimization
 # run with the location of this script as the working directory
 
-from boolmore.benchmark import generate_experiments
-from boolmore.genetic.operators.mutation import mutate_model
-from boolmore.io.load import load_model
-
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from bench_helpers import EMPTY_CONSTRAINTS, export_bnet
+from helpers import EMPTY_CONSTRAINTS, export_bnet, generate_experiments
+
+from boolmore.genetic.operators.mutation import mutate_model
+from boolmore.io.load import load_model
 
 base_directory = "../../models"
 

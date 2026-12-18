@@ -3,17 +3,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bench_helpers import (
+from helpers import (
     EMPTY_CONSTRAINTS,
     evaluate_model,
     export_bnet,
+    generate_experiments,
     load_base_model,
     make_evaluator,
     run_ga,
-    tuples_to_nav,
+    train_and_valid,
 )
-
-from boolmore.benchmark import generate_experiments, train_and_valid
 from boolmore.genetic.operators.mutation import mutate_model
 
 
@@ -57,8 +56,8 @@ for model_file in os.listdir(DIRECTORY):
         train, valid, valid_ids = train_and_valid(exps, ratio=0.2)
 
         start = mutate_model(base, 0.5, 0, EMPTY_CONSTRAINTS)
-        train_eval = make_evaluator(base, tuples_to_nav(train), generate_defaults=True)
-        valid_eval = make_evaluator(base, tuples_to_nav(valid), generate_defaults=True)
+        train_eval = make_evaluator(base, train, generate_defaults=True)
+        valid_eval = make_evaluator(base, valid, generate_defaults=True)
 
         export_bnet(start, model_name+"_start_"+str(i+1))
 

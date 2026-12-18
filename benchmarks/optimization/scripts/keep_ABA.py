@@ -6,7 +6,7 @@ from pathlib import Path
 from boolmore.io.load import load_json_config
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from bench_helpers import (
+from helpers import (
     evaluate_model,
     load_base_model,
     load_nav_experiments,
@@ -16,27 +16,28 @@ from bench_helpers import (
 )
 
 
+REPEAT = 50
+PROB = 0.01
 TOTAL_ITERATIONS = 20
 PER_ITERATION = 5
-KEEP = 2
+KEEP_LIST = [1,
+             2,
+             3,
+             4,
+             5,
+             10,
+             15]
 MIX = 0
-PROB_LIST = [
-    0.005,
-    0.01,
-    0.05,
-    0.1,
-    0.2,
-    0.5,
-    ]
+
 total = TOTAL_ITERATIONS * PER_ITERATION
 
 
 json_file = "../../../case_study/ABA/data/ABA_A.json"
+start_path = "../../../case_study/ABA/baseline_models/ABA_GA_base_A.bnet"
 
 data_loc = "../../../case_study/ABA/data/data_A.tsv"
 base_loc = "../../../case_study/ABA/baseline_models/ABA_GA_base_A.bnet"
 
-data_directory = "../data"
 results_directory = "../results"
 
 json_dict = load_json_config(json_file)
@@ -51,34 +52,34 @@ EDGE_POOL = json_dict["edge_pool"]
 
 
 base = load_base_model(base_loc, edge_pool=EDGE_POOL)
+start = load_start_model(start_path, base)
 exps = load_nav_experiments(data_loc, base)
 evaluator = make_evaluator(
     base, exps, constraints=CONSTRAINTS, default_sources=DEFAULT_SOURCES
 )
+start_score = evaluate_model(evaluator, start).score
 
-fp = open(f"{results_directory}/probability_log.csv", "a")
+fp = open(f"{results_directory}/keep_log.csv", "a")
 fp.write("sample_model,seed,iter,pop,keep,mix,prob")
 for i in range(total + 1):
     fp.write(f",{i}")
 fp.write("\n")
 fp.close()
 
-for run_number in range(25):    
-    start_path = f"{data_directory}/ABA_scramble_"+str(run_number+1)+".bnet"
+for keep in KEEP_LIST:
 
-    start = load_start_model(start_path, base)
-    start_score = evaluate_model(evaluator, start).score
+    for run_number in range(REPEAT):
 
-    for prob in PROB_LIST:
+        KEEP = keep
 
         final, log = run_ga(start, evaluator,
                             total_iter=TOTAL_ITERATIONS, per_iter=PER_ITERATION, keep=KEEP, mix=MIX,
-                            prob=prob, edge_prob=EDGE_PROB,
+                            prob=PROB, edge_prob=EDGE_PROB,
                             stop_if_max=True, core=6, seed=run_number+1)
 
-        fp = open(f"{results_directory}/probability_log.csv", "a")
+        fp = open(f"{results_directory}/keep_log.csv", "a")
 
-        fp.write(f"ABA_scrambled,{run_number+1},{TOTAL_ITERATIONS},{PER_ITERATION},{KEEP},{MIX},\"{prob}\",{start_score}")
+        fp.write(f"ABA_GA_base_A,{run_number+1},{TOTAL_ITERATIONS},{PER_ITERATION},{KEEP},{MIX},\"{PROB}\",{start_score}")
 
         for score in log:
             # extra commas to make the output csv file neat
@@ -90,10 +91,9 @@ for run_number in range(25):
         if len(log) != TOTAL_ITERATIONS:
             for i in range(TOTAL_ITERATIONS - len(log)):
                 # extra commas to make the output csv file neat
-                for i in range(int(PER_ITERATION)):
+                for j in range(int(PER_ITERATION)):
                     fp.write(",")
                 fp.write(f"{log[-1]}")        
 
         fp.write("\n")
-
         fp.close()

@@ -8,7 +8,7 @@ from boolmore.genetic.operators.mutation import mutate_model
 from boolmore.io.load import load_json_config
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from bench_helpers import evaluate_model, export_bnet, load_base_model, load_nav_experiments, make_evaluator
+from helpers import evaluate_model, export_bnet, load_base_model, load_nav_experiments, make_evaluator
 
 # take ABA model specific data from the json file
 json_file = "../../../case_study/ABA/data/ABA_A.json"

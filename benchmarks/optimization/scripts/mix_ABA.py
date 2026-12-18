@@ -6,7 +6,7 @@ from pathlib import Path
 from boolmore.io.load import load_json_config
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from bench_helpers import (
+from helpers import (
     evaluate_model,
     load_base_model,
     load_nav_experiments,

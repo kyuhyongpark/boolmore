@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 
-from boolmore.benchmark import export_exps, generate_experiments, train_and_valid
+from boolmore.experiment import NAVExperiment
 from boolmore.inference.prediction import NAVPrediction
+
+BENCHMARKS_DIR = Path(__file__).resolve().parents[1] / "benchmarks"
+sys.path.insert(0, str(BENCHMARKS_DIR))
+
+from helpers import export_exps, generate_experiments, train_and_valid
 
 
 def _primes():
@@ -22,10 +28,10 @@ def _primes():
 
 def _hand_exps():
     return [
-        (1, 1.0, (("A", 0), ("B", 1)), "C", "ON"),
-        (2, 1.0, (("A", 1), ("B", 0)), "C", "OFF"),
-        (3, 1.0, (("A", 0), ("B", 0)), "D", "Some"),
-        (4, 1.0, (("A", 1), ("B", 1)), "D", "Some/ON"),
+        NAVExperiment(id=1, observed="C", outcome="ON", fixes=(("A", 0), ("B", 1))),
+        NAVExperiment(id=2, observed="C", outcome="OFF", fixes=(("A", 1), ("B", 0))),
+        NAVExperiment(id=3, observed="D", outcome="Some", fixes=(("A", 0), ("B", 0))),
+        NAVExperiment(id=4, observed="D", outcome="Some/ON", fixes=(("A", 1), ("B", 1))),
     ]
 
 
@@ -56,14 +62,14 @@ def test_export_exps_and_train_valid(tmp_path: Path):
     assert len(train) == 2
     assert len(valid) == 4
     for exp in valid:
-        if exp[0] in ids:
-            assert exp[1] == 1.0
+        if exp.id in ids:
+            assert exp.weight == 1.0
         else:
-            assert exp[1] == 0.0
+            assert exp.weight == 0.0
 
     train2, valid2, ids2 = train_and_valid(exps, valid_ids=[1, 3])
     assert ids2 == [1, 3]
-    assert {e[0] for e in train2} == {2, 4}
+    assert {e.id for e in train2} == {2, 4}
     assert len(valid2) == 4
 
     with pytest.raises(AssertionError):
@@ -72,12 +78,12 @@ def test_export_exps_and_train_valid(tmp_path: Path):
 
 def test_generate_experiments_with_mocked_predictions(tmp_path: Path):
     primes = _primes()
-    with patch("boolmore.benchmark.get_NAV_prediction", side_effect=_fake_predictions) as pred:
+    with patch("helpers.get_NAV_prediction", side_effect=_fake_predictions) as pred:
         # Keep n_exps small: this network only yields a handful of
         # unique (fixes, observed) pairs before the generator loops forever.
         exps, fixes = generate_experiments(primes, n_exps=4, seed=1)
         assert len(exps) == 4
-        assert {exp[4] for exp in exps} <= {
+        assert {exp.outcome for exp in exps} <= {
             "OFF",
             "OFF/Some",
             "Some",

@@ -1,12 +1,13 @@
 # run with the location of this script as the working directory
 
+import json
 import sys
 from pathlib import Path
 
 from boolmore.io.load import load_json_config
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from bench_helpers import (
+from helpers import (
     evaluate_model,
     load_base_model,
     load_nav_experiments,
@@ -17,16 +18,15 @@ from bench_helpers import (
 
 
 REPEAT = 50
-PROB = 0.01
+PROB_LIST = [0.005,
+             0.01,
+             0.05,
+             0.1,
+             0.2,
+             0.5]
 TOTAL_ITERATIONS = 20
 PER_ITERATION = 5
-KEEP_LIST = [1,
-             2,
-             3,
-             4,
-             5,
-             10,
-             15]
+KEEP = 2
 MIX = 0
 
 total = TOTAL_ITERATIONS * PER_ITERATION
@@ -59,27 +59,24 @@ evaluator = make_evaluator(
 )
 start_score = evaluate_model(evaluator, start).score
 
-fp = open(f"{results_directory}/keep_log.csv", "a")
+fp = open(f"{results_directory}/probability_log.csv", "a")
 fp.write("sample_model,seed,iter,pop,keep,mix,prob")
 for i in range(total + 1):
     fp.write(f",{i}")
 fp.write("\n")
 fp.close()
 
-for keep in KEEP_LIST:
-
+for prob in PROB_LIST:
     for run_number in range(REPEAT):
-
-        KEEP = keep
 
         final, log = run_ga(start, evaluator,
                             total_iter=TOTAL_ITERATIONS, per_iter=PER_ITERATION, keep=KEEP, mix=MIX,
-                            prob=PROB, edge_prob=EDGE_PROB,
+                            prob=prob, edge_prob=EDGE_PROB,
                             stop_if_max=True, core=6, seed=run_number+1)
 
-        fp = open(f"{results_directory}/keep_log.csv", "a")
+        fp = open(f"{results_directory}/probability_log.csv", "a")
 
-        fp.write(f"ABA_GA_base_A,{run_number+1},{TOTAL_ITERATIONS},{PER_ITERATION},{KEEP},{MIX},\"{PROB}\",{start_score}")
+        fp.write(f"ABA_GA_base_A,{run_number+1},{TOTAL_ITERATIONS},{PER_ITERATION},{KEEP},{MIX},\"{prob}\",{start_score}")
 
         for score in log:
             # extra commas to make the output csv file neat
