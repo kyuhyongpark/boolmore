@@ -1,0 +1,7 @@
+metric,control,condition,n,test,statistic,pvalue,label
+train_percent,real_x_real,real_x_scramble_data,30,wilcoxon_signed_rank,0,1.86265e-09,p=1.9e-09
+train_percent,real_x_real,scramble_x_real,30,wilcoxon_signed_rank,0,1.86265e-09,p=1.9e-09
+train_percent,real_x_real,scramble_x_scramble,30,wilcoxon_signed_rank,0,1.86265e-09,p=1.9e-09
+valid_percent,real_x_real,real_x_scramble_data,30,wilcoxon_signed_rank,2,5.58794e-09,p=5.6e-09
+valid_percent,real_x_real,scramble_x_real,30,wilcoxon_signed_rank,0,1.86265e-09,p=1.9e-09
+valid_percent,real_x_real,scramble_x_scramble,30,wilcoxon_signed_rank,0,1.86265e-09,p=1.9e-09

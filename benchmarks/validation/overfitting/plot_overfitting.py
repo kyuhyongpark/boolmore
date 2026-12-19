@@ -16,7 +16,7 @@ from scipy import stats
 
 HERE = Path(__file__).resolve().parent
 # Edit this path to choose which overfitting run to plot.
-RUN_DIR = HERE / "runs" / "smoke_5seed_10x10"
+RUN_DIR = HERE / "runs" / "20261218T202832Z"
 
 # Biology-style condition table: left-side row labels with +/- under each lane.
 CONDITIONS = (
@@ -35,6 +35,9 @@ CONDITION_ROWS = ("Scramble graph", "Scramble data")
 CONDITION_POSITIONS = (1.2, 1.95, 2.7, 3.45)
 CONDITION_XLIM = (0.55, 4.05)
 BOX_WIDTH = 0.4
+# Keep per-seed dots clustered on the box, independent of seed count.
+DOT_SPAN = 0.26
+DOT_ALPHA = 0.35
 CONTROL_CONDITION = "real_x_real"
 # Two-sided Wilcoxon signed-rank, paired by seed against real × real.
 PVALUE_TEST = "wilcoxon_signed_rank"
@@ -226,12 +229,16 @@ def draw_boxplot(
     )
     for position, condition in zip(CONDITION_POSITIONS, CONDITION_IDS, strict=True):
         values = grouped[condition]
-        xs = [
-            position + (i - (len(values) - 1) / 2) * 0.05
-            for i in range(len(values))
-        ]
+        n = len(values)
+        if n == 1:
+            xs = [position]
+        else:
+            xs = [
+                position + (i / (n - 1) - 0.5) * DOT_SPAN
+                for i in range(n)
+            ]
         ys = [score for _seed, score in values]
-        ax.scatter(xs, ys, color="black", s=22, zorder=3)
+        ax.scatter(xs, ys, color="black", s=22, alpha=DOT_ALPHA, zorder=3)
     ax.set_title(title)
     ax.set_ylabel(ylabel, labelpad=2)
     ax.set_xlim(*CONDITION_XLIM)
