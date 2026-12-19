@@ -1,0 +1,748 @@
+{
+  "run_type": "NAV",
+  "data": "benchmarks/validation/overfitting/runs/20261218T202832Z/seed_025/scramble_x_scramble/data.csv",
+  "base": "benchmarks/validation/overfitting/runs/20261218T202832Z/seed_025/scramble_x_scramble/base.pkl",
+  "start": "benchmarks/validation/overfitting/runs/20261218T202832Z/seed_025/scramble_x_scramble/start.pkl",
+  "hierarchy": true,
+  "nav_method": "ldoi",
+  "weight_mode": "provenance_triple",
+  "default_sources": {},
+  "generate_defaults": false,
+  "nav_columns": {
+    "id": "id",
+    "weight": "Weight",
+    "observed": "Observed node",
+    "outcome": "Value",
+    "provenance": "Provenance",
+    "context": [
+      "Culture Signals",
+      "Cell-induced signals",
+      "Cell line characteristic profile"
+    ],
+    "intervention": [
+      "Drug treatment/intervention",
+      "Additional features of the cell population"
+    ]
+  },
+  "constraints": {
+    "fixed": [],
+    "regulate": {
+      "AKT": [
+        "CASP8",
+        "FZD",
+        "p53"
+      ],
+      "ATF1": [
+        "MYC_1",
+        "PDK1ic"
+      ],
+      "AXIN1": [
+        "Ipatasertib"
+      ],
+      "Apoptosis": [
+        "Erlotinib"
+      ],
+      "BAD": [
+        "Dasatinib",
+        "EIF4EBP1",
+        "Lapatinib",
+        "MAPK8"
+      ],
+      "BAK1": [
+        "ERK_1",
+        "Erlotinib"
+      ],
+      "BAX": [
+        "p53"
+      ],
+      "BCL2": [
+        "BID",
+        "GSK3B",
+        "RAC1"
+      ],
+      "BCLXL": [
+        "ERtranscription_1",
+        "RAS_1"
+      ],
+      "BIM": [
+        "FOXO3",
+        "Gefitinib",
+        "HER2HER3c_1",
+        "Translation"
+      ],
+      "BIMt": [
+        "ERtranscription_1"
+      ],
+      "CASP3": [
+        "MCL1",
+        "PDK1pm"
+      ],
+      "CASP8": [
+        "BAK1",
+        "CREB1"
+      ],
+      "CASP9": [
+        "IGF1Rit_1",
+        "PTEN_1",
+        "RHEB"
+      ],
+      "CREB1": [
+        "BAX",
+        "EGFRc",
+        "MDM2"
+      ],
+      "CTNNB1": [
+        "CASP8"
+      ],
+      "CYCS": [
+        "SGK1"
+      ],
+      "CycB1": [
+        "AKT",
+        "EGFRHER3c"
+      ],
+      "CycD1CDK46c_1": [
+        "AKT",
+        "Dasatinib",
+        "HER2HER2c",
+        "Neratinib",
+        "SRC"
+      ],
+      "CycD1CDK46c_2": [
+        "EGF",
+        "INS",
+        "NFKB",
+        "NICD"
+      ],
+      "CycD1_1": [
+        "NF1",
+        "Trametinib"
+      ],
+      "CycECDK2c": [
+        "RAS_1"
+      ],
+      "CycECDK2t": [
+        "AKT",
+        "SGK1"
+      ],
+      "DC": [
+        "PIM"
+      ],
+      "DVL": [
+        "CASP7"
+      ],
+      "E2F_2": [
+        "INSR"
+      ],
+      "EGFR": [
+        "STK11"
+      ],
+      "EGFRHER3c": [
+        "BIM",
+        "ERK_1",
+        "HER3it"
+      ],
+      "EGFRc": [
+        "CASP8"
+      ],
+      "EIF4EBP1": [
+        "ERK_1"
+      ],
+      "ERtranscription_1": [
+        "BCLXL",
+        "NFKB"
+      ],
+      "ERtranscription_2": [
+        "JAK1",
+        "SRC",
+        "p53"
+      ],
+      "ESR1_1": [
+        "BAD",
+        "ES",
+        "Gefitinib",
+        "RAS_2",
+        "RB_3",
+        "STAT5"
+      ],
+      "ESR1_2": [
+        "BIM",
+        "PLCg"
+      ],
+      "FADD": [
+        "DVL"
+      ],
+      "FAS": [
+        "PIM"
+      ],
+      "FOXA1": [
+        "CycD1CDK46c_1"
+      ],
+      "FOXO1": [
+        "EIF4",
+        "NEDD4L"
+      ],
+      "FOXO3": [
+        "ER",
+        "GSK3B"
+      ],
+      "FOXO3ub": [
+        "Pertuzumab"
+      ],
+      "GRB2": [
+        "HER2HER3c_1",
+        "IGF1",
+        "RB_1",
+        "Translation"
+      ],
+      "GSK3B": [
+        "JAK2",
+        "Lapatinib"
+      ],
+      "HER2HER2c": [
+        "ATF1"
+      ],
+      "HER2HER3c_1": [
+        "ESR1_1",
+        "Erlotinib",
+        "Lapatinib",
+        "MYC_1"
+      ],
+      "HER2HER3c_2": [
+        "ERK_1",
+        "PBX1",
+        "PRKAA2"
+      ],
+      "HER2_1": [
+        "BCLXL"
+      ],
+      "HER3_2": [
+        "PRAS40"
+      ],
+      "HRAS": [
+        "BIM",
+        "CYCS",
+        "JUN",
+        "NF1",
+        "S6K"
+      ],
+      "IGF1R_1": [
+        "GSK3B",
+        "JUN"
+      ],
+      "IGF1R_2": [
+        "ATF1",
+        "JAK2",
+        "MCL1t",
+        "NRG1",
+        "PTEN_1"
+      ],
+      "INSR": [
+        "Neratinib",
+        "PIM"
+      ],
+      "IRS1": [
+        "Trastuzumab"
+      ],
+      "JAK2": [
+        "AKT",
+        "TRADD"
+      ],
+      "JUN": [
+        "MYC_1"
+      ],
+      "KRT14": [
+        "BCL2",
+        "HER2HER3c_2"
+      ],
+      "LCK": [
+        "Tamoxifen"
+      ],
+      "MAPK8": [
+        "FOXO3"
+      ],
+      "MCL1": [
+        "MYOD1"
+      ],
+      "MDM2": [
+        "HRAS"
+      ],
+      "MEK_1": [
+        "ERK_2"
+      ],
+      "MOMP": [
+        "IL6R",
+        "PIM"
+      ],
+      "MYC_2": [
+        "Erlotinib",
+        "mTORC2pm"
+      ],
+      "MYCt_1": [
+        "BCLXL"
+      ],
+      "MYCt_2": [
+        "FOXO3"
+      ],
+      "MYCtargets_1": [
+        "BID"
+      ],
+      "MYCtargets_2": [
+        "Tamoxifen"
+      ],
+      "MYOD1": [
+        "RB_3"
+      ],
+      "NEDD4L": [
+        "AKTinh",
+        "ERK_1",
+        "FOXO1"
+      ],
+      "NF1": [
+        "GRB2"
+      ],
+      "NF2": [
+        "AKT"
+      ],
+      "NFKB": [
+        "CycECDK2c"
+      ],
+      "NICD": [
+        "ERtranscription_2",
+        "GSK3B"
+      ],
+      "NOTCH1": [
+        "BCL2"
+      ],
+      "PAK1": [
+        "SOS",
+        "SRC",
+        "p27it"
+      ],
+      "PAK2": [
+        "EGFRc"
+      ],
+      "PAX7": [
+        "ERK_2"
+      ],
+      "PDK1pm": [
+        "S6K"
+      ],
+      "PI3K_1": [
+        "Alpelisib",
+        "GSK3B",
+        "SRC"
+      ],
+      "PI3K_2": [
+        "ERK_1",
+        "Neratinib",
+        "p53"
+      ],
+      "PIP3_1": [
+        "EGFRc"
+      ],
+      "PIP3_2": [
+        "BAD"
+      ],
+      "PLCg": [
+        "Dasatinib",
+        "GSK3B"
+      ],
+      "PRAS40": [
+        "GRB2"
+      ],
+      "PRKAA2": [
+        "FOXO3"
+      ],
+      "PTEN_1": [
+        "Dasatinib",
+        "FOXO3"
+      ],
+      "PTEN_2": [
+        "STAT3"
+      ],
+      "Proliferation_1": [
+        "HER2HER3c_2",
+        "PIM",
+        "SRC"
+      ],
+      "Proliferation_2": [
+        "CASP9"
+      ],
+      "Proliferation_3": [
+        "Lapatinib"
+      ],
+      "RAC1": [
+        "EGFRHER3c",
+        "IGF1R_1",
+        "Trametinib",
+        "p53"
+      ],
+      "RAF1_1": [
+        "AKT",
+        "ERK_1",
+        "Everolimus",
+        "HER2HER2c"
+      ],
+      "RAF1_2": [
+        "CREB1",
+        "E2F_2",
+        "Fulvestrant",
+        "NRG1"
+      ],
+      "RAS_2": [
+        "IL6R",
+        "NICD"
+      ],
+      "RAS_3": [
+        "BIM",
+        "ERK_1",
+        "IRS1",
+        "YAP1"
+      ],
+      "RB_1": [
+        "SRC"
+      ],
+      "RB_2": [
+        "CASP3"
+      ],
+      "RPS6": [
+        "JUN"
+      ],
+      "S6K": [
+        "FAS",
+        "Lapatinib"
+      ],
+      "SRC": [
+        "p21it_1"
+      ],
+      "STAT1": [
+        "AKT",
+        "FADD"
+      ],
+      "STAT3": [
+        "CTNNB1",
+        "SRC",
+        "p21it_2"
+      ],
+      "STAT5": [
+        "NF1"
+      ],
+      "STK11": [
+        "IRS1",
+        "KMT2D"
+      ],
+      "TCF7L2": [
+        "CASP9"
+      ],
+      "TSC2": [
+        "Erlotinib",
+        "GSK3B",
+        "INSR",
+        "SOS",
+        "Translation"
+      ],
+      "mTORC1": [
+        "EGFRc",
+        "JAK2"
+      ],
+      "p21": [
+        "AXIN1"
+      ],
+      "p21t": [
+        "FOXA1",
+        "NF2",
+        "RB_2"
+      ],
+      "p27t": [
+        "FOXO3"
+      ],
+      "p53": [
+        "ERK_1",
+        "WNT1",
+        "p38"
+      ],
+      "pRB_2": [
+        "DVL",
+        "RAC1"
+      ],
+      "pRB_3": [
+        "ERK_1"
+      ]
+    },
+    "necessary": {
+      "ABL1": [
+        "PDK1pm"
+      ],
+      "AKT": [
+        "CTNNB1",
+        "ERK_1"
+      ],
+      "BCL2": [
+        "BCLXLt",
+        "SGK1"
+      ],
+      "BCLXL": [
+        "GSK3B",
+        "SGK1t"
+      ],
+      "CASP9": [
+        "MEK_1"
+      ],
+      "CDKN2A": [
+        "DC"
+      ],
+      "CEBPB": [
+        "NFKB"
+      ],
+      "CREB1": [
+        "RBt"
+      ],
+      "CycD1CDK46c_2": [
+        "CycD1CDK46c_1",
+        "pRB_2"
+      ],
+      "CycD1_2": [
+        "CycD1_1",
+        "ERK_1"
+      ],
+      "CycECDK2c": [
+        "CycECDK2t"
+      ],
+      "E2F_2": [
+        "E2F_1"
+      ],
+      "E2F_3": [
+        "E2F_2",
+        "ESR1_1"
+      ],
+      "EGFRc": [
+        "RAF1_1",
+        "mTORC2ic"
+      ],
+      "ERK_2": [
+        "AKT",
+        "ERK_1"
+      ],
+      "ERtranscription_1": [
+        "Alpelisib"
+      ],
+      "ERtranscription_2": [
+        "ERtranscription_1"
+      ],
+      "ESR1_1": [
+        "PIP3_1"
+      ],
+      "ESR1_2": [
+        "ESR1_1",
+        "TSC2"
+      ],
+      "FOXO3": [
+        "pRB_1"
+      ],
+      "GSK3B": [
+        "PIP3_1"
+      ],
+      "HER2HER2c": [
+        "CycD1_1"
+      ],
+      "HER2HER3c_1": [
+        "PI3K_1"
+      ],
+      "HER2HER3c_2": [
+        "BCL2t",
+        "HER2HER3c_1",
+        "HER2_2",
+        "RBt"
+      ],
+      "HER2_2": [
+        "HER2_1",
+        "LATS"
+      ],
+      "HER3_1": [
+        "CDK46"
+      ],
+      "HER3_2": [
+        "HER3_1"
+      ],
+      "IGF1R_1": [
+        "AKT",
+        "CDKN2A",
+        "mTORC1"
+      ],
+      "IGF1R_2": [
+        "AKT",
+        "IGF1R_1"
+      ],
+      "IGF1Rit_2": [
+        "IGF1Rit_1"
+      ],
+      "IL6": [
+        "MOMP"
+      ],
+      "IL6R": [
+        "NOTCH1"
+      ],
+      "IL8": [
+        "FASLG"
+      ],
+      "JUN": [
+        "Neratinib"
+      ],
+      "MCL1": [
+        "AKT",
+        "Fulvestrant",
+        "S63845"
+      ],
+      "MEK_2": [
+        "ABL2t",
+        "MEK_1",
+        "Venetoclax"
+      ],
+      "MYC_1": [
+        "AKT",
+        "Apoptosis",
+        "HER3_1",
+        "PIM",
+        "p21t"
+      ],
+      "MYC_2": [
+        "MYC_1"
+      ],
+      "MYCt_1": [
+        "AKT"
+      ],
+      "MYCt_2": [
+        "MYCt_1"
+      ],
+      "MYCtargets_2": [
+        "MYCtargets_1"
+      ],
+      "MYOG": [
+        "MDM2"
+      ],
+      "PI3K_1": [
+        "APC",
+        "EGF",
+        "Navitoclax",
+        "Palbociclib"
+      ],
+      "PI3K_2": [
+        "PI3K_1"
+      ],
+      "PIP3_1": [
+        "BIMt"
+      ],
+      "PIP3_2": [
+        "Navitoclax",
+        "PIP3_1"
+      ],
+      "PKCa": [
+        "SGK1"
+      ],
+      "PTEN_2": [
+        "PTEN_1"
+      ],
+      "PTENt_2": [
+        "PTENt_1"
+      ],
+      "Proliferation_1": [
+        "DLL",
+        "PTENt_1"
+      ],
+      "Proliferation_2": [
+        "AKT",
+        "Proliferation_1"
+      ],
+      "Proliferation_3": [
+        "IL6",
+        "Proliferation_2"
+      ],
+      "Proliferation_4": [
+        "HER3_1",
+        "Proliferation_3"
+      ],
+      "RAF1_1": [
+        "mTORC1",
+        "p27t"
+      ],
+      "RAF1_2": [
+        "ER",
+        "RAF1_1"
+      ],
+      "RAS_1": [
+        "AKT",
+        "EGFR",
+        "SGK1",
+        "p21"
+      ],
+      "RAS_2": [
+        "RAS_1"
+      ],
+      "RAS_3": [
+        "RAS_2"
+      ],
+      "RB_2": [
+        "RB_1"
+      ],
+      "RB_3": [
+        "RB_2"
+      ],
+      "SGK1": [
+        "MYCt_1"
+      ],
+      "TSC2": [
+        "MOMP",
+        "PDK1ic",
+        "p27"
+      ],
+      "TWIST1": [
+        "pRB_3"
+      ],
+      "Translation": [
+        "EGFR"
+      ],
+      "p21it_2": [
+        "p21it_1",
+        "p21it_2"
+      ],
+      "p27": [
+        "HER2_1"
+      ],
+      "p38": [
+        "FOXO3ub"
+      ],
+      "p53": [
+        "PIP3_1"
+      ],
+      "pRB_2": [
+        "pRB_1"
+      ],
+      "pRB_3": [
+        "pRB_2"
+      ]
+    },
+    "group": {},
+    "possible_constant": []
+  },
+  "edge_pool": [],
+  "parameters": {
+    "stop_if_max": true,
+    "starting_gen": 0,
+    "total_iter": 100,
+    "per_iter": 100,
+    "keep": 20,
+    "mix": 20,
+    "prob": {
+      "1": 0.5,
+      "11": 0.01
+    },
+    "edge_prob": 0.0,
+    "order_by": [
+      "n_extra_edges",
+      "n_eff_self_edges",
+      "n_eff_edges",
+      "n_prime_implicants"
+    ]
+  }
+}

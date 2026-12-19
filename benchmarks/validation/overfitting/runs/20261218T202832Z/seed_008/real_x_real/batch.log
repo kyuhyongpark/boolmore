@@ -1,0 +1,19 @@
+batch_dir=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_008/real_x_real
+source_config=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_008/configs/real_x_real.json
+data=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_008/real_x_real/data.csv
+base=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_008/real_x_real/base.pkl
+n_starts=1
+start[0]=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_008/real_x_real/start.pkl
+config_overrides={}
+parameter_overrides={'stop_if_max': True, 'starting_gen': 0, 'total_iter': 100, 'per_iter': 100, 'keep': 20, 'mix': 20, 'prob': {'1': 0.5, '11': 0.01}, 'edge_prob': 0.0, 'order_by': ['n_extra_edges', 'n_eff_self_edges', 'n_eff_edges', 'n_prime_implicants']}
+seeds=[8]
+core=4
+git=v0.1.2-407-g0477b32  ldoi_closure_engine='fast'  ldoi_cython=True  uni_rr_cython=True  regulate_repair_mode='remutate'
+
+[2026-12-18T23:21:49.872329+00:00] start seed=8 dir=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_008/real_x_real/seed_008
+[2026-12-18T23:27:09.252108+00:00] done  seed=8 elapsed=0:05:19.379779
+  iter 100/100 | generated 10000 | best id  9907 | gen 108 | score 365.9/556 (65.8%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 545 | n_prime_implicants 1229
+
+--- summary ---
+seed=8  elapsed=0:05:19.379779
+  iter 100/100 | generated 10000 | best id  9907 | gen 108 | score 365.9/556 (65.8%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 545 | n_prime_implicants 1229

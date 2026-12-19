@@ -1,0 +1,19 @@
+batch_dir=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_006/scramble_x_scramble
+source_config=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_006/configs/scramble_x_scramble.json
+data=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_006/scramble_x_scramble/data.csv
+base=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_006/scramble_x_scramble/base.pkl
+n_starts=1
+start[0]=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_006/scramble_x_scramble/start.pkl
+config_overrides={}
+parameter_overrides={'stop_if_max': True, 'starting_gen': 0, 'total_iter': 100, 'per_iter': 100, 'keep': 20, 'mix': 20, 'prob': {'1': 0.5, '11': 0.01}, 'edge_prob': 0.0, 'order_by': ['n_extra_edges', 'n_eff_self_edges', 'n_eff_edges', 'n_prime_implicants']}
+seeds=[6]
+core=4
+git=v0.1.2-407-g0477b32  ldoi_closure_engine='fast'  ldoi_cython=True  uni_rr_cython=True  regulate_repair_mode='remutate'
+
+[2026-12-18T22:54:53.242561+00:00] start seed=6 dir=/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_006/scramble_x_scramble/seed_006
+[2026-12-18T23:00:13.980388+00:00] done  seed=6 elapsed=0:05:20.737827
+  iter 100/100 | generated 10000 | best id  9901 | gen 118 | score 252.4/552 (45.7%) | n_extra_edges 0 | n_eff_self_edges 32 | n_eff_edges 542 | n_prime_implicants 1279
+
+--- summary ---
+seed=6  elapsed=0:05:20.737827
+  iter 100/100 | generated 10000 | best id  9901 | gen 118 | score 252.4/552 (45.7%) | n_extra_edges 0 | n_eff_self_edges 32 | n_eff_edges 542 | n_prime_implicants 1279

@@ -1,0 +1,64 @@
+{
+    "started_utc": "2026-12-18T20:28:32.787336+00:00",
+    "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+    ],
+    "core": 4,
+    "parameters": {
+        "stop_if_max": true,
+        "starting_gen": 0,
+        "total_iter": 100,
+        "per_iter": 100,
+        "keep": 20,
+        "mix": 20,
+        "prob": {
+            "1": 0.5,
+            "11": 0.01
+        },
+        "edge_prob": 0.0,
+        "order_by": [
+            "n_extra_edges",
+            "n_eff_self_edges",
+            "n_eff_edges",
+            "n_prime_implicants"
+        ]
+    },
+    "conditions": [
+        "real_x_real",
+        "real_x_scramble_data",
+        "scramble_x_real",
+        "scramble_x_scramble"
+    ],
+    "skip_ga": false,
+    "n_swaps": null,
+    "finished_utc": "2026-12-19T07:23:20.147965+00:00"
+}

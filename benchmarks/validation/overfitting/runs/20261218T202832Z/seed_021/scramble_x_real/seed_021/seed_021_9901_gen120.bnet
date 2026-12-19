@@ -1,0 +1,230 @@
+# id: 9901
+# generation: 120
+# score: 275.98 / 563.0 (49.0%)
+# satisfies_constraints: True
+# n_eff_edges: 541
+# n_eff_self_edges: 34
+# n_prime_implicants: 1205
+# n_extra_edges: 0
+# number of nodes: 212
+# number of edges: 617
+# number of effective base edges: 541
+# number of ineffective base edges: 76
+# extra edges: []
+# number of extra edges: 0
+# number of effective extra edges: 0
+# number of ineffective extra edges: 0
+# number of unadded edges: 0
+targets,	factors
+ABL1,	!Erlotinib & !Neratinib & PIP3_2 & RAS_3
+ABL2,	ABL1
+ABL2t,	ABL2t
+AKT,	EGFR & !Erlotinib & RPS6 | AKT & !AKTinh & EGFR & !Erlotinib & FOXO3 & !Lapatinib | AKT & !AKTinh & EGFR & ERK_2 & FOXO3 & !Lapatinib & RPS6 | AKT & !AKTinh & EGFR & ERK_2 & !Erlotinib & !Lapatinib
+AKTinh,	0
+APC,	STAT3
+ATF1,	AKT & !ERK_1
+AXIN1,	HER2HER3c_1 & SRC
+Alpelisib,	0
+Apoptosis,	!ABL1 & !ERK_2
+BAD,	NOTCH1 & !S6K & mTORC1 | !AKT & MYC_2 & NOTCH1 & mTORC1
+BAK1,	ER & !ERK_1 & PI3K_2 | ER & !ERK_1 & ESR1_2 | BIM & ER & !ERK_1
+BAX,	ES | BAX & !DVL & HER2HER3c_2 & JAK1 & JAK2 | BAX & CycD1CDK46c_1 & !DVL & JAK1
+BCL2,	PI3K_2 & RAS_3 | INS & !Neratinib & PI3K_2 | INS & MYC_2 & PI3K_2 | INS & !KRT14 & NICD & !Neratinib | HSP90AA1 & PI3K_2 | HSP90AA1 & !KRT14 | HSP90AA1 & INS & RAS_3 | HSP90AA1 & INS & !Neratinib | HSP90AA1 & INS & NICD | BAK1 & !Neratinib & PI3K_2 | BAK1 & MYC_2 & PI3K_2 | BAK1 & !KRT14 & RAS_3 | BAK1 & !KRT14 & MYC_2 & NICD & !Neratinib | BAK1 & INS & !Neratinib | BAK1 & HSP90AA1 & INS
+BCL2t,	BCL2t
+BCLXL,	E2F_3 & RBt & !SRC | CASP8 & RBt & !SRC & TCF7L2 | CASP8 & E2F_3 & RBt
+BCLXLt,	BCLXLt
+BID,	!ERK_2
+BIM,	BCL2t & PI3K_2 | BCL2t & EGFRHER3c & IL6R
+BIMit,	BIMit
+BIMt,	CycECDK2c
+CASP3,	YAP1 | FOXO3
+CASP7,	!MYC_1 | IGF1
+CASP8,	!Erlotinib & !MYC_2 & SRC | !Erlotinib & HER2_1 & !MYC_2
+CASP9,	!CDKN2A & !PTEN_1 & PTENt_1 & RAF1_2 | !CDKN2A & PIP3_2 & PTENt_1 & RAF1_2
+CDK46,	CDK46
+CDKN2A,	!pRB_1
+CEBPB,	BIMit
+CREB1,	JUN & SGK1t | ERK_1 & SGK1t | !Dasatinib & SGK1t
+CTNNB1,	CycD1CDK46c_1 & !MDM2
+CYCS,	INS
+CycB1,	PIM | !Neratinib | ERK_1
+CycD1CDK46c_1,	HER2_2 & HRAS & MYCit & STAT3 | HER2_2 & HER3_2 & MYCit & STAT3 | !GSK3B & HRAS & STAT3 | !GSK3B & HER3_2 & STAT3 | FOXO3 & HRAS & STAT3 | FOXO3 & HER2_2 & MYCit & STAT3 | FOXO3 & HER2_2 & HER3_2 & MYCit | FOXO3 & !GSK3B & HER3_2 | FOXO3 & !GSK3B & HER2_2 & STAT3 | ESR1_1 & HRAS & STAT3 | ESR1_1 & HER3_2 & MYCit & STAT3 | ESR1_1 & HER2_2 & MYCit & STAT3 | ESR1_1 & !GSK3B & HER2_2 & STAT3 | ESR1_1 & FOXO3 & HER3_2 & MYCit | ERK_2 & FOXO3 & !GSK3B & STAT3 | ERK_2 & ESR1_1 & MYCit & STAT3 | ERK_2 & ESR1_1 & !GSK3B & STAT3 | ERK_2 & ESR1_1 & FOXO3 & HER3_2 & HRAS
+CycD1CDK46c_2,	CycD1CDK46c_1 & ESR1_1 & PI3K_2 & RHEB | CycD1CDK46c_1 & ESR1_1 & PI3K_2 & PIP3_2 | CycD1CDK46c_1 & CycECDK2c & PI3K_2 & RHEB & p21it_1 | CycD1CDK46c_1 & CycECDK2c & PI3K_2 & PIP3_2 & RHEB | CycD1CDK46c_1 & CycECDK2c & !NF1 & RHEB | CycD1CDK46c_1 & CycECDK2c & ESR1_1 & PIP3_2 & RHEB
+CycD1_1,	BCLXLt & MYC_1 & Translation | BCLXLt & ERK_2 & Translation | BCLXLt & CREB1 & PRKACA | BCLXLt & CREB1 & ERK_2
+CycD1_2,	CycD1_1 & !PIM & !S63845 & p53 | CycD1_1 & !Lapatinib & !S63845 | CycD1_1 & FOXA1 & !PIM & !S63845
+CycECDK2c,	LCK | CYCS & !Ipatasertib
+CycECDK2t,	PIP3_1
+DC,	!ERK_1
+DLL,	DLL
+DVL,	ESR1_2
+Dasatinib,	0
+E2F_1,	!AKT
+E2F_2,	E2F_1 & pRB_3
+E2F_3,	BAX & E2F_2
+EGF,	EGF
+EGFR,	AKT
+EGFRHER3c,	PDK1ic & PRKAA2 & PTEN_1 & !SRC & !Trastuzumab | !Gefitinib & PDK1ic & PRKAA2 & !SRC & !Trastuzumab | ERtranscription_1 & PDK1ic & PRKAA2 & !SRC & !Trastuzumab | BID & PDK1ic & PRKAA2 & !Trastuzumab | BID & ERtranscription_1 & !Gefitinib & PRKAA2 & !SRC & !Trastuzumab
+EGFRc,	GRB2 & HER3_2 & MYCt_2 & MYCtargets_2 & SRC | E2F_1 & HER3_2 & MYCt_2 & MYOD1 & SRC | CASP3 & GRB2 & MYCtargets_2 & SRC | CASP3 & GRB2 & MYCt_2 & SRC | CASP3 & GRB2 & HER3_2 & SRC | CASP3 & GRB2 & HER3_2 & MYCt_2 & MYCtargets_2 & MYOD1 | CASP3 & E2F_1 & MYCt_2 & SRC
+EIF4,	!BCLXL
+EIF4EBP1,	!NF2
+ER,	ER
+ERK_1,	ERtranscription_2 | AXIN1
+ERK_2,	ERK_1 & ESR1_1
+ERtranscription_1,	PI3K_1 & !STAT1 | PI3K_1 & !RB_3
+ERtranscription_2,	!AKT & ERtranscription_1 & !Everolimus & MYCtargets_2 & NFKB & p21t
+ES,	ES
+ESR1_1,	!Apoptosis & BID & !LATS & SGK1 & Translation | !Apoptosis & BID & FOXO3 & !LATS & Translation | !Apoptosis & BID & FOXO3 & !LATS & SGK1 | !Apoptosis & BID & FOXA1it & !LATS & SGK1 | !Apoptosis & BID & FOXA1it & FOXO3 & !LATS | !Apoptosis & BID & !EIF4EBP1 & !LATS & SGK1
+ESR1_2,	!Alpelisib & ESR1_1 & HER3_1 & PIP3_1 & !SGK1 & !Tamoxifen | !Alpelisib & ESR1_1 & HER3_1 & PI3K_1 & !SGK1 & !Tamoxifen | !Alpelisib & ESR1_1 & HER3_1 & PI3K_1 & PIP3_1 & !SGK1 | !Alpelisib & ESR1_1 & !Erlotinib & HER3_1 & !SGK1 & !Tamoxifen | !Alpelisib & ESR1_1 & !Erlotinib & HER3_1 & PI3K_1 & !SGK1 | !Alpelisib & CASP9 & ESR1_1 & HER3_1 & !SGK1 & !Tamoxifen
+Erlotinib,	0
+Everolimus,	0
+FADD,	!ERK_2 & MYC_1
+FAS,	CDK46 & MOMP
+FASLG,	FASLG
+FOXA1,	CTNNB1 & !ERK_1
+FOXA1it,	FOXA1it
+FOXO1,	SRC | AKT
+FOXO3,	!GSK3B & RAS_1 | CASP8 & !GSK3B | !AKT & CASP8
+FOXO3ub,	!MCL1
+FZD,	p53 | JAK2
+Fulvestrant,	0
+GATA3,	FOXO3
+GRB2,	MYCit & PTENt_2 | HER2HER2c & PTENt_2 | ESR1_2 & PTENt_2 | ERK_1 & MYCit | EGFRc & PTENt_2 | EGFRc & ESR1_2 & HER2HER2c & JAK2 & MYCit
+GRB7,	NEDD4L
+GSK3B,	JUN
+Gefitinib,	0
+HER2HER2c,	NRG1 & !Navitoclax & !PIM
+HER2HER3c_1,	CycD1_1 & MYC_2 & !PRAS40 & !p53 | CycD1_1 & MYC_2 & !PRAS40 & !RB_2 & !SRC | CASP7 & CycD1_1 & MYC_2 & !RB_2 & !p53 | CASP7 & CycD1_1 & MYC_2 & PIP3_2 & !PRAS40 & !SRC
+HER2HER3c_2,	EGFRHER3c & HER2HER3c_1 & HER2_1 & SRC | EGFRHER3c & HER2HER3c_1 & HER2_1 & PIP3_1 & !PRKACA | EGFRHER3c & HER2HER3c_1 & HER2_1 & NFKB & PIP3_1 | EGFRHER3c & HER2HER3c_1 & HER2_1 & IL6R & !PRKACA | EGFRHER3c & HER2HER3c_1 & HER2_1 & IL6R & NFKB | !Dasatinib & EGFRHER3c & HER2HER3c_1 & HER2_1 & !PRKACA | !Dasatinib & EGFRHER3c & HER2HER3c_1 & HER2_1 & NFKB
+HER2_1,	ESR1_2
+HER2_2,	HER2_1 & NF2
+HER3_1,	CycECDK2t & DLL
+HER3_2,	CREB1 & !ERK_1 & HER3_1
+HER3it,	HER3it
+HES1,	AKT
+HEY1,	HER2_2
+HRAS,	PAK2 & RB_2 & S6K | EIF4 & PAK2 & S6K | EIF4 & IRS1 & RB_2 & S6K
+HSP90AA1,	HER2_1 & PIP3_1
+IGF1,	IGF1
+IGF1R_1,	SRC & !Tamoxifen | !Gefitinib & !Tamoxifen | DVL & SRC | DVL & MYCt_2 | CycD1_2 & SRC | CycD1_2 & !Gefitinib
+IGF1R_2,	!Erlotinib & IGF1R_1 & !NF1 | ERtranscription_1 & ESR1_2 & !Erlotinib & IGF1R_1 | ERK_2 & ESR1_2 & !Erlotinib & IGF1R_1 | ERK_2 & ERtranscription_1 & IGF1R_1 & !NF1 | ERK_2 & ERtranscription_1 & ESR1_2 & IGF1R_1 | ERK_1 & ERtranscription_1 & IGF1R_1 & !NF1 | E2F_2 & ERtranscription_1 & !Erlotinib & IGF1R_1 | E2F_2 & ERK_2 & !Erlotinib & IGF1R_1 | E2F_2 & ERK_2 & ESR1_2 & IGF1R_1 & !NF1 | E2F_2 & ERK_2 & ERtranscription_1 & IGF1R_1 | E2F_2 & ERK_1 & ESR1_2 & IGF1R_1 & !NF1 | E2F_2 & ERK_1 & ERtranscription_1 & IGF1R_1 | CycB1 & ESR1_2 & IGF1R_1 & !NF1 | CycB1 & ERtranscription_1 & IGF1R_1 & !NF1 | CycB1 & ERtranscription_1 & !Erlotinib & IGF1R_1 | CycB1 & ERK_2 & !Erlotinib & IGF1R_1 | CycB1 & ERK_1 & IGF1R_1 & !NF1 | CycB1 & ERK_1 & ERtranscription_1 & ESR1_2 & IGF1R_1 | CycB1 & E2F_2 & IGF1R_1 & !NF1 | CycB1 & E2F_2 & ERtranscription_1 & ESR1_2 & IGF1R_1
+IGF1Rit_1,	IGF1Rit_1
+IGF1Rit_2,	IGF1Rit_1
+IL1B,	!Trametinib
+IL6,	!GSK3B
+IL6R,	ERK_2
+IL8,	!Venetoclax
+INS,	INS
+INSR,	!NF1
+IRS1,	HER3_2 & !SGK1
+Ipatasertib,	0
+JAK1,	EIF4
+JAK2,	FOXO3 & !mTORC1
+JUN,	!AKT & FOXO1 & RAF1_1
+KMT2D,	MYCtargets_1
+KRT14,	PIM & SOS
+LATS,	EGFR
+LCK,	!BIM & LCK
+Lapatinib,	0
+MAPK8,	E2F_2
+MCL1,	CDK46 & !ERK_2 & PIM & RBt | CDK46 & ERK_1 & PIM & RBt
+MCL1t,	MCL1t
+MDM2,	!BCL2
+MEK_1,	RB_3 | PTEN_2 | PDK1pm
+MEK_2,	!Fulvestrant & MEK_1 & RPS6
+MOMP,	BIMt
+MYC_1,	EGF & !MCL1 & PIP3_1 | EGF & MAPK8 & PIP3_1 | EGF & INSR & !MCL1 | EGF & INSR & MAPK8 | EGF & IGF1R_2 | EGF & !GSK3B & PIP3_1 | EGF & !GSK3B & INSR
+MYC_2,	HER3_2 & MYC_1 & NICD & p53 | HER3_2 & !HES1 & MYC_1 & p53 | HER3_2 & !HES1 & MYC_1 & NICD | GRB2 & !HES1 & MYC_1 & p53 | GRB2 & HER3_2 & MYC_1 & NICD | EGFRc & HER3_2 & !HES1 & MYC_1 | BIM & HER3_2 & MYC_1 & NICD | BIM & HER3_2 & !HES1 & MYC_1 | BIM & GRB2 & !HES1 & MYC_1 | BIM & EGFRc & MYC_1 & p53
+MYCit,	MYCit
+MYCt_1,	RAS_2 & !TWIST1 | PBX1 & !TWIST1 | EGFR & !TWIST1 & p53 | EGFR & ERK_1 & !TWIST1
+MYCt_2,	!Dasatinib & !ERK_1 & MYC_2 & MYCt_1 & WNT1 & !pRB_2 | CASP9 & MYCt_1 & WNT1 & !pRB_2 | CASP9 & !Dasatinib & !ERK_1 & MYC_2 & MYCt_1 & !pRB_2
+MYCtargets_1,	!GSK3B & RAS_1 | !ERK_1 & !GSK3B
+MYCtargets_2,	MYCtargets_1 & RAS_2 | CycD1CDK46c_2 & MYCtargets_1 & SOS
+MYOD1,	MEK_1 & PIP3_1 & p53
+MYOG,	Translation
+NEDD4L,	!PTEN_2 & !S6K
+NF1,	ERtranscription_2
+NF2,	EGF
+NFKB,	!Lapatinib & !PIM & !p21 | GSK3B & !Lapatinib & !p21
+NICD,	!PTEN_2
+NOS3,	PI3K_1 & YAP1
+NOTCH1,	CTNNB1 & !MYC_1 & PIP3_2
+NRG1,	NRG1
+Navitoclax,	0
+Neratinib,	0
+PAK1,	PDK1pm & mTORC2pm | NFKB & mTORC2pm | NFKB & PDK1pm
+PAK2,	!FOXO3ub & HER3it
+PAX7,	GRB2
+PBX1,	PBX1
+PDK1ic,	PDK1ic
+PDK1pm,	MYC_1
+PI3K_1,	!AKT & IL6 & PIP3_1 & !RB_1 & !SGK1 & !Trametinib | !AKT & IL6 & !PIM & PIP3_1 & !PTEN_2 & !RB_1 & !SGK1 | !AKT & FOXO3 & IL6 & PIP3_1 & !RB_1 & !SGK1 | !AKT & FOXO3 & IL6 & PIP3_1 & !PRKACA & !SGK1 & !Trametinib | !AKT & !BCLXL & IL6 & PIP3_1 & !PTEN_2 & !RB_1 & !SGK1 | !AKT & !BCLXL & IL6 & PIP3_1 & !PRKACA & !SGK1 & !Trametinib
+PI3K_2,	PDK1ic & PI3K_1 & PLCg & !RB_2 & S6K | CASP8 & !Lapatinib & PDK1ic & PI3K_1 & PLCg
+PIM,	ERK_1
+PIP3_1,	EGFR & ERtranscription_1 & IGF1Rit_1 | E2F_2 & EGFR & ERtranscription_1
+PIP3_2,	KMT2D & PIP3_1 & pRB_2 & !pRB_3
+PKCa,	STAT5
+PLCg,	ERK_1 & SRC
+PPARG,	ERtranscription_1 & RAS_3
+PRAS40,	HER2_2 & HRAS & PRAS40
+PRKAA2,	EGFRc & !GSK3B
+PRKACA,	!GSK3B | FOXO3
+PTEN_1,	MYCt_1 & MYCtargets_1 | JUN & MYCt_1
+PTEN_2,	!MYC_2 & PTEN_1 | FADD & PTEN_1
+PTENt_1,	PTENt_1
+PTENt_2,	PTENt_1
+Palbociclib,	0
+Pertuzumab,	0
+Proliferation_1,	!Lapatinib & STK11 | HER2HER3c_2 & !Lapatinib | ESR1_1
+Proliferation_2,	FOXO3 & Proliferation_1
+Proliferation_3,	!GATA3 & !Pertuzumab & Proliferation_2 | !GATA3 & GSK3B & Proliferation_2
+Proliferation_4,	Proliferation_3 & TRADD | Proliferation_3 & RAC1
+RAC1,	APC & PIP3_2 & !PTEN_1 | APC & IRS1 & PIP3_2
+RAF1_1,	!AKT & ATF1 & !CDKN2A & !ERK_2 & !NF1 & PI3K_2 & p38 | !AKT & ATF1 & !CDKN2A & !ERK_2 & FOXO3
+RAF1_2,	IGF1R_1 & PI3K_1 & RAF1_1 | ESR1_1 & RAC1 & RAF1_1 | ESR1_1 & IGF1R_1 & MCL1t & RAF1_1 | ERK_1 & RAC1 & RAF1_1 | ERK_1 & MCL1t & PI3K_1 & RAF1_1 & !RB_3 | ERK_1 & IGF1R_1 & MCL1t & RAF1_1 | ERK_1 & ESR1_1 & IGF1R_1 & RAF1_1 & !RB_3 | EGFRc & IGF1R_1 & RAF1_1 & !RB_3 | EGFRc & IGF1R_1 & MCL1t & RAF1_1 | EGFRc & ESR1_1 & MCL1t & PI3K_1 & RAF1_1 & !RB_3 | EGFRc & ERK_1 & PI3K_1 & RAF1_1 | EGFRc & ERK_1 & ESR1_1 & IGF1R_1 & RAF1_1
+RAS_1,	GSK3B & MDM2 & PDK1pm & p21it_2 | FZD & GSK3B & PDK1pm & p21it_2
+RAS_2,	ES & PIP3_2 & RAS_1 & Translation | !ERK_2 & ES & RAS_1 & RB_1 | ATF1 & !ERK_2 & ES & PIP3_2 & RAS_1
+RAS_3,	!ERK_1 & !Navitoclax & RAS_2 & SRC | !ERK_1 & INSR & !Navitoclax & RAS_2 | !ERK_1 & FOXO3 & !Navitoclax & RAS_2 | AKT & FOXO3 & !Navitoclax & RAS_2 | AKT & !ERK_1 & !Navitoclax & RAS_2
+RB_1,	AKT
+RB_2,	RB_1
+RB_3,	FAS & RB_2
+RBt,	RBt
+RELA,	PIP3_2
+RHEB,	!MYOG
+RPS6,	PI3K_2
+S63845,	0
+S6K,	!BIM
+SGK1,	!PTEN_1 & !Palbociclib
+SGK1t,	SGK1t
+SOS,	!Fulvestrant
+SRC,	E2F_3 & JUN | !BCL2 & JUN
+STAT1,	p27t
+STAT3,	!AKT & NRG1 & TCF7L2 | !AKT & HER3_1
+STAT5,	HER2HER2c
+STK11,	!AKT & Translation
+TCF7L2,	!RB_1 | INS
+TEAD,	HER2HER3c_1
+TRADD,	!BAD
+TSC2,	HER2_1 & !MEK_2 & MOMP & NOTCH1 & mTORC2ic & p53 | HER2_1 & !MEK_2 & MOMP & !NF1 & mTORC2ic & p53 | EIF4 & MOMP & NOTCH1 & mTORC2ic & p53 | EIF4 & HER2_1 & !MEK_2 & MOMP & mTORC2ic & p53 | !Dasatinib & HER2_1 & !MEK_2 & MOMP & mTORC2ic & p53 | !Dasatinib & EIF4 & MOMP & mTORC2ic & p53 | CEBPB & MOMP & !NF1 & NOTCH1 & mTORC2ic & p53 | CEBPB & !MEK_2 & MOMP & NOTCH1 & mTORC2ic & p53 | CEBPB & HER2_1 & !MEK_2 & MOMP & mTORC2ic & p53 | CEBPB & EIF4 & HER2_1 & MOMP & mTORC2ic & p53 | CEBPB & !Dasatinib & MOMP & !NF1 & mTORC2ic & p53 | CEBPB & !Dasatinib & !MEK_2 & MOMP & mTORC2ic & p53 | !BCLXL & !MEK_2 & MOMP & NOTCH1 & mTORC2ic & p53 | !BCLXL & HER2_1 & MOMP & !NF1 & mTORC2ic & p53 | !BCLXL & !Dasatinib & !MEK_2 & MOMP & mTORC2ic & p53 | !BCLXL & CEBPB & EIF4 & !MEK_2 & MOMP & mTORC2ic & p53 | !BCLXL & CEBPB & !Dasatinib & MOMP & mTORC2ic & p53
+TWIST1,	ABL2t & E2F_3 & !TSC2
+Tamoxifen,	0
+Trametinib,	0
+Translation,	!PTEN_1
+Trastuzumab,	0
+Venetoclax,	0
+WNT1,	WNT1
+YAP1,	RPS6
+mTORC1,	!AKT & HER3_1
+mTORC2ic,	mTORC2ic
+mTORC2pm,	!BAD
+p21,	!DC
+p21it_1,	p21it_1
+p21it_2,	p21it_1 & p21it_2
+p21t,	!Neratinib & !p27
+p27,	E2F_1 & !ERK_2 & ERtranscription_2
+p27it,	p27it
+p27t,	!HEY1 | EGFRHER3c
+p38,	!AKT & p38
+p53,	!GSK3B & HER2_2 & p27it | !GSK3B & HER2_2 & !PTEN_1 & !SGK1 | FOXO3 & HER2_2 & !SGK1 & p27it & p53 | FOXO3 & HER2_2 & !PTEN_1 & !SGK1
+pRB_1,	FASLG & PIP3_2 & !PRKACA
+pRB_2,	ER & SRC & pRB_1 | ER & ERK_2 & pRB_1
+pRB_3,	!Alpelisib & pRB_2

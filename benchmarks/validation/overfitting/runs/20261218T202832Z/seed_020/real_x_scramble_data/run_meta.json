@@ -1,0 +1,56 @@
+{
+  "config_overrides": {},
+  "core": 4,
+  "environment": {
+    "MKL_NUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "cwd": "/home/troonmel/Boolmore",
+    "hostname": "KHP-CHEONGJU",
+    "ldoi_closure_engine": "fast",
+    "ldoi_cython": true,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.6 (main, Jun 13 2026, 06:27:05) [GCC 13.3.0]",
+    "python_executable": "/home/troonmel/Boolmore/.venv314/bin/python",
+    "regulate_repair_mode": "remutate",
+    "uni_rr_cython": true,
+    "uni_rr_cython_min_k": 1
+  },
+  "finished_utc": "2026-12-19T03:54:02.216493+00:00",
+  "git": {
+    "branch": "case_study/breast_cancer",
+    "commit": "0477b322328630cd5d4944db2125aa35b4859858",
+    "commit_short": "0477b32",
+    "describe": "v0.1.2-407-g0477b32",
+    "dirty": true,
+    "dirty_paths": [
+      "?? benchmarks/validation/overfitting/runs/20261218T202832Z/"
+    ]
+  },
+  "parameter_overrides": {
+    "edge_prob": 0.0,
+    "keep": 20,
+    "mix": 20,
+    "order_by": [
+      "n_extra_edges",
+      "n_eff_self_edges",
+      "n_eff_edges",
+      "n_prime_implicants"
+    ],
+    "per_iter": 100,
+    "prob": {
+      "1": 0.5,
+      "11": 0.01
+    },
+    "starting_gen": 0,
+    "stop_if_max": true,
+    "total_iter": 100
+  },
+  "schema_version": 1,
+  "seeds": [
+    20
+  ],
+  "source_config": "/home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_020/configs/real_x_scramble_data.json",
+  "started_utc": "2026-12-19T03:48:36.130170+00:00"
+}

@@ -1,0 +1,1399 @@
+RUN_TYPE='NAV'
+DATA: /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/data.csv
+BASE: /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/base.pkl
+N_STARTS=1
+START[0]: /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/start.pkl
+HIERARCHY=True
+NAV_METHOD='ldoi'
+LDOI_PRUNE=True
+DEFAULT_SOURCES={}
+GENERATE_DEFAULTS=False
+CONSTRAINTS={'fixed': [], 'regulate': {'ABL1': ['BCL2', 'CycECDK2c', 'MYOD1'], 'ABL2': ['AKT', 'AXIN1'], 'AKT': ['CREB1', 'NF1', 'Translation'], 'APC': ['ESR1_1'], 'ATF1': ['ERK_1'], 'BAD': ['p27it'], 'BAK1': ['BCLXL', 'HER2HER2c', 'HER2HER3c_1', 'MCL1t'], 'BAX': ['Neratinib'], 'BCL2': ['AKT', 'ER', 'ERK_1', 'GSK3B', 'PLCg'], 'BCLXL': ['EGFRHER3c', 'INSR', 'JAK2', 'SRC'], 'BID': ['AKT'], 'BIM': ['HER2HER2c', 'RHEB', 'p53'], 'BIMt': ['FOXO3', 'PDK1ic', 'SRC'], 'CASP3': ['ERK_1'], 'CASP7': ['CASP3', 'p53'], 'CASP8': ['Alpelisib', 'HER2HER3c_2', 'KMT2D'], 'CASP9': ['ERK_1'], 'CDKN2A': ['PTEN_1'], 'CREB1': ['NICD'], 'CTNNB1': ['NRG1'], 'CYCS': ['GRB2'], 'CycB1': ['Dasatinib'], 'CycD1CDK46c_1': ['BCL2', 'Lapatinib', 'Trametinib', 'WNT1', 'p53'], 'CycD1CDK46c_2': ['MAPK8', 'NFKB', 'SGK1'], 'CycD1_1': ['Erlotinib', 'HRAS', 'NEDD4L', 'NRG1', 'STAT5'], 'CycD1_2': ['BCLXL', 'CYCS', 'Pertuzumab'], 'CycECDK2c': ['Lapatinib'], 'CycECDK2t': ['JUN'], 'DC': ['BIM'], 'E2F_2': ['AKT'], 'EGFRHER3c': ['CycD1CDK46c_1'], 'EGFRc': ['FOXO1', 'HER3it', 'S6K'], 'ERK_1': ['GSK3B'], 'ERtranscription_1': ['EGFRc', 'FZD', 'NICD'], 'ERtranscription_2': ['PTEN_1'], 'ESR1_1': ['BAD', 'ERK_1', 'Erlotinib', 'JAK2'], 'ESR1_2': ['CASP9', 'FOXO3', 'RAS_1', 'p53'], 'FOXA1': ['IRS1', 'RB_2'], 'FOXO1': ['HER2HER3c_1', 'Neratinib'], 'FOXO3': ['JAK2'], 'FOXO3ub': ['PIM'], 'FZD': ['PBX1', 'SRC'], 'GRB2': ['BIM', 'CREB1'], 'HER2HER2c': ['IGF1R_1', 'SOS'], 'HER2HER3c_1': ['ERtranscription_1', 'Erlotinib', 'FOXO3'], 'HER2HER3c_2': ['IGF1Rit_1', 'INSR', 'SOS', 'SRC', 'Trastuzumab'], 'HER2_1': ['mTORC2pm'], 'HER3_1': ['SRC'], 'HER3_2': ['CASP8', 'GSK3B'], 'HEY1': ['Dasatinib'], 'HRAS': ['DVL'], 'IGF1R_1': ['IL6R', 'SRC'], 'IGF1R_2': ['JUN', 'RAS_2'], 'IL6': ['IGF1'], 'INSR': ['ERK_1'], 'IRS1': ['BCLXL'], 'JAK2': ['ERK_2', 'GSK3B'], 'JUN': ['ERK_2', 'GSK3B'], 'KRT14': ['PRAS40'], 'LCK': ['EIF4'], 'MCL1': ['ATF1', 'BIM', 'ERK_1', 'PIM'], 'MEK_1': ['GSK3B', 'RAS_1'], 'MEK_2': ['Dasatinib', 'PIM'], 'MOMP': ['BID'], 'MYC_1': ['CASP7', 'Gefitinib', 'Lapatinib'], 'MYC_2': ['CASP9', 'ERtranscription_1', 'NF1', 'RB_1'], 'MYCt_1': ['Dasatinib', 'Trametinib'], 'MYCt_2': ['BIM', 'GSK3B', 'RB_3'], 'MYCtargets_1': ['AKT'], 'MYCtargets_2': ['Fulvestrant', 'p53'], 'MYOD1': ['ERK_1'], 'MYOG': ['BAK1', 'DVL'], 'NEDD4L': ['ERtranscription_2'], 'NFKB': ['INS', 'MYC_1'], 'NICD': ['Lapatinib'], 'NOS3': ['ERK_1'], 'PAK2': ['CASP8', 'MYC_1'], 'PAX7': ['PRKAA2'], 'PDK1pm': ['Lapatinib'], 'PI3K_1': ['ATF1', 'CASP8', 'STAT3', 'STK11'], 'PI3K_2': ['E2F_2'], 'PIM': ['p38'], 'PIP3_1': ['EGFRHER3c', 'JUN'], 'PIP3_2': ['BAD'], 'PLCg': ['PDK1pm'], 'PRKAA2': ['EGFRc', 'HER2HER3c_2'], 'PRKACA': ['EIF4EBP1', 'MYC_1'], 'Proliferation_1': ['RB_3'], 'Proliferation_2': ['FOXO3'], 'Proliferation_3': ['CTNNB1', 'JAK1'], 'RAC1': ['BAX', 'FADD', 'FOXO3'], 'RAF1_1': ['EGF', 'Gefitinib', 'Tamoxifen', 'p21it_2'], 'RAS_1': ['BID'], 'RAS_2': ['MDM2', 'Neratinib', 'SRC'], 'RAS_3': ['RAC1'], 'RB_2': ['AKT'], 'RPS6': ['MCL1'], 'SGK1': ['ERK_1', 'Erlotinib'], 'SRC': ['EGFRc', 'FOXA1'], 'STAT1': ['NF2'], 'STAT3': ['EGFRc', 'RAC1'], 'STAT5': ['NF1'], 'STK11': ['Erlotinib'], 'TCF7L2': ['TRADD'], 'TEAD': ['Translation'], 'TSC2': ['Translation'], 'TWIST1': ['Tamoxifen'], 'Translation': ['p21it_1'], 'mTORC1': ['FAS', 'PIM'], 'mTORC2pm': ['ES'], 'p21t': ['AKT', 'AKTinh', 'IRS1', 'SGK1'], 'p27': ['FOXO3', 'PIM'], 'p27t': ['IL6R'], 'p53': ['Ipatasertib', 'NFKB', 'YAP1'], 'pRB_1': ['GRB2'], 'pRB_3': ['Everolimus', 'S6K']}, 'necessary': {'ABL1': ['ESR1_1'], 'AKT': ['mTORC1'], 'ATF1': ['SGK1t'], 'AXIN1': ['AKT'], 'Apoptosis': ['HER3_1'], 'BAD': ['AKT', 'pRB_3'], 'BCLXL': ['PDK1pm'], 'BIM': ['EGFR'], 'CycB1': ['IL6'], 'CycD1CDK46c_2': ['CycD1CDK46c_1', 'MOMP'], 'CycD1_1': ['ERK_1'], 'CycD1_2': ['CycD1_1'], 'DC': ['TSC2'], 'DVL': ['LATS'], 'E2F_2': ['E2F_1'], 'E2F_3': ['E2F_2'], 'EGFRHER3c': ['S63845'], 'EGFRc': ['ERK_1'], 'ERK_2': ['ERK_1', 'PIP3_1'], 'ERtranscription_2': ['ERtranscription_1', 'NFKB'], 'ESR1_2': ['ESR1_1'], 'GATA3': ['CTNNB1'], 'GSK3B': ['MEK_1'], 'HER2HER2c': ['Navitoclax'], 'HER2HER3c_2': ['HER2HER3c_1', 'HER2_2'], 'HER2_2': ['HER2_1'], 'HER3_1': ['EGFR', 'Fulvestrant'], 'HER3_2': ['HER3_1', 'Neratinib'], 'HRAS': ['Alpelisib', 'FASLG', 'SGK1', 'p21'], 'HSP90AA1': ['APC', 'Palbociclib'], 'IGF1R_1': ['MOMP'], 'IGF1R_2': ['IGF1R_1', 'MDM2', 'PI3K_1', 'pRB_2'], 'IGF1Rit_2': ['IGF1Rit_1'], 'IL8': ['DC'], 'LATS': ['PDK1ic'], 'MDM2': ['SGK1'], 'MEK_2': ['MEK_1'], 'MYC_1': ['ER'], 'MYC_2': ['AKT', 'CycECDK2t', 'MYC_1'], 'MYCt_1': ['BCL2t', 'Navitoclax'], 'MYCt_2': ['CycD1_1', 'MYCt_1'], 'MYCtargets_2': ['MYCtargets_1'], 'NF1': ['HER3_1'], 'PI3K_1': ['AKT', 'MYCt_1', 'mTORC2ic'], 'PI3K_2': ['PI3K_1', 'RBt'], 'PIP3_1': ['NOTCH1'], 'PIP3_2': ['BIMt', 'PIP3_1', 'mTORC1'], 'PPARG': ['ABL2t'], 'PRAS40': ['EGF'], 'PTEN_1': ['AKT', 'RBt', 'Venetoclax'], 'PTEN_2': ['PTEN_1'], 'PTENt_2': ['PTENt_1'], 'Proliferation_1': ['AKT'], 'Proliferation_2': ['Proliferation_1'], 'Proliferation_3': ['Proliferation_2'], 'Proliferation_4': ['PIP3_1', 'Proliferation_3'], 'RAF1_1': ['AKT', 'GSK3B'], 'RAF1_2': ['CDK46', 'PTENt_1', 'RAF1_1'], 'RAS_1': ['PIM'], 'RAS_2': ['RAS_1'], 'RAS_3': ['CDKN2A', 'DLL', 'RAS_2'], 'RB_2': ['RB_1'], 'RB_3': ['RB_2', 'p21t'], 'S6K': ['HER2_1'], 'SOS': ['PIP3_1'], 'STAT5': ['SGK1'], 'TCF7L2': ['RAF1_1'], 'TSC2': ['AKT', 'Apoptosis', 'BCLXLt', 'p27', 'pRB_1'], 'p21it_2': ['p21it_1', 'p21it_2'], 'pRB_1': ['p27t'], 'pRB_2': ['FOXO3ub', 'pRB_1'], 'pRB_3': ['pRB_2']}, 'group': {}, 'possible_constant': []}
+EDGE_POOL=[]
+
+seed: 28
+stop if max: True
+starting gen: 0
+total iterations: 100
+per iteration: 100
+keep: 20
+mix: 20
+prob: {1: 0.5, 11: 0.01}
+edge prob: 0.0
+order by: ['n_extra_edges', 'n_eff_self_edges', 'n_eff_edges', 'n_prime_implicants']
+multi_objective: False
+core=4
+
+Loading base model from /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/base.pkl
+Base model loaded.
+Loading experimental data from /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/data.csv
+Experimental data loaded.
+experiments: 726
+total weight: 560.0
+distinct interventions: 209
+outcomes: {'1.0': 80, '0.0': 45, '0.1': 1, '0.25': 3, '0.5': 2, '0.75': 1, '0.8': 2, '0.6': 1, '0.02': 2, '0.04': 2, '0.32': 1, '0.06': 1, '0.28': 1}
+comparative outcomes: 584
+
+
+BASE: /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/base.pkl
+# id: -1
+# generation: 0
+# score: 141.06 / 560.0 (25.2%)
+# satisfies_constraints: True
+# n_eff_edges: 617
+# n_eff_self_edges: 39
+# n_prime_implicants: 617
+# n_extra_edges: 0
+# number of nodes: 212
+# number of edges: 617
+# number of effective base edges: 617
+# number of ineffective base edges: 0
+# extra edges: []
+# number of extra edges: 0
+# number of effective extra edges: 0
+# number of ineffective extra edges: 0
+# number of unadded edges: 0
+targets,	factors
+ABL1,	!BCL2 & CycECDK2c & ESR1_1 & MYOD1 & !SRC
+ABL2,	AKT & AXIN1
+ABL2t,	ABL2t
+AKT,	AKT & CREB1 & HER3_1 & !MYC_2 & !NF1 & PIP3_2 & Translation & mTORC1
+AKTinh,	0
+APC,	ESR1_1
+ATF1,	ERK_1 & SGK1t
+AXIN1,	!AKT & ERK_1
+Alpelisib,	0
+Apoptosis,	ESR1_2 & HER3_1 & !NF2
+BAD,	!AKT & ESR1_2 & HER3_2 & p27it & !pRB_3
+BAK1,	!BCLXL & CREB1 & HER2HER2c & HER2HER3c_1 & MCL1t
+BAX,	BAX & CycD1CDK46c_2 & !ERK_1 & !ERK_2 & MYCtargets_1 & !Neratinib & !PRKACA
+BCL2,	AKT & ER & !ERK_1 & ESR1_1 & ESR1_2 & !GSK3B & HER2_2 & PLCg & SRC
+BCL2t,	BCL2t
+BCLXL,	EGFRHER3c & INSR & JAK2 & PDK1pm & SRC
+BCLXLt,	BCLXLt
+BID,	AKT
+BIM,	EGFR & HER2HER2c & RHEB & p53
+BIMit,	BIMit
+BIMt,	FOXO3 & PDK1ic & SRC
+CASP3,	CDK46 & ERK_1
+CASP7,	CASP3 & p53
+CASP8,	!Alpelisib & HER2HER3c_2 & HER3_2 & KMT2D
+CASP9,	ERK_1 & !MYOG & PI3K_1 & PI3K_2 & RAS_2 & SRC
+CDK46,	CDK46
+CDKN2A,	PI3K_1 & PTEN_1
+CEBPB,	E2F_3 & TCF7L2
+CREB1,	CTNNB1 & !ERK_2 & NICD & PI3K_2
+CTNNB1,	HER2HER3c_2 & NRG1 & STAT3
+CYCS,	GRB2
+CycB1,	!Dasatinib & IL6 & MYCtargets_1 & PIP3_1
+CycD1CDK46c_1,	!BCL2 & ERK_2 & !Lapatinib & MYCt_2 & MYCtargets_2 & !PTEN_2 & !Trametinib & WNT1 & p53
+CycD1CDK46c_2,	CycD1CDK46c_1 & ESR1_2 & MAPK8 & MOMP & NFKB & RAS_2 & !RB_2 & !SGK1
+CycD1_1,	!ERK_1 & !Erlotinib & HRAS & NEDD4L & NOTCH1 & NRG1 & STAT5
+CycD1_2,	AKT & !BCLXL & CYCS & CycD1_1 & ERtranscription_2 & FOXO3 & !HEY1 & !Pertuzumab
+CycECDK2c,	!Lapatinib & !MEK_2 & PRKACA
+CycECDK2t,	ESR1_1 & JUN & MYCit
+DC,	BIM & !TSC2
+DLL,	DLL
+DVL,	!LATS
+Dasatinib,	0
+E2F_1,	HER3_2
+E2F_2,	AKT & E2F_1
+E2F_3,	CycD1CDK46c_2 & E2F_2 & E2F_3
+EGF,	EGF
+EGFR,	MYC_2 & RAF1_2
+EGFRHER3c,	CycD1CDK46c_1 & CycD1_2 & CycECDK2c & ERK_2 & !NF1 & RAF1_2 & !S63845 & S6K
+EGFRc,	EGFR & !ERK_1 & FOXO1 & !GSK3B & HER3it & S6K & TCF7L2 & TEAD
+EIF4,	pRB_2
+EIF4EBP1,	!GSK3B
+ER,	ER
+ERK_1,	GSK3B & !SRC
+ERK_2,	ERK_1 & PIP3_1
+ERtranscription_1,	EGFRc & FZD & NICD
+ERtranscription_2,	E2F_2 & !ERK_2 & ERtranscription_1 & NFKB & !PTEN_1 & !TWIST1
+ES,	ES
+ESR1_1,	!BAD & EGFR & !ERK_1 & !ERK_2 & !Erlotinib & HER2_1 & JAK2 & MYCt_1
+ESR1_2,	CASP9 & CycD1CDK46c_1 & E2F_3 & ESR1_1 & FOXO3 & !GSK3B & IL1B & RAS_1 & p53
+Erlotinib,	0
+Everolimus,	0
+FADD,	AKT & E2F_1
+FAS,	!PTEN_1 & PTEN_2
+FASLG,	FASLG
+FOXA1,	IRS1 & !RB_2
+FOXA1it,	FOXA1it
+FOXO1,	HER2HER3c_1 & !Neratinib
+FOXO3,	CTNNB1 & JAK2 & !NF1 & PI3K_2
+FOXO3ub,	!PIM
+FZD,	PBX1 & SRC
+Fulvestrant,	0
+GATA3,	CTNNB1
+GRB2,	!BIM & CREB1 & CycB1 & FOXO3 & HER3_1 & PI3K_2 & pRB_1
+GRB7,	MYCtargets_2
+GSK3B,	!ERK_2 & GSK3B & MEK_1 & STAT5 & p53
+Gefitinib,	0
+HER2HER2c,	IGF1R_1 & !Navitoclax & SOS & !p53
+HER2HER3c_1,	!ERK_2 & ERtranscription_1 & ESR1_1 & !Erlotinib & FOXO3 & IGF1Rit_2 & PI3K_1 & PI3K_2
+HER2HER3c_2,	!ERK_2 & FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & SOS & SRC & STAT3 & !Trastuzumab
+HER2_1,	mTORC2pm
+HER2_2,	ERK_1 & HER2_1
+HER3_1,	AKT & EGFR & !Fulvestrant & SRC
+HER3_2,	CASP8 & !GSK3B & HER3_1 & !Neratinib
+HER3it,	HER3it
+HES1,	RPS6
+HEY1,	!Dasatinib
+HRAS,	!Alpelisib & !DVL & ES & FASLG & !SGK1 & !p21
+HSP90AA1,	APC & !Palbociclib
+IGF1,	IGF1
+IGF1R_1,	!CDKN2A & ESR1_2 & IL6R & MOMP & PI3K_1 & PIM & !SRC
+IGF1R_2,	CASP3 & FOXO3 & IGF1R_1 & JUN & !MDM2 & PI3K_1 & PIP3_1 & RAS_2 & !pRB_2
+IGF1Rit_1,	IGF1Rit_1
+IGF1Rit_2,	IGF1Rit_1
+IL1B,	RAS_3
+IL6,	IGF1 & IL6
+IL6R,	!NF1 & !RB_1
+IL8,	!DC
+INS,	INS
+INSR,	!ERK_1 & Translation
+IRS1,	!BCLXL & !KRT14 & RB_1 & RPS6
+Ipatasertib,	0
+JAK1,	LCK
+JAK2,	!ERK_2 & !GSK3B
+JUN,	ERK_2 & !GSK3B & JUN & !MYC_1
+KMT2D,	PAK2
+KRT14,	!PRAS40 & SOS
+LATS,	PDK1ic
+LCK,	EIF4 & LCK
+Lapatinib,	0
+MAPK8,	CycD1_2
+MCL1,	ATF1 & BIM & ERK_1 & !PAK1 & PI3K_2 & PIM
+MCL1t,	MCL1t
+MDM2,	PIP3_2 & !SGK1
+MEK_1,	GSK3B & PI3K_2 & RAS_1
+MEK_2,	!Dasatinib & MEK_1 & !PIM & PIP3_1
+MOMP,	BID & ERK_1
+MYC_1,	CASP7 & ER & ERtranscription_1 & !Gefitinib & !Lapatinib & PDK1pm & S6K
+MYC_2,	!AKT & CASP9 & CycECDK2t & ERtranscription_1 & MYC_1 & !NF1 & PIP3_2 & !RB_1
+MYCit,	MYCit
+MYCt_1,	BCL2t & !Dasatinib & ERK_2 & !Navitoclax & PIP3_1 & !Trametinib
+MYCt_2,	!BIM & CycD1_1 & !ERK_1 & !GSK3B & MYCt_1 & !PTEN_2 & !RB_3
+MYCtargets_1,	!AKT & FOXO3 & RPS6
+MYCtargets_2,	!Fulvestrant & !HES1 & MYCtargets_1 & p53
+MYOD1,	ERK_1 & ESR1_2 & !MYC_2
+MYOG,	BAK1 & DVL
+NEDD4L,	ABL2 & E2F_3 & ERtranscription_2
+NF1,	HER3_1 & JUN
+NF2,	RAS_3
+NFKB,	ERtranscription_2 & INS & MYC_1 & PIP3_2
+NICD,	!Lapatinib & SOS
+NOS3,	!ERK_1 & ERtranscription_2
+NOTCH1,	CycD1CDK46c_2 & IGF1 & RAC1
+NRG1,	NRG1
+Navitoclax,	0
+Neratinib,	0
+PAK1,	EGFRHER3c & FOXO3 & HER2_2
+PAK2,	CASP8 & MYC_1
+PAX7,	PRKAA2 & !PTEN_2
+PBX1,	PBX1
+PDK1ic,	PDK1ic
+PDK1pm,	IRS1 & !Lapatinib
+PI3K_1,	!AKT & ATF1 & CASP8 & CycECDK2c & HER2_2 & MYCt_1 & PIP3_2 & !PTEN_1 & STAT3 & STK11 & mTORC2ic
+PI3K_2,	E2F_1 & E2F_2 & ERK_2 & FOXO3 & INS & PI3K_1 & RBt & SRC
+PIM,	p38
+PIP3_1,	EGFRHER3c & JUN & NOTCH1 & TEAD
+PIP3_2,	!BAD & BIMt & PIP3_1 & !mTORC1
+PKCa,	GRB2
+PLCg,	PDK1pm & !PTEN_2
+PPARG,	ABL2t & Translation
+PRAS40,	EGF & HER2_1 & PRAS40
+PRKAA2,	EGFRc & HER2HER3c_2
+PRKACA,	!EIF4EBP1 & !MYC_1
+PTEN_1,	!AKT & PTEN_1 & RBt & !Venetoclax
+PTEN_2,	EIF4 & HER2_1 & PIP3_2 & PTEN_1
+PTENt_1,	PTENt_1
+PTENt_2,	PTENt_1
+Palbociclib,	0
+Pertuzumab,	0
+Proliferation_1,	!AKT & HER3_2 & !MCL1 & PIP3_2 & !RB_3
+Proliferation_2,	FOXO3 & HRAS & Proliferation_1
+Proliferation_3,	CTNNB1 & JAK1 & MYC_2 & Proliferation_2 & RPS6
+Proliferation_4,	ERK_2 & PIP3_1 & !PTEN_1 & Proliferation_3
+RAC1,	BAX & ESR1_1 & FADD & FOXO3
+RAF1_1,	!AKT & ATF1 & EGF & GSK3B & !Gefitinib & HER3_1 & MYCit & !Tamoxifen & p21it_2
+RAF1_2,	ABL1 & CDK46 & E2F_2 & EIF4 & INS & !PTEN_2 & PTENt_1 & RAF1_1 & WNT1
+RAS_1,	BID & ERK_2 & HER3_2 & !PIM & PIP3_2 & RB_2
+RAS_2,	E2F_1 & ERK_2 & MDM2 & !Neratinib & RAS_1 & SRC & YAP1
+RAS_3,	!CDKN2A & DLL & MEK_2 & MYC_2 & RAC1 & RAS_2 & !S6K
+RB_1,	E2F_2 & ERtranscription_2
+RB_2,	!AKT & RB_1
+RB_3,	RB_2 & p21t
+RBt,	RBt
+RELA,	!PTEN_1
+RHEB,	PI3K_1
+RPS6,	!MCL1
+S63845,	0
+S6K,	HER2_1 & MYC_1 & pRB_3
+SGK1,	AKT & ERK_1 & !Erlotinib
+SGK1t,	SGK1t
+SOS,	PIP3_1
+SRC,	EGFRc & FOXA1 & PIP3_2
+STAT1,	NF2 & PIP3_1 & TCF7L2
+STAT3,	EGFRc & ERK_2 & MYCt_2 & RAC1
+STAT5,	ERtranscription_1 & !NF1 & !SGK1
+STK11,	!Erlotinib & MYC_2 & NOTCH1
+TCF7L2,	RAF1_1 & TRADD
+TEAD,	Translation
+TRADD,	ABL1
+TSC2,	!ABL1 & !AKT & !Apoptosis & BCLXLt & FOXA1it & FOXO3 & HER2_2 & S6K & Translation & !p27 & !pRB_1
+TWIST1,	E2F_3 & MYC_1 & !Tamoxifen
+Tamoxifen,	0
+Trametinib,	0
+Translation,	!PRKACA & p21it_1
+Trastuzumab,	0
+Venetoclax,	0
+WNT1,	WNT1
+YAP1,	CREB1
+mTORC1,	FAS & PIM & !STAT1
+mTORC2ic,	mTORC2ic
+mTORC2pm,	CEBPB & ES
+p21,	!ERK_2 & RB_3
+p21it_1,	p21it_1
+p21it_2,	p21it_1 & p21it_2
+p21t,	!AKT & !AKTinh & IRS1 & PIP3_1 & SGK1 & p53
+p27,	FOXO3 & IL1B & !PIM
+p27it,	p27it
+p27t,	BIMit & IL6R
+p38,	IGF1Rit_1 & p38
+p53,	E2F_3 & ERK_2 & ESR1_2 & IGF1R_2 & !Ipatasertib & NFKB & YAP1 & p53
+pRB_1,	GRB2 & !PRKACA & RAS_3 & p27t
+pRB_2,	!FOXO3ub & HSP90AA1 & PTENt_2 & pRB_1
+pRB_3,	!Everolimus & !S6K & pRB_2
+Elapsed time for single evaluation: 0:00:00.044266
+Estimated GA evaluation time: 0:01:50.665000
+
+Loading starting model [0] from /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/start.pkl
+Starting model [0] loaded.
+
+START: /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/start.pkl
+# id: 0
+# generation: 0
+# score: 141.06 / 560.0 (25.2%)
+# satisfies_constraints: True
+# n_eff_edges: 617
+# n_eff_self_edges: 39
+# n_prime_implicants: 617
+# n_extra_edges: 0
+# number of nodes: 212
+# number of edges: 617
+# number of effective base edges: 617
+# number of ineffective base edges: 0
+# extra edges: []
+# number of extra edges: 0
+# number of effective extra edges: 0
+# number of ineffective extra edges: 0
+# number of unadded edges: 0
+targets,	factors
+ABL1,	!BCL2 & CycECDK2c & ESR1_1 & MYOD1 & !SRC
+ABL2,	AKT & AXIN1
+ABL2t,	ABL2t
+AKT,	AKT & CREB1 & HER3_1 & !MYC_2 & !NF1 & PIP3_2 & Translation & mTORC1
+AKTinh,	0
+APC,	ESR1_1
+ATF1,	ERK_1 & SGK1t
+AXIN1,	!AKT & ERK_1
+Alpelisib,	0
+Apoptosis,	ESR1_2 & HER3_1 & !NF2
+BAD,	!AKT & ESR1_2 & HER3_2 & p27it & !pRB_3
+BAK1,	!BCLXL & CREB1 & HER2HER2c & HER2HER3c_1 & MCL1t
+BAX,	BAX & CycD1CDK46c_2 & !ERK_1 & !ERK_2 & MYCtargets_1 & !Neratinib & !PRKACA
+BCL2,	AKT & ER & !ERK_1 & ESR1_1 & ESR1_2 & !GSK3B & HER2_2 & PLCg & SRC
+BCL2t,	BCL2t
+BCLXL,	EGFRHER3c & INSR & JAK2 & PDK1pm & SRC
+BCLXLt,	BCLXLt
+BID,	AKT
+BIM,	EGFR & HER2HER2c & RHEB & p53
+BIMit,	BIMit
+BIMt,	FOXO3 & PDK1ic & SRC
+CASP3,	CDK46 & ERK_1
+CASP7,	CASP3 & p53
+CASP8,	!Alpelisib & HER2HER3c_2 & HER3_2 & KMT2D
+CASP9,	ERK_1 & !MYOG & PI3K_1 & PI3K_2 & RAS_2 & SRC
+CDK46,	CDK46
+CDKN2A,	PI3K_1 & PTEN_1
+CEBPB,	E2F_3 & TCF7L2
+CREB1,	CTNNB1 & !ERK_2 & NICD & PI3K_2
+CTNNB1,	HER2HER3c_2 & NRG1 & STAT3
+CYCS,	GRB2
+CycB1,	!Dasatinib & IL6 & MYCtargets_1 & PIP3_1
+CycD1CDK46c_1,	!BCL2 & ERK_2 & !Lapatinib & MYCt_2 & MYCtargets_2 & !PTEN_2 & !Trametinib & WNT1 & p53
+CycD1CDK46c_2,	CycD1CDK46c_1 & ESR1_2 & MAPK8 & MOMP & NFKB & RAS_2 & !RB_2 & !SGK1
+CycD1_1,	!ERK_1 & !Erlotinib & HRAS & NEDD4L & NOTCH1 & NRG1 & STAT5
+CycD1_2,	AKT & !BCLXL & CYCS & CycD1_1 & ERtranscription_2 & FOXO3 & !HEY1 & !Pertuzumab
+CycECDK2c,	!Lapatinib & !MEK_2 & PRKACA
+CycECDK2t,	ESR1_1 & JUN & MYCit
+DC,	BIM & !TSC2
+DLL,	DLL
+DVL,	!LATS
+Dasatinib,	0
+E2F_1,	HER3_2
+E2F_2,	AKT & E2F_1
+E2F_3,	CycD1CDK46c_2 & E2F_2 & E2F_3
+EGF,	EGF
+EGFR,	MYC_2 & RAF1_2
+EGFRHER3c,	CycD1CDK46c_1 & CycD1_2 & CycECDK2c & ERK_2 & !NF1 & RAF1_2 & !S63845 & S6K
+EGFRc,	EGFR & !ERK_1 & FOXO1 & !GSK3B & HER3it & S6K & TCF7L2 & TEAD
+EIF4,	pRB_2
+EIF4EBP1,	!GSK3B
+ER,	ER
+ERK_1,	GSK3B & !SRC
+ERK_2,	ERK_1 & PIP3_1
+ERtranscription_1,	EGFRc & FZD & NICD
+ERtranscription_2,	E2F_2 & !ERK_2 & ERtranscription_1 & NFKB & !PTEN_1 & !TWIST1
+ES,	ES
+ESR1_1,	!BAD & EGFR & !ERK_1 & !ERK_2 & !Erlotinib & HER2_1 & JAK2 & MYCt_1
+ESR1_2,	CASP9 & CycD1CDK46c_1 & E2F_3 & ESR1_1 & FOXO3 & !GSK3B & IL1B & RAS_1 & p53
+Erlotinib,	0
+Everolimus,	0
+FADD,	AKT & E2F_1
+FAS,	!PTEN_1 & PTEN_2
+FASLG,	FASLG
+FOXA1,	IRS1 & !RB_2
+FOXA1it,	FOXA1it
+FOXO1,	HER2HER3c_1 & !Neratinib
+FOXO3,	CTNNB1 & JAK2 & !NF1 & PI3K_2
+FOXO3ub,	!PIM
+FZD,	PBX1 & SRC
+Fulvestrant,	0
+GATA3,	CTNNB1
+GRB2,	!BIM & CREB1 & CycB1 & FOXO3 & HER3_1 & PI3K_2 & pRB_1
+GRB7,	MYCtargets_2
+GSK3B,	!ERK_2 & GSK3B & MEK_1 & STAT5 & p53
+Gefitinib,	0
+HER2HER2c,	IGF1R_1 & !Navitoclax & SOS & !p53
+HER2HER3c_1,	!ERK_2 & ERtranscription_1 & ESR1_1 & !Erlotinib & FOXO3 & IGF1Rit_2 & PI3K_1 & PI3K_2
+HER2HER3c_2,	!ERK_2 & FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & SOS & SRC & STAT3 & !Trastuzumab
+HER2_1,	mTORC2pm
+HER2_2,	ERK_1 & HER2_1
+HER3_1,	AKT & EGFR & !Fulvestrant & SRC
+HER3_2,	CASP8 & !GSK3B & HER3_1 & !Neratinib
+HER3it,	HER3it
+HES1,	RPS6
+HEY1,	!Dasatinib
+HRAS,	!Alpelisib & !DVL & ES & FASLG & !SGK1 & !p21
+HSP90AA1,	APC & !Palbociclib
+IGF1,	IGF1
+IGF1R_1,	!CDKN2A & ESR1_2 & IL6R & MOMP & PI3K_1 & PIM & !SRC
+IGF1R_2,	CASP3 & FOXO3 & IGF1R_1 & JUN & !MDM2 & PI3K_1 & PIP3_1 & RAS_2 & !pRB_2
+IGF1Rit_1,	IGF1Rit_1
+IGF1Rit_2,	IGF1Rit_1
+IL1B,	RAS_3
+IL6,	IGF1 & IL6
+IL6R,	!NF1 & !RB_1
+IL8,	!DC
+INS,	INS
+INSR,	!ERK_1 & Translation
+IRS1,	!BCLXL & !KRT14 & RB_1 & RPS6
+Ipatasertib,	0
+JAK1,	LCK
+JAK2,	!ERK_2 & !GSK3B
+JUN,	ERK_2 & !GSK3B & JUN & !MYC_1
+KMT2D,	PAK2
+KRT14,	!PRAS40 & SOS
+LATS,	PDK1ic
+LCK,	EIF4 & LCK
+Lapatinib,	0
+MAPK8,	CycD1_2
+MCL1,	ATF1 & BIM & ERK_1 & !PAK1 & PI3K_2 & PIM
+MCL1t,	MCL1t
+MDM2,	PIP3_2 & !SGK1
+MEK_1,	GSK3B & PI3K_2 & RAS_1
+MEK_2,	!Dasatinib & MEK_1 & !PIM & PIP3_1
+MOMP,	BID & ERK_1
+MYC_1,	CASP7 & ER & ERtranscription_1 & !Gefitinib & !Lapatinib & PDK1pm & S6K
+MYC_2,	!AKT & CASP9 & CycECDK2t & ERtranscription_1 & MYC_1 & !NF1 & PIP3_2 & !RB_1
+MYCit,	MYCit
+MYCt_1,	BCL2t & !Dasatinib & ERK_2 & !Navitoclax & PIP3_1 & !Trametinib
+MYCt_2,	!BIM & CycD1_1 & !ERK_1 & !GSK3B & MYCt_1 & !PTEN_2 & !RB_3
+MYCtargets_1,	!AKT & FOXO3 & RPS6
+MYCtargets_2,	!Fulvestrant & !HES1 & MYCtargets_1 & p53
+MYOD1,	ERK_1 & ESR1_2 & !MYC_2
+MYOG,	BAK1 & DVL
+NEDD4L,	ABL2 & E2F_3 & ERtranscription_2
+NF1,	HER3_1 & JUN
+NF2,	RAS_3
+NFKB,	ERtranscription_2 & INS & MYC_1 & PIP3_2
+NICD,	!Lapatinib & SOS
+NOS3,	!ERK_1 & ERtranscription_2
+NOTCH1,	CycD1CDK46c_2 & IGF1 & RAC1
+NRG1,	NRG1
+Navitoclax,	0
+Neratinib,	0
+PAK1,	EGFRHER3c & FOXO3 & HER2_2
+PAK2,	CASP8 & MYC_1
+PAX7,	PRKAA2 & !PTEN_2
+PBX1,	PBX1
+PDK1ic,	PDK1ic
+PDK1pm,	IRS1 & !Lapatinib
+PI3K_1,	!AKT & ATF1 & CASP8 & CycECDK2c & HER2_2 & MYCt_1 & PIP3_2 & !PTEN_1 & STAT3 & STK11 & mTORC2ic
+PI3K_2,	E2F_1 & E2F_2 & ERK_2 & FOXO3 & INS & PI3K_1 & RBt & SRC
+PIM,	p38
+PIP3_1,	EGFRHER3c & JUN & NOTCH1 & TEAD
+PIP3_2,	!BAD & BIMt & PIP3_1 & !mTORC1
+PKCa,	GRB2
+PLCg,	PDK1pm & !PTEN_2
+PPARG,	ABL2t & Translation
+PRAS40,	EGF & HER2_1 & PRAS40
+PRKAA2,	EGFRc & HER2HER3c_2
+PRKACA,	!EIF4EBP1 & !MYC_1
+PTEN_1,	!AKT & PTEN_1 & RBt & !Venetoclax
+PTEN_2,	EIF4 & HER2_1 & PIP3_2 & PTEN_1
+PTENt_1,	PTENt_1
+PTENt_2,	PTENt_1
+Palbociclib,	0
+Pertuzumab,	0
+Proliferation_1,	!AKT & HER3_2 & !MCL1 & PIP3_2 & !RB_3
+Proliferation_2,	FOXO3 & HRAS & Proliferation_1
+Proliferation_3,	CTNNB1 & JAK1 & MYC_2 & Proliferation_2 & RPS6
+Proliferation_4,	ERK_2 & PIP3_1 & !PTEN_1 & Proliferation_3
+RAC1,	BAX & ESR1_1 & FADD & FOXO3
+RAF1_1,	!AKT & ATF1 & EGF & GSK3B & !Gefitinib & HER3_1 & MYCit & !Tamoxifen & p21it_2
+RAF1_2,	ABL1 & CDK46 & E2F_2 & EIF4 & INS & !PTEN_2 & PTENt_1 & RAF1_1 & WNT1
+RAS_1,	BID & ERK_2 & HER3_2 & !PIM & PIP3_2 & RB_2
+RAS_2,	E2F_1 & ERK_2 & MDM2 & !Neratinib & RAS_1 & SRC & YAP1
+RAS_3,	!CDKN2A & DLL & MEK_2 & MYC_2 & RAC1 & RAS_2 & !S6K
+RB_1,	E2F_2 & ERtranscription_2
+RB_2,	!AKT & RB_1
+RB_3,	RB_2 & p21t
+RBt,	RBt
+RELA,	!PTEN_1
+RHEB,	PI3K_1
+RPS6,	!MCL1
+S63845,	0
+S6K,	HER2_1 & MYC_1 & pRB_3
+SGK1,	AKT & ERK_1 & !Erlotinib
+SGK1t,	SGK1t
+SOS,	PIP3_1
+SRC,	EGFRc & FOXA1 & PIP3_2
+STAT1,	NF2 & PIP3_1 & TCF7L2
+STAT3,	EGFRc & ERK_2 & MYCt_2 & RAC1
+STAT5,	ERtranscription_1 & !NF1 & !SGK1
+STK11,	!Erlotinib & MYC_2 & NOTCH1
+TCF7L2,	RAF1_1 & TRADD
+TEAD,	Translation
+TRADD,	ABL1
+TSC2,	!ABL1 & !AKT & !Apoptosis & BCLXLt & FOXA1it & FOXO3 & HER2_2 & S6K & Translation & !p27 & !pRB_1
+TWIST1,	E2F_3 & MYC_1 & !Tamoxifen
+Tamoxifen,	0
+Trametinib,	0
+Translation,	!PRKACA & p21it_1
+Trastuzumab,	0
+Venetoclax,	0
+WNT1,	WNT1
+YAP1,	CREB1
+mTORC1,	FAS & PIM & !STAT1
+mTORC2ic,	mTORC2ic
+mTORC2pm,	CEBPB & ES
+p21,	!ERK_2 & RB_3
+p21it_1,	p21it_1
+p21it_2,	p21it_1 & p21it_2
+p21t,	!AKT & !AKTinh & IRS1 & PIP3_1 & SGK1 & p53
+p27,	FOXO3 & IL1B & !PIM
+p27it,	p27it
+p27t,	BIMit & IL6R
+p38,	IGF1Rit_1 & p38
+p53,	E2F_3 & ERK_2 & ESR1_2 & IGF1R_2 & !Ipatasertib & NFKB & YAP1 & p53
+pRB_1,	GRB2 & !PRKACA & RAS_3 & p27t
+pRB_2,	!FOXO3ub & HSP90AA1 & PTENt_2 & pRB_1
+pRB_3,	!Everolimus & !S6K & pRB_2
+
+start_time: 2026-12-19 15:50:06.712182
+
+iter   1/100 | generated   100 | best id    13 | gen   1 | score 194.4/560 (34.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 567 | n_prime_implicants 938
+iter   2/100 | generated   200 | best id   115 | gen   2 | score 208.2/560 (37.2%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 576 | n_prime_implicants 1085
+iter   3/100 | generated   300 | best id   115 | gen   2 | score 208.2/560 (37.2%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 576 | n_prime_implicants 1085
+iter   4/100 | generated   400 | best id   314 | gen   5 | score 216.5/560 (38.7%) | n_extra_edges 0 | n_eff_self_edges 38 | n_eff_edges 564 | n_prime_implicants 878
+iter   5/100 | generated   500 | best id   314 | gen   5 | score 216.5/560 (38.7%) | n_extra_edges 0 | n_eff_self_edges 38 | n_eff_edges 564 | n_prime_implicants 878
+iter   6/100 | generated   600 | best id   314 | gen   5 | score 216.5/560 (38.7%) | n_extra_edges 0 | n_eff_self_edges 38 | n_eff_edges 564 | n_prime_implicants 878
+iter   7/100 | generated   700 | best id   314 | gen   5 | score 216.5/560 (38.7%) | n_extra_edges 0 | n_eff_self_edges 38 | n_eff_edges 564 | n_prime_implicants 878
+iter   8/100 | generated   800 | best id   314 | gen   5 | score 216.5/560 (38.7%) | n_extra_edges 0 | n_eff_self_edges 38 | n_eff_edges 564 | n_prime_implicants 878
+iter   9/100 | generated   900 | best id   805 | gen   7 | score 227.6/560 (40.6%) | n_extra_edges 0 | n_eff_self_edges 38 | n_eff_edges 574 | n_prime_implicants 1005
+iter  10/100 | generated  1000 | best id   902 | gen  10 | score 228.3/560 (40.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 575 | n_prime_implicants 971
+iter  11/100 | generated  1100 | best id   902 | gen  10 | score 228.3/560 (40.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 575 | n_prime_implicants 971
+iter  12/100 | generated  1200 | best id  1142 | gen  11 | score 228.8/560 (40.9%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 575 | n_prime_implicants 1029
+iter  13/100 | generated  1300 | best id  1223 | gen  12 | score 229.6/560 (41.0%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 575 | n_prime_implicants 997
+iter  14/100 | generated  1400 | best id  1337 | gen  15 | score 233.0/560 (41.6%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 579 | n_prime_implicants 1260
+iter  15/100 | generated  1500 | best id  1418 | gen  15 | score 237.8/560 (42.5%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 575 | n_prime_implicants 973
+iter  16/100 | generated  1600 | best id  1504 | gen  17 | score 238.0/560 (42.5%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 573 | n_prime_implicants 967
+iter  17/100 | generated  1700 | best id  1630 | gen  17 | score 242.8/560 (43.4%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 579 | n_prime_implicants 1115
+iter  18/100 | generated  1800 | best id  1720 | gen  20 | score 243.0/560 (43.4%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 571 | n_prime_implicants 1083
+iter  19/100 | generated  1900 | best id  1833 | gen  22 | score 246.2/560 (44.0%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 580 | n_prime_implicants 1221
+iter  20/100 | generated  2000 | best id  1981 | gen  24 | score 249.3/560 (44.5%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 575 | n_prime_implicants 1186
+iter  21/100 | generated  2100 | best id  2005 | gen  25 | score 251.8/560 (45.0%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 577 | n_prime_implicants 1196
+iter  22/100 | generated  2200 | best id  2108 | gen  26 | score 252.3/560 (45.1%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 571 | n_prime_implicants 1165
+iter  23/100 | generated  2300 | best id  2291 | gen  29 | score 254.6/560 (45.5%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 578 | n_prime_implicants 1312
+iter  24/100 | generated  2400 | best id  2313 | gen  30 | score 257.5/560 (46.0%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 576 | n_prime_implicants 1251
+iter  25/100 | generated  2500 | best id  2313 | gen  30 | score 257.5/560 (46.0%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 576 | n_prime_implicants 1251
+iter  26/100 | generated  2600 | best id  2576 | gen  33 | score 258.0/560 (46.1%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 577 | n_prime_implicants 1366
+iter  27/100 | generated  2700 | best id  2611 | gen  35 | score 258.5/560 (46.2%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 576 | n_prime_implicants 1283
+iter  28/100 | generated  2800 | best id  2721 | gen  36 | score 259.2/560 (46.3%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 573 | n_prime_implicants 1278
+iter  29/100 | generated  2900 | best id  2813 | gen  38 | score 260.2/560 (46.5%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 574 | n_prime_implicants 1226
+iter  30/100 | generated  3000 | best id  2980 | gen  40 | score 260.2/560 (46.5%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 570 | n_prime_implicants 1267
+iter  31/100 | generated  3100 | best id  3005 | gen  40 | score 261.2/560 (46.6%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 574 | n_prime_implicants 1264
+iter  32/100 | generated  3200 | best id  3108 | gen  41 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 570 | n_prime_implicants 1294
+iter  33/100 | generated  3300 | best id  3108 | gen  41 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 570 | n_prime_implicants 1294
+iter  34/100 | generated  3400 | best id  3108 | gen  41 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 570 | n_prime_implicants 1294
+iter  35/100 | generated  3500 | best id  3418 | gen  46 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 565 | n_prime_implicants 1259
+iter  36/100 | generated  3600 | best id  3418 | gen  46 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 565 | n_prime_implicants 1259
+iter  37/100 | generated  3700 | best id  3601 | gen  47 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 564 | n_prime_implicants 1303
+iter  38/100 | generated  3800 | best id  3601 | gen  47 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 564 | n_prime_implicants 1303
+iter  39/100 | generated  3900 | best id  3807 | gen  50 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 564 | n_prime_implicants 1277
+iter  40/100 | generated  4000 | best id  4000 | gen  51 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 563 | n_prime_implicants 1335
+iter  41/100 | generated  4100 | best id  4009 | gen  52 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 562 | n_prime_implicants 1261
+iter  42/100 | generated  4200 | best id  4166 | gen  54 | score 261.7/560 (46.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 560 | n_prime_implicants 1244
+iter  43/100 | generated  4300 | best id  4247 | gen  56 | score 262.7/560 (46.9%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 559 | n_prime_implicants 1295
+iter  44/100 | generated  4400 | best id  4247 | gen  56 | score 262.7/560 (46.9%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 559 | n_prime_implicants 1295
+iter  45/100 | generated  4500 | best id  4417 | gen  57 | score 262.7/560 (46.9%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 557 | n_prime_implicants 1280
+iter  46/100 | generated  4600 | best id  4518 | gen  58 | score 262.7/560 (46.9%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 555 | n_prime_implicants 1265
+iter  47/100 | generated  4700 | best id  4518 | gen  58 | score 262.7/560 (46.9%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 555 | n_prime_implicants 1265
+iter  48/100 | generated  4800 | best id  4764 | gen  60 | score 263.2/560 (47.0%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 558 | n_prime_implicants 1324
+iter  49/100 | generated  4900 | best id  4871 | gen  63 | score 263.2/560 (47.0%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 558 | n_prime_implicants 1271
+iter  50/100 | generated  5000 | best id  4983 | gen  62 | score 263.5/560 (47.1%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 559 | n_prime_implicants 1185
+iter  51/100 | generated  5100 | best id  5014 | gen  63 | score 263.5/560 (47.1%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 557 | n_prime_implicants 1290
+iter  52/100 | generated  5200 | best id  5164 | gen  65 | score 267.2/560 (47.7%) | n_extra_edges 0 | n_eff_self_edges 34 | n_eff_edges 558 | n_prime_implicants 1293
+iter  53/100 | generated  5300 | best id  5276 | gen  67 | score 267.4/560 (47.8%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 557 | n_prime_implicants 1293
+iter  54/100 | generated  5400 | best id  5307 | gen  68 | score 268.1/560 (47.9%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 558 | n_prime_implicants 1315
+iter  55/100 | generated  5500 | best id  5405 | gen  69 | score 268.4/560 (47.9%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 558 | n_prime_implicants 1281
+iter  56/100 | generated  5600 | best id  5518 | gen  71 | score 270.9/560 (48.4%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 561 | n_prime_implicants 1240
+iter  57/100 | generated  5700 | best id  5518 | gen  71 | score 270.9/560 (48.4%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 561 | n_prime_implicants 1240
+iter  58/100 | generated  5800 | best id  5710 | gen  73 | score 271.4/560 (48.5%) | n_extra_edges 0 | n_eff_self_edges 35 | n_eff_edges 560 | n_prime_implicants 1248
+iter  59/100 | generated  5900 | best id  5820 | gen  74 | score 271.9/560 (48.6%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 560 | n_prime_implicants 1244
+iter  60/100 | generated  6000 | best id  5991 | gen  75 | score 272.2/560 (48.6%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 560 | n_prime_implicants 1237
+iter  61/100 | generated  6100 | best id  6009 | gen  76 | score 273.1/560 (48.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 561 | n_prime_implicants 1275
+iter  62/100 | generated  6200 | best id  6118 | gen  76 | score 274.1/560 (48.9%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 559 | n_prime_implicants 1218
+iter  63/100 | generated  6300 | best id  6118 | gen  76 | score 274.1/560 (48.9%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 559 | n_prime_implicants 1218
+iter  64/100 | generated  6400 | best id  6384 | gen  81 | score 275.4/560 (49.2%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 564 | n_prime_implicants 1204
+iter  65/100 | generated  6500 | best id  6405 | gen  82 | score 275.4/560 (49.2%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 560 | n_prime_implicants 1274
+iter  66/100 | generated  6600 | best id  6514 | gen  82 | score 276.1/560 (49.3%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 563 | n_prime_implicants 1299
+iter  67/100 | generated  6700 | best id  6609 | gen  83 | score 276.1/560 (49.3%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 564 | n_prime_implicants 1240
+iter  68/100 | generated  6800 | best id  6784 | gen  85 | score 276.2/560 (49.3%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 566 | n_prime_implicants 1284
+iter  69/100 | generated  6900 | best id  6813 | gen  85 | score 277.2/560 (49.5%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 563 | n_prime_implicants 1230
+iter  70/100 | generated  7000 | best id  6918 | gen  87 | score 277.2/560 (49.5%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 565 | n_prime_implicants 1297
+iter  71/100 | generated  7100 | best id  7018 | gen  88 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 566 | n_prime_implicants 1220
+iter  72/100 | generated  7200 | best id  7105 | gen  89 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 564 | n_prime_implicants 1227
+iter  73/100 | generated  7300 | best id  7214 | gen  90 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 564 | n_prime_implicants 1223
+iter  74/100 | generated  7400 | best id  7319 | gen  92 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 564 | n_prime_implicants 1193
+iter  75/100 | generated  7500 | best id  7455 | gen  94 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 559 | n_prime_implicants 1173
+iter  76/100 | generated  7600 | best id  7502 | gen  95 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 558 | n_prime_implicants 1186
+iter  77/100 | generated  7700 | best id  7612 | gen  96 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 557 | n_prime_implicants 1169
+iter  78/100 | generated  7800 | best id  7612 | gen  96 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 557 | n_prime_implicants 1169
+iter  79/100 | generated  7900 | best id  7862 | gen  99 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 555 | n_prime_implicants 1326
+iter  80/100 | generated  8000 | best id  7965 | gen  99 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 554 | n_prime_implicants 1196
+iter  81/100 | generated  8100 | best id  8009 | gen 101 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 552 | n_prime_implicants 1153
+iter  82/100 | generated  8200 | best id  8108 | gen 102 | score 278.3/560 (49.7%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 550 | n_prime_implicants 1232
+iter  83/100 | generated  8300 | best id  8296 | gen 102 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 557 | n_prime_implicants 1176
+iter  84/100 | generated  8400 | best id  8309 | gen 103 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 552 | n_prime_implicants 1165
+iter  85/100 | generated  8500 | best id  8409 | gen 104 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 551 | n_prime_implicants 1144
+iter  86/100 | generated  8600 | best id  8409 | gen 104 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 551 | n_prime_implicants 1144
+iter  87/100 | generated  8700 | best id  8409 | gen 104 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 551 | n_prime_implicants 1144
+iter  88/100 | generated  8800 | best id  8720 | gen 105 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 37 | n_eff_edges 551 | n_prime_implicants 1137
+iter  89/100 | generated  8900 | best id  8859 | gen 109 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 549 | n_prime_implicants 1182
+iter  90/100 | generated  9000 | best id  8907 | gen 110 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 549 | n_prime_implicants 1178
+iter  91/100 | generated  9100 | best id  9002 | gen 111 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 548 | n_prime_implicants 1157
+iter  92/100 | generated  9200 | best id  9111 | gen 112 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 547 | n_prime_implicants 1156
+iter  93/100 | generated  9300 | best id  9215 | gen 113 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 547 | n_prime_implicants 1154
+iter  94/100 | generated  9400 | best id  9303 | gen 114 | score 278.7/560 (49.8%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 546 | n_prime_implicants 1156
+iter  95/100 | generated  9500 | best id  9487 | gen 115 | score 280.3/560 (50.1%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 548 | n_prime_implicants 1207
+iter  96/100 | generated  9600 | best id  9514 | gen 116 | score 280.3/560 (50.1%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 546 | n_prime_implicants 1191
+iter  97/100 | generated  9700 | best id  9641 | gen 116 | score 280.7/560 (50.1%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 551 | n_prime_implicants 1272
+iter  98/100 | generated  9800 | best id  9720 | gen 119 | score 281.3/560 (50.2%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 548 | n_prime_implicants 1185
+iter  99/100 | generated  9900 | best id  9809 | gen 120 | score 281.3/560 (50.2%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 546 | n_prime_implicants 1182
+iter 100/100 | generated 10000 | best id  9809 | gen 120 | score 281.3/560 (50.2%) | n_extra_edges 0 | n_eff_self_edges 36 | n_eff_edges 546 | n_prime_implicants 1182
+Eval summaries: /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/seed_028/seed_028_evals.csv
+
+Exported generated model to /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/seed_028/seed_028_9809_gen120.bnet
+Pickled primes to /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/seed_028/seed_028_9809_gen120.pkl
+
+FINAL: /home/troonmel/Boolmore/boolmore/benchmarks/validation/overfitting/runs/20261218T202832Z/seed_028/scramble_x_real/seed_028/seed_028_9809_gen120.bnet
+# id: 9809
+# generation: 120
+# score: 281.27 / 560.0 (50.2%)
+# satisfies_constraints: True
+# n_eff_edges: 546
+# n_eff_self_edges: 36
+# n_prime_implicants: 1182
+# n_extra_edges: 0
+# number of nodes: 212
+# number of edges: 617
+# number of effective base edges: 546
+# number of ineffective base edges: 71
+# extra edges: []
+# number of extra edges: 0
+# number of effective extra edges: 0
+# number of ineffective extra edges: 0
+# number of unadded edges: 0
+targets,	factors
+ABL1,	ESR1_1 & MYOD1 & !SRC | CycECDK2c & ESR1_1 | !BCL2 & ESR1_1 & MYOD1
+ABL2,	AXIN1 | AKT
+ABL2t,	ABL2t
+AKT,	HER3_1 & PIP3_2 & mTORC1 | HER3_1 & !NF1 & mTORC1 | CREB1 & HER3_1 & mTORC1 | AKT & HER3_1 & Translation & mTORC1 | AKT & HER3_1 & !MYC_2 & mTORC1
+AKTinh,	0
+APC,	ESR1_1
+ATF1,	ERK_1 & SGK1t
+AXIN1,	!AKT & ERK_1
+Alpelisib,	0
+Apoptosis,	ESR1_2 & HER3_1
+BAD,	!AKT & ESR1_2 & HER3_2 & p27it & !pRB_3
+BAK1,	CREB1 & HER2HER2c & HER2HER3c_1 & MCL1t | !BCLXL & CREB1 & HER2HER3c_1 & MCL1t
+BAX,	!Neratinib | CycD1CDK46c_2 & MYCtargets_1 | BAX & CycD1CDK46c_2 & !ERK_1 & !ERK_2
+BCL2,	ESR1_2 & HER2_2 & PLCg | ESR1_2 & !GSK3B & SRC | ESR1_2 & !GSK3B & PLCg | ESR1_2 & !GSK3B & HER2_2 | ESR1_1 & !GSK3B | ESR1_1 & ESR1_2 & PLCg & SRC | !ERK_1 & ESR1_2 & HER2_2 | !ERK_1 & ESR1_2 & !GSK3B | !ERK_1 & ESR1_1 & ESR1_2 | ER & !GSK3B | ER & ESR1_1 & ESR1_2 & PLCg | ER & !ERK_1 & ESR1_1 | AKT & ESR1_2 & SRC | AKT & ESR1_2 & PLCg | AKT & ESR1_2 & HER2_2 | AKT & ESR1_1 | AKT & !ERK_1 & ESR1_2 | AKT & ER & SRC | AKT & ER & HER2_2 | AKT & ER & ESR1_2 | AKT & ER & !ERK_1
+BCL2t,	BCL2t
+BCLXL,	JAK2 & PDK1pm & SRC | INSR & PDK1pm | EGFRHER3c & PDK1pm
+BCLXLt,	BCLXLt
+BID,	AKT
+BIM,	EGFR & p53 | EGFR & RHEB | EGFR & HER2HER2c
+BIMit,	BIMit
+BIMt,	FOXO3 & SRC | FOXO3 & PDK1ic
+CASP3,	ERK_1
+CASP7,	CASP3 & p53
+CASP8,	HER2HER3c_2 & HER3_2 & KMT2D | !Alpelisib & KMT2D | !Alpelisib & HER3_2 | !Alpelisib & HER2HER3c_2
+CASP9,	PI3K_1 & PI3K_2 | ERK_1 & PI3K_1
+CDK46,	CDK46
+CDKN2A,	PTEN_1 | PI3K_1
+CEBPB,	E2F_3 & TCF7L2
+CREB1,	CTNNB1 & !ERK_2 & NICD
+CTNNB1,	HER2HER3c_2 & STAT3 | HER2HER3c_2 & NRG1
+CYCS,	GRB2
+CycB1,	IL6 & PIP3_1 | !Dasatinib & IL6
+CycD1CDK46c_1,	p53 | MYCtargets_2 & !Trametinib & WNT1 | MYCtargets_2 & !PTEN_2 | MYCt_2 & MYCtargets_2 & WNT1 | !Lapatinib & !Trametinib | !Lapatinib & !PTEN_2 | !Lapatinib & MYCt_2 & MYCtargets_2 | ERK_2 & MYCtargets_2 & !Trametinib | ERK_2 & !Lapatinib & MYCt_2 | !BCL2 & !Lapatinib & MYCt_2 & WNT1 | !BCL2 & ERK_2 & MYCt_2 & MYCtargets_2
+CycD1CDK46c_2,	CycD1CDK46c_1 & MOMP & RAS_2 & !RB_2 & !SGK1 | CycD1CDK46c_1 & MOMP & NFKB & !RB_2 & !SGK1 | CycD1CDK46c_1 & MAPK8 & MOMP & !RB_2 & !SGK1 | CycD1CDK46c_1 & ESR1_2 & MOMP & !RB_2 & !SGK1 | CycD1CDK46c_1 & ESR1_2 & MAPK8 & MOMP & RAS_2 & !SGK1 | CycD1CDK46c_1 & ESR1_2 & MAPK8 & MOMP & NFKB & !SGK1
+CycD1_1,	!ERK_1 & STAT5 | !ERK_1 & HRAS & NRG1 | !ERK_1 & HRAS & NEDD4L | !ERK_1 & !Erlotinib & HRAS
+CycD1_2,	CycD1_1 & !HEY1 | CYCS & CycD1_1 & ERtranscription_2 & !Pertuzumab | !BCLXL & CycD1_1 & !Pertuzumab | !BCLXL & CycD1_1 & ERtranscription_2 | AKT & CycD1_1 & FOXO3 & !Pertuzumab | AKT & CYCS & CycD1_1 & !Pertuzumab | AKT & !BCLXL & CYCS & CycD1_1 & FOXO3
+CycECDK2c,	!Lapatinib
+CycECDK2t,	JUN | ESR1_1
+DC,	BIM & !TSC2
+DLL,	DLL
+DVL,	!LATS
+Dasatinib,	0
+E2F_1,	HER3_2
+E2F_2,	AKT & E2F_1
+E2F_3,	E2F_2
+EGF,	EGF
+EGFR,	RAF1_2 | MYC_2
+EGFRHER3c,	!NF1 & !S63845 & S6K | ERK_2 & !S63845 & S6K | CycECDK2c & !NF1 & !S63845 | CycECDK2c & ERK_2 & !S63845 | CycD1_2 & !NF1 & RAF1_2 & !S63845 | CycD1_2 & ERK_2 & RAF1_2 & !S63845 | CycD1CDK46c_1 & !S63845 & S6K | CycD1CDK46c_1 & !NF1 & RAF1_2 & !S63845 | CycD1CDK46c_1 & CycECDK2c & !S63845 | CycD1CDK46c_1 & CycD1_2 & RAF1_2 & !S63845
+EGFRc,	!ERK_1 & S6K & TCF7L2 & TEAD | !ERK_1 & !GSK3B & S6K & TEAD | !ERK_1 & !GSK3B & HER3it & S6K | !ERK_1 & FOXO1 & S6K & TEAD | !ERK_1 & FOXO1 & HER3it & TEAD | !ERK_1 & FOXO1 & !GSK3B | EGFR & !ERK_1 & S6K & TEAD | EGFR & !ERK_1 & !GSK3B & S6K
+EIF4,	pRB_2
+EIF4EBP1,	!GSK3B
+ER,	ER
+ERK_1,	GSK3B
+ERK_2,	ERK_1 & PIP3_1
+ERtranscription_1,	FZD & NICD | EGFRc
+ERtranscription_2,	ERtranscription_1 & NFKB & !PTEN_1 | !ERK_2 & ERtranscription_1 & NFKB & !TWIST1 | E2F_2 & ERtranscription_1 & NFKB
+ES,	ES
+ESR1_1,	!Erlotinib & HER2_1 | !ERK_2 & HER2_1 & JAK2 & MYCt_1 | EGFR & !Erlotinib | EGFR & !ERK_1 & JAK2 | !BAD & JAK2 & MYCt_1 | !BAD & HER2_1 & MYCt_1 | !BAD & !ERK_1 & !Erlotinib | !BAD & !ERK_1 & !ERK_2 & MYCt_1 | !BAD & EGFR & HER2_1 & JAK2 | !BAD & EGFR & !ERK_2 & MYCt_1 | !BAD & EGFR & !ERK_1 & MYCt_1
+ESR1_2,	ESR1_1 & !GSK3B & RAS_1 & p53 | ESR1_1 & !GSK3B & IL1B & p53 | ESR1_1 & FOXO3 & !GSK3B & IL1B & RAS_1 | E2F_3 & ESR1_1 & p53 | E2F_3 & ESR1_1 & FOXO3 & IL1B | E2F_3 & ESR1_1 & FOXO3 & !GSK3B & RAS_1 | CycD1CDK46c_1 & ESR1_1 & p53 | CycD1CDK46c_1 & ESR1_1 & FOXO3 & IL1B & RAS_1 | CycD1CDK46c_1 & ESR1_1 & FOXO3 & !GSK3B | CycD1CDK46c_1 & E2F_3 & ESR1_1 & IL1B & RAS_1 | CycD1CDK46c_1 & E2F_3 & ESR1_1 & !GSK3B & IL1B | CycD1CDK46c_1 & E2F_3 & ESR1_1 & FOXO3 | CASP9 & ESR1_1 & p53 | CASP9 & ESR1_1 & FOXO3 & IL1B & RAS_1 | CASP9 & ESR1_1 & FOXO3 & !GSK3B & RAS_1 | CASP9 & E2F_3 & ESR1_1 & IL1B & RAS_1 | CASP9 & E2F_3 & ESR1_1 & !GSK3B & IL1B | CASP9 & E2F_3 & ESR1_1 & FOXO3 | CASP9 & CycD1CDK46c_1 & ESR1_1 & FOXO3 & IL1B
+Erlotinib,	0
+Everolimus,	0
+FADD,	E2F_1 | AKT
+FAS,	!PTEN_1 & PTEN_2
+FASLG,	FASLG
+FOXA1,	!RB_2 | IRS1
+FOXA1it,	FOXA1it
+FOXO1,	!Neratinib | HER2HER3c_1
+FOXO3,	!NF1 | JAK2 | CTNNB1
+FOXO3ub,	!PIM
+FZD,	PBX1 & SRC
+Fulvestrant,	0
+GATA3,	CTNNB1
+GRB2,	FOXO3 & pRB_1 | CycB1 & FOXO3 & PI3K_2 | CycB1 & FOXO3 & HER3_1 | CREB1 & CycB1 & FOXO3 | !BIM & pRB_1 | !BIM & CREB1 & CycB1 & PI3K_2
+GRB7,	MYCtargets_2
+GSK3B,	!ERK_2 & MEK_1 & p53 | !ERK_2 & GSK3B & MEK_1
+Gefitinib,	0
+HER2HER2c,	IGF1R_1 & !Navitoclax & SOS
+HER2HER3c_1,	ESR1_1 & !Erlotinib & FOXO3 & IGF1Rit_2 & PI3K_1 & PI3K_2 | ERtranscription_1 & FOXO3 & IGF1Rit_2 & PI3K_2 | ERtranscription_1 & !Erlotinib & FOXO3 & PI3K_1 & PI3K_2 | ERtranscription_1 & ESR1_1 & FOXO3 & IGF1Rit_2 | ERtranscription_1 & ESR1_1 & !Erlotinib & FOXO3 & PI3K_2 | ERtranscription_1 & ESR1_1 & !Erlotinib & FOXO3 & PI3K_1 | !ERK_2 & FOXO3 & IGF1Rit_2 & PI3K_2 | !ERK_2 & !Erlotinib & FOXO3 & PI3K_2 | !ERK_2 & ERtranscription_1 & FOXO3 & PI3K_2 | !ERK_2 & ERtranscription_1 & !Erlotinib & FOXO3
+HER2HER3c_2,	!GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & SOS & SRC & STAT3 & !Trastuzumab | FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & SOS & STAT3 & !Trastuzumab | !ERK_2 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & SOS & STAT3 & !Trastuzumab | !ERK_2 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & !Trastuzumab | !ERK_2 & FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & SOS & SRC & STAT3 & !Trastuzumab | !ERK_2 & FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & INSR & SRC & STAT3 & !Trastuzumab
+HER2_1,	mTORC2pm
+HER2_2,	HER2_1
+HER3_1,	EGFR & !Fulvestrant & SRC
+HER3_2,	CASP8 & !GSK3B & HER3_1 & !Neratinib
+HER3it,	HER3it
+HES1,	RPS6
+HEY1,	!Dasatinib
+HRAS,	!Alpelisib & !DVL & FASLG & !SGK1 & !p21
+HSP90AA1,	APC & !Palbociclib
+IGF1,	IGF1
+IGF1R_1,	MOMP & PI3K_1 & !SRC | IL6R & MOMP & !SRC | ESR1_2 & IL6R & MOMP | !CDKN2A & ESR1_2 & MOMP & !SRC
+IGF1R_2,	CASP3 & IGF1R_1 & JUN & !MDM2 & PI3K_1 & PIP3_1 & RAS_2 & !pRB_2 | CASP3 & FOXO3 & IGF1R_1 & !MDM2 & PI3K_1 & PIP3_1 & RAS_2 & !pRB_2
+IGF1Rit_1,	IGF1Rit_1
+IGF1Rit_2,	IGF1Rit_1
+IL1B,	RAS_3
+IL6,	IGF1 & IL6
+IL6R,	!RB_1
+IL8,	!DC
+INS,	INS
+INSR,	!ERK_1 & Translation
+IRS1,	!BCLXL
+Ipatasertib,	0
+JAK1,	LCK
+JAK2,	!ERK_2 & !GSK3B
+JUN,	!GSK3B | ERK_2 & JUN & !MYC_1
+KMT2D,	PAK2
+KRT14,	!PRAS40 & SOS
+LATS,	PDK1ic
+LCK,	EIF4
+Lapatinib,	0
+MAPK8,	CycD1_2
+MCL1,	BIM & !PAK1 & PI3K_2 & PIM | BIM & ERK_1 & !PAK1 & PIM | ATF1 & ERK_1 & !PAK1 & PI3K_2 & PIM | ATF1 & BIM & !PAK1 & PIM | ATF1 & BIM & ERK_1 & !PAK1
+MCL1t,	MCL1t
+MDM2,	PIP3_2 & !SGK1
+MEK_1,	PI3K_2 & RAS_1 | GSK3B & PI3K_2
+MEK_2,	MEK_1 & PIP3_1 | MEK_1 & !PIM | !Dasatinib & MEK_1
+MOMP,	ERK_1 | BID
+MYC_1,	ER & !Gefitinib & S6K | ER & !Gefitinib & !Lapatinib & PDK1pm | ER & ERtranscription_1 & !Gefitinib | CASP7 & ER & !Lapatinib & S6K | CASP7 & ER & !Lapatinib & PDK1pm | CASP7 & ER & !Gefitinib & PDK1pm | CASP7 & ER & ERtranscription_1 & !Lapatinib
+MYC_2,	!AKT & CycECDK2t & MYC_1 & PIP3_2 & !RB_1 | !AKT & CycECDK2t & MYC_1 & !NF1 & !RB_1 | !AKT & CycECDK2t & MYC_1 & !NF1 & PIP3_2 | !AKT & CycECDK2t & ERtranscription_1 & MYC_1 & PIP3_2 | !AKT & CycECDK2t & ERtranscription_1 & MYC_1 & !NF1 | !AKT & CASP9 & CycECDK2t & MYC_1
+MYCit,	MYCit
+MYCt_1,	BCL2t & !Navitoclax & PIP3_1 & !Trametinib | BCL2t & !Dasatinib & ERK_2 & !Navitoclax & !Trametinib
+MYCt_2,	CycD1_1 & !GSK3B & MYCt_1 & !PTEN_2 | CycD1_1 & !ERK_1 & MYCt_1 & !PTEN_2 & !RB_3 | !BIM & CycD1_1 & MYCt_1 & !PTEN_2 & !RB_3 | !BIM & CycD1_1 & !ERK_1 & MYCt_1
+MYCtargets_1,	!AKT
+MYCtargets_2,	MYCtargets_1 & p53 | !Fulvestrant & MYCtargets_1
+MYOD1,	ERK_1
+MYOG,	DVL | BAK1
+NEDD4L,	E2F_3 & ERtranscription_2
+NF1,	HER3_1
+NF2,	RAS_3
+NFKB,	INS & MYC_1 | ERtranscription_2 & PIP3_2
+NICD,	SOS | !Lapatinib
+NOS3,	!ERK_1
+NOTCH1,	RAC1 | IGF1
+NRG1,	NRG1
+Navitoclax,	0
+Neratinib,	0
+PAK1,	FOXO3 | EGFRHER3c & HER2_2
+PAK2,	CASP8 & MYC_1
+PAX7,	PRKAA2
+PBX1,	PBX1
+PDK1ic,	PDK1ic
+PDK1pm,	!Lapatinib
+PI3K_1,	!AKT & HER2_2 & MYCt_1 & !PTEN_1 & STK11 & mTORC2ic | !AKT & CASP8 & MYCt_1 & PIP3_2 & !PTEN_1 & STK11 & mTORC2ic | !AKT & CASP8 & HER2_2 & MYCt_1 & STK11 & mTORC2ic | !AKT & CASP8 & CycECDK2c & MYCt_1 & !PTEN_1 & STK11 & mTORC2ic | !AKT & ATF1 & CycECDK2c & HER2_2 & MYCt_1 & STAT3 & STK11 & mTORC2ic | !AKT & ATF1 & CASP8 & MYCt_1 & !PTEN_1 & STAT3 & STK11 & mTORC2ic
+PI3K_2,	FOXO3 & PI3K_1 & RBt & SRC | FOXO3 & INS & PI3K_1 & RBt | ERK_2 & INS & PI3K_1 & RBt | E2F_2 & INS & PI3K_1 & RBt | E2F_2 & FOXO3 & PI3K_1 & RBt | E2F_1 & PI3K_1 & RBt & SRC | E2F_1 & INS & PI3K_1 & RBt | E2F_1 & E2F_2 & PI3K_1 & RBt
+PIM,	p38
+PIP3_1,	JUN & NOTCH1 & TEAD | EGFRHER3c & NOTCH1 & TEAD | EGFRHER3c & JUN & NOTCH1
+PIP3_2,	!BAD & BIMt & PIP3_1 & !mTORC1
+PKCa,	GRB2
+PLCg,	PDK1pm
+PPARG,	ABL2t
+PRAS40,	EGF & PRAS40
+PRKAA2,	EGFRc & HER2HER3c_2
+PRKACA,	!EIF4EBP1 & !MYC_1
+PTEN_1,	!AKT & RBt & !Venetoclax
+PTEN_2,	PIP3_2 & PTEN_1 | HER2_1 & PTEN_1
+PTENt_1,	PTENt_1
+PTENt_2,	PTENt_1
+Palbociclib,	0
+Pertuzumab,	0
+Proliferation_1,	!AKT & HER3_2 & PIP3_2 & !RB_3 | !AKT & HER3_2 & !MCL1 & !RB_3
+Proliferation_2,	FOXO3 & Proliferation_1
+Proliferation_3,	JAK1 & Proliferation_2 | CTNNB1 & Proliferation_2
+Proliferation_4,	PIP3_1 & Proliferation_3
+RAC1,	ESR1_1 & FADD & FOXO3 | BAX
+RAF1_1,	!AKT & GSK3B & !Tamoxifen | !AKT & GSK3B & MYCit & p21it_2 | !AKT & GSK3B & HER3_1 & p21it_2 | !AKT & GSK3B & !Gefitinib & MYCit | !AKT & GSK3B & !Gefitinib & HER3_1 | !AKT & EGF & GSK3B & p21it_2 | !AKT & EGF & GSK3B & !Gefitinib
+RAF1_2,	CDK46 & PTENt_1 & RAF1_1
+RAS_1,	HER3_2 & !PIM & RB_2 | ERK_2 & HER3_2 & !PIM | BID & HER3_2 & !PIM
+RAS_2,	E2F_1 & !Neratinib & RAS_1 & SRC & YAP1 | E2F_1 & MDM2 & !Neratinib & RAS_1 & YAP1
+RAS_3,	!CDKN2A & DLL & RAS_2 & !S6K | !CDKN2A & DLL & MEK_2 & RAC1 & RAS_2
+RB_1,	ERtranscription_2
+RB_2,	!AKT & RB_1
+RB_3,	RB_2 & p21t
+RBt,	RBt
+RELA,	!PTEN_1
+RHEB,	PI3K_1
+RPS6,	!MCL1
+S63845,	0
+S6K,	HER2_1
+SGK1,	ERK_1 & !Erlotinib
+SGK1t,	SGK1t
+SOS,	PIP3_1
+SRC,	FOXA1 & PIP3_2 | EGFRc & PIP3_2 | EGFRc & FOXA1
+STAT1,	TCF7L2 | PIP3_1 | NF2
+STAT3,	MYCt_2 & RAC1 | EGFRc & RAC1 | EGFRc & ERK_2
+STAT5,	!NF1 & !SGK1
+STK11,	!Erlotinib
+TCF7L2,	RAF1_1 & TRADD
+TEAD,	Translation
+TRADD,	ABL1
+TSC2,	!AKT & !Apoptosis & BCLXLt & FOXO3 & HER2_2 & S6K & Translation & !p27 & !pRB_1 | !AKT & !Apoptosis & BCLXLt & FOXA1it & FOXO3 & HER2_2 & !p27 & !pRB_1 | !ABL1 & !AKT & !Apoptosis & BCLXLt & HER2_2 & S6K & !p27 & !pRB_1 | !ABL1 & !AKT & !Apoptosis & BCLXLt & FOXO3 & S6K & Translation & !p27 & !pRB_1 | !ABL1 & !AKT & !Apoptosis & BCLXLt & FOXA1it & FOXO3 & S6K & !p27 & !pRB_1
+TWIST1,	MYC_1 & !Tamoxifen | E2F_3 & !Tamoxifen | E2F_3 & MYC_1
+Tamoxifen,	0
+Trametinib,	0
+Translation,	p21it_1 | !PRKACA
+Trastuzumab,	0
+Venetoclax,	0
+WNT1,	WNT1
+YAP1,	CREB1
+mTORC1,	PIM | FAS
+mTORC2ic,	mTORC2ic
+mTORC2pm,	ES | CEBPB
+p21,	RB_3
+p21it_1,	p21it_1
+p21it_2,	p21it_1 & p21it_2
+p21t,	PIP3_1 & p53 | IRS1 & p53 | !AKTinh & PIP3_1 & SGK1 | !AKTinh & IRS1 & PIP3_1 | !AKT & p53 | !AKT & PIP3_1 & SGK1 | !AKT & !AKTinh & PIP3_1 | !AKT & !AKTinh & IRS1
+p27,	IL1B & !PIM | FOXO3
+p27it,	p27it
+p27t,	IL6R
+p38,	p38 | IGF1Rit_1
+p53,	p53 | IGF1R_2 & !Ipatasertib | ERK_2 & !Ipatasertib & YAP1 | ERK_2 & IGF1R_2 | E2F_3 & NFKB | E2F_3 & IGF1R_2 & YAP1
+pRB_1,	GRB2 & RAS_3 & p27t
+pRB_2,	!FOXO3ub & HSP90AA1 & pRB_1
+pRB_3,	!Everolimus & !S6K & pRB_2
+Ran 100 iterations, generated 10000 models, mutated 110 functions. Elapsed: 0:05:30.138179
+
+-----modified functions-----
+
+  ABL1
+    base:  !BCL2 & CycECDK2c & ESR1_1 & MYOD1 & !SRC
+    start: (same as base)
+    final: ESR1_1 & MYOD1 & !SRC | CycECDK2c & ESR1_1 | !BCL2 & ESR1_1 & MYOD1
+
+  ABL2
+    base:  AKT & AXIN1
+    start: (same as base)
+    final: AXIN1 | AKT
+
+  AKT
+    base:  AKT & CREB1 & HER3_1 & !MYC_2 & !NF1 & PIP3_2 & Translation & mTORC1
+    start: (same as base)
+    final: HER3_1 & PIP3_2 & mTORC1 | HER3_1 & !NF1 & mTORC1 | CREB1 & HER3_1 & mTORC1 | AKT & HER3_1 & Translation & mTORC1 | AKT & HER3_1 & !MYC_2 & mTORC1
+
+  Apoptosis
+    base:  ESR1_2 & HER3_1 & !NF2
+    start: (same as base)
+    final: ESR1_2 & HER3_1
+
+  BAK1
+    base:  !BCLXL & CREB1 & HER2HER2c & HER2HER3c_1 & MCL1t
+    start: (same as base)
+    final: CREB1 & HER2HER2c & HER2HER3c_1 & MCL1t | !BCLXL & CREB1 & HER2HER3c_1 & MCL1t
+
+  BAX
+    base:  BAX & CycD1CDK46c_2 & !ERK_1 & !ERK_2 & MYCtargets_1 & !Neratinib & !PRKACA
+    start: (same as base)
+    final: !Neratinib | CycD1CDK46c_2 & MYCtargets_1 | BAX & CycD1CDK46c_2 & !ERK_1 & !ERK_2
+
+  BCL2
+    base:  AKT & ER & !ERK_1 & ESR1_1 & ESR1_2 & !GSK3B & HER2_2 & PLCg & SRC
+    start: (same as base)
+    final: ESR1_2 & HER2_2 & PLCg | ESR1_2 & !GSK3B & SRC | ESR1_2 & !GSK3B & PLCg | ESR1_2 & !GSK3B & HER2_2 | ESR1_1 & !GSK3B | ESR1_1 & ESR1_2 & PLCg & SRC | !ERK_1 & ESR1_2 & HER2_2 | !ERK_1 & ESR1_2 & !GSK3B | !ERK_1 & ESR1_1 & ESR1_2 | ER & !GSK3B | ER & ESR1_1 & ESR1_2 & PLCg | ER & !ERK_1 & ESR1_1 | AKT & ESR1_2 & SRC | AKT & ESR1_2 & PLCg | AKT & ESR1_2 & HER2_2 | AKT & ESR1_1 | AKT & !ERK_1 & ESR1_2 | AKT & ER & SRC | AKT & ER & HER2_2 | AKT & ER & ESR1_2 | AKT & ER & !ERK_1
+
+  BCLXL
+    base:  EGFRHER3c & INSR & JAK2 & PDK1pm & SRC
+    start: (same as base)
+    final: JAK2 & PDK1pm & SRC | INSR & PDK1pm | EGFRHER3c & PDK1pm
+
+  BIM
+    base:  EGFR & HER2HER2c & RHEB & p53
+    start: (same as base)
+    final: EGFR & p53 | EGFR & RHEB | EGFR & HER2HER2c
+
+  BIMt
+    base:  FOXO3 & PDK1ic & SRC
+    start: (same as base)
+    final: FOXO3 & SRC | FOXO3 & PDK1ic
+
+  CASP3
+    base:  CDK46 & ERK_1
+    start: (same as base)
+    final: ERK_1
+
+  CASP8
+    base:  !Alpelisib & HER2HER3c_2 & HER3_2 & KMT2D
+    start: (same as base)
+    final: HER2HER3c_2 & HER3_2 & KMT2D | !Alpelisib & KMT2D | !Alpelisib & HER3_2 | !Alpelisib & HER2HER3c_2
+
+  CASP9
+    base:  ERK_1 & !MYOG & PI3K_1 & PI3K_2 & RAS_2 & SRC
+    start: (same as base)
+    final: PI3K_1 & PI3K_2 | ERK_1 & PI3K_1
+
+  CDKN2A
+    base:  PI3K_1 & PTEN_1
+    start: (same as base)
+    final: PTEN_1 | PI3K_1
+
+  CREB1
+    base:  CTNNB1 & !ERK_2 & NICD & PI3K_2
+    start: (same as base)
+    final: CTNNB1 & !ERK_2 & NICD
+
+  CTNNB1
+    base:  HER2HER3c_2 & NRG1 & STAT3
+    start: (same as base)
+    final: HER2HER3c_2 & STAT3 | HER2HER3c_2 & NRG1
+
+  CycB1
+    base:  !Dasatinib & IL6 & MYCtargets_1 & PIP3_1
+    start: (same as base)
+    final: IL6 & PIP3_1 | !Dasatinib & IL6
+
+  CycD1CDK46c_1
+    base:  !BCL2 & ERK_2 & !Lapatinib & MYCt_2 & MYCtargets_2 & !PTEN_2 & !Trametinib & WNT1 & p53
+    start: (same as base)
+    final: p53 | MYCtargets_2 & !Trametinib & WNT1 | MYCtargets_2 & !PTEN_2 | MYCt_2 & MYCtargets_2 & WNT1 | !Lapatinib & !Trametinib | !Lapatinib & !PTEN_2 | !Lapatinib & MYCt_2 & MYCtargets_2 | ERK_2 & MYCtargets_2 & !Trametinib | ERK_2 & !Lapatinib & MYCt_2 | !BCL2 & !Lapatinib & MYCt_2 & WNT1 | !BCL2 & ERK_2 & MYCt_2 & MYCtargets_2
+
+  CycD1CDK46c_2
+    base:  CycD1CDK46c_1 & ESR1_2 & MAPK8 & MOMP & NFKB & RAS_2 & !RB_2 & !SGK1
+    start: (same as base)
+    final: CycD1CDK46c_1 & MOMP & RAS_2 & !RB_2 & !SGK1 | CycD1CDK46c_1 & MOMP & NFKB & !RB_2 & !SGK1 | CycD1CDK46c_1 & MAPK8 & MOMP & !RB_2 & !SGK1 | CycD1CDK46c_1 & ESR1_2 & MOMP & !RB_2 & !SGK1 | CycD1CDK46c_1 & ESR1_2 & MAPK8 & MOMP & RAS_2 & !SGK1 | CycD1CDK46c_1 & ESR1_2 & MAPK8 & MOMP & NFKB & !SGK1
+
+  CycD1_1
+    base:  !ERK_1 & !Erlotinib & HRAS & NEDD4L & NOTCH1 & NRG1 & STAT5
+    start: (same as base)
+    final: !ERK_1 & STAT5 | !ERK_1 & HRAS & NRG1 | !ERK_1 & HRAS & NEDD4L | !ERK_1 & !Erlotinib & HRAS
+
+  CycD1_2
+    base:  AKT & !BCLXL & CYCS & CycD1_1 & ERtranscription_2 & FOXO3 & !HEY1 & !Pertuzumab
+    start: (same as base)
+    final: CycD1_1 & !HEY1 | CYCS & CycD1_1 & ERtranscription_2 & !Pertuzumab | !BCLXL & CycD1_1 & !Pertuzumab | !BCLXL & CycD1_1 & ERtranscription_2 | AKT & CycD1_1 & FOXO3 & !Pertuzumab | AKT & CYCS & CycD1_1 & !Pertuzumab | AKT & !BCLXL & CYCS & CycD1_1 & FOXO3
+
+  CycECDK2c
+    base:  !Lapatinib & !MEK_2 & PRKACA
+    start: (same as base)
+    final: !Lapatinib
+
+  CycECDK2t
+    base:  ESR1_1 & JUN & MYCit
+    start: (same as base)
+    final: JUN | ESR1_1
+
+  E2F_3
+    base:  CycD1CDK46c_2 & E2F_2 & E2F_3
+    start: (same as base)
+    final: E2F_2
+
+  EGFR
+    base:  MYC_2 & RAF1_2
+    start: (same as base)
+    final: RAF1_2 | MYC_2
+
+  EGFRHER3c
+    base:  CycD1CDK46c_1 & CycD1_2 & CycECDK2c & ERK_2 & !NF1 & RAF1_2 & !S63845 & S6K
+    start: (same as base)
+    final: !NF1 & !S63845 & S6K | ERK_2 & !S63845 & S6K | CycECDK2c & !NF1 & !S63845 | CycECDK2c & ERK_2 & !S63845 | CycD1_2 & !NF1 & RAF1_2 & !S63845 | CycD1_2 & ERK_2 & RAF1_2 & !S63845 | CycD1CDK46c_1 & !S63845 & S6K | CycD1CDK46c_1 & !NF1 & RAF1_2 & !S63845 | CycD1CDK46c_1 & CycECDK2c & !S63845 | CycD1CDK46c_1 & CycD1_2 & RAF1_2 & !S63845
+
+  EGFRc
+    base:  EGFR & !ERK_1 & FOXO1 & !GSK3B & HER3it & S6K & TCF7L2 & TEAD
+    start: (same as base)
+    final: !ERK_1 & S6K & TCF7L2 & TEAD | !ERK_1 & !GSK3B & S6K & TEAD | !ERK_1 & !GSK3B & HER3it & S6K | !ERK_1 & FOXO1 & S6K & TEAD | !ERK_1 & FOXO1 & HER3it & TEAD | !ERK_1 & FOXO1 & !GSK3B | EGFR & !ERK_1 & S6K & TEAD | EGFR & !ERK_1 & !GSK3B & S6K
+
+  ERK_1
+    base:  GSK3B & !SRC
+    start: (same as base)
+    final: GSK3B
+
+  ERtranscription_1
+    base:  EGFRc & FZD & NICD
+    start: (same as base)
+    final: FZD & NICD | EGFRc
+
+  ERtranscription_2
+    base:  E2F_2 & !ERK_2 & ERtranscription_1 & NFKB & !PTEN_1 & !TWIST1
+    start: (same as base)
+    final: ERtranscription_1 & NFKB & !PTEN_1 | !ERK_2 & ERtranscription_1 & NFKB & !TWIST1 | E2F_2 & ERtranscription_1 & NFKB
+
+  ESR1_1
+    base:  !BAD & EGFR & !ERK_1 & !ERK_2 & !Erlotinib & HER2_1 & JAK2 & MYCt_1
+    start: (same as base)
+    final: !Erlotinib & HER2_1 | !ERK_2 & HER2_1 & JAK2 & MYCt_1 | EGFR & !Erlotinib | EGFR & !ERK_1 & JAK2 | !BAD & JAK2 & MYCt_1 | !BAD & HER2_1 & MYCt_1 | !BAD & !ERK_1 & !Erlotinib | !BAD & !ERK_1 & !ERK_2 & MYCt_1 | !BAD & EGFR & HER2_1 & JAK2 | !BAD & EGFR & !ERK_2 & MYCt_1 | !BAD & EGFR & !ERK_1 & MYCt_1
+
+  ESR1_2
+    base:  CASP9 & CycD1CDK46c_1 & E2F_3 & ESR1_1 & FOXO3 & !GSK3B & IL1B & RAS_1 & p53
+    start: (same as base)
+    final: ESR1_1 & !GSK3B & RAS_1 & p53 | ESR1_1 & !GSK3B & IL1B & p53 | ESR1_1 & FOXO3 & !GSK3B & IL1B & RAS_1 | E2F_3 & ESR1_1 & p53 | E2F_3 & ESR1_1 & FOXO3 & IL1B | E2F_3 & ESR1_1 & FOXO3 & !GSK3B & RAS_1 | CycD1CDK46c_1 & ESR1_1 & p53 | CycD1CDK46c_1 & ESR1_1 & FOXO3 & IL1B & RAS_1 | CycD1CDK46c_1 & ESR1_1 & FOXO3 & !GSK3B | CycD1CDK46c_1 & E2F_3 & ESR1_1 & IL1B & RAS_1 | CycD1CDK46c_1 & E2F_3 & ESR1_1 & !GSK3B & IL1B | CycD1CDK46c_1 & E2F_3 & ESR1_1 & FOXO3 | CASP9 & ESR1_1 & p53 | CASP9 & ESR1_1 & FOXO3 & IL1B & RAS_1 | CASP9 & ESR1_1 & FOXO3 & !GSK3B & RAS_1 | CASP9 & E2F_3 & ESR1_1 & IL1B & RAS_1 | CASP9 & E2F_3 & ESR1_1 & !GSK3B & IL1B | CASP9 & E2F_3 & ESR1_1 & FOXO3 | CASP9 & CycD1CDK46c_1 & ESR1_1 & FOXO3 & IL1B
+
+  FADD
+    base:  AKT & E2F_1
+    start: (same as base)
+    final: E2F_1 | AKT
+
+  FOXA1
+    base:  IRS1 & !RB_2
+    start: (same as base)
+    final: !RB_2 | IRS1
+
+  FOXO1
+    base:  HER2HER3c_1 & !Neratinib
+    start: (same as base)
+    final: !Neratinib | HER2HER3c_1
+
+  FOXO3
+    base:  CTNNB1 & JAK2 & !NF1 & PI3K_2
+    start: (same as base)
+    final: !NF1 | JAK2 | CTNNB1
+
+  GRB2
+    base:  !BIM & CREB1 & CycB1 & FOXO3 & HER3_1 & PI3K_2 & pRB_1
+    start: (same as base)
+    final: FOXO3 & pRB_1 | CycB1 & FOXO3 & PI3K_2 | CycB1 & FOXO3 & HER3_1 | CREB1 & CycB1 & FOXO3 | !BIM & pRB_1 | !BIM & CREB1 & CycB1 & PI3K_2
+
+  GSK3B
+    base:  !ERK_2 & GSK3B & MEK_1 & STAT5 & p53
+    start: (same as base)
+    final: !ERK_2 & MEK_1 & p53 | !ERK_2 & GSK3B & MEK_1
+
+  HER2HER2c
+    base:  IGF1R_1 & !Navitoclax & SOS & !p53
+    start: (same as base)
+    final: IGF1R_1 & !Navitoclax & SOS
+
+  HER2HER3c_1
+    base:  !ERK_2 & ERtranscription_1 & ESR1_1 & !Erlotinib & FOXO3 & IGF1Rit_2 & PI3K_1 & PI3K_2
+    start: (same as base)
+    final: ESR1_1 & !Erlotinib & FOXO3 & IGF1Rit_2 & PI3K_1 & PI3K_2 | ERtranscription_1 & FOXO3 & IGF1Rit_2 & PI3K_2 | ERtranscription_1 & !Erlotinib & FOXO3 & PI3K_1 & PI3K_2 | ERtranscription_1 & ESR1_1 & FOXO3 & IGF1Rit_2 | ERtranscription_1 & ESR1_1 & !Erlotinib & FOXO3 & PI3K_2 | ERtranscription_1 & ESR1_1 & !Erlotinib & FOXO3 & PI3K_1 | !ERK_2 & FOXO3 & IGF1Rit_2 & PI3K_2 | !ERK_2 & !Erlotinib & FOXO3 & PI3K_2 | !ERK_2 & ERtranscription_1 & FOXO3 & PI3K_2 | !ERK_2 & ERtranscription_1 & !Erlotinib & FOXO3
+
+  HER2HER3c_2
+    base:  !ERK_2 & FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & SOS & SRC & STAT3 & !Trastuzumab
+    start: (same as base)
+    final: !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & SOS & SRC & STAT3 & !Trastuzumab | FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & SOS & STAT3 & !Trastuzumab | !ERK_2 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & SOS & STAT3 & !Trastuzumab | !ERK_2 & !GATA3 & HER2HER3c_1 & HER2_2 & IGF1Rit_1 & INSR & !Trastuzumab | !ERK_2 & FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & SOS & SRC & STAT3 & !Trastuzumab | !ERK_2 & FOXO3 & !GATA3 & HER2HER3c_1 & HER2_2 & INSR & SRC & STAT3 & !Trastuzumab
+
+  HER2_2
+    base:  ERK_1 & HER2_1
+    start: (same as base)
+    final: HER2_1
+
+  HER3_1
+    base:  AKT & EGFR & !Fulvestrant & SRC
+    start: (same as base)
+    final: EGFR & !Fulvestrant & SRC
+
+  HRAS
+    base:  !Alpelisib & !DVL & ES & FASLG & !SGK1 & !p21
+    start: (same as base)
+    final: !Alpelisib & !DVL & FASLG & !SGK1 & !p21
+
+  IGF1R_1
+    base:  !CDKN2A & ESR1_2 & IL6R & MOMP & PI3K_1 & PIM & !SRC
+    start: (same as base)
+    final: MOMP & PI3K_1 & !SRC | IL6R & MOMP & !SRC | ESR1_2 & IL6R & MOMP | !CDKN2A & ESR1_2 & MOMP & !SRC
+
+  IGF1R_2
+    base:  CASP3 & FOXO3 & IGF1R_1 & JUN & !MDM2 & PI3K_1 & PIP3_1 & RAS_2 & !pRB_2
+    start: (same as base)
+    final: CASP3 & IGF1R_1 & JUN & !MDM2 & PI3K_1 & PIP3_1 & RAS_2 & !pRB_2 | CASP3 & FOXO3 & IGF1R_1 & !MDM2 & PI3K_1 & PIP3_1 & RAS_2 & !pRB_2
+
+  IL6R
+    base:  !NF1 & !RB_1
+    start: (same as base)
+    final: !RB_1
+
+  IRS1
+    base:  !BCLXL & !KRT14 & RB_1 & RPS6
+    start: (same as base)
+    final: !BCLXL
+
+  JUN
+    base:  ERK_2 & !GSK3B & JUN & !MYC_1
+    start: (same as base)
+    final: !GSK3B | ERK_2 & JUN & !MYC_1
+
+  LCK
+    base:  EIF4 & LCK
+    start: (same as base)
+    final: EIF4
+
+  MCL1
+    base:  ATF1 & BIM & ERK_1 & !PAK1 & PI3K_2 & PIM
+    start: (same as base)
+    final: BIM & !PAK1 & PI3K_2 & PIM | BIM & ERK_1 & !PAK1 & PIM | ATF1 & ERK_1 & !PAK1 & PI3K_2 & PIM | ATF1 & BIM & !PAK1 & PIM | ATF1 & BIM & ERK_1 & !PAK1
+
+  MEK_1
+    base:  GSK3B & PI3K_2 & RAS_1
+    start: (same as base)
+    final: PI3K_2 & RAS_1 | GSK3B & PI3K_2
+
+  MEK_2
+    base:  !Dasatinib & MEK_1 & !PIM & PIP3_1
+    start: (same as base)
+    final: MEK_1 & PIP3_1 | MEK_1 & !PIM | !Dasatinib & MEK_1
+
+  MOMP
+    base:  BID & ERK_1
+    start: (same as base)
+    final: ERK_1 | BID
+
+  MYC_1
+    base:  CASP7 & ER & ERtranscription_1 & !Gefitinib & !Lapatinib & PDK1pm & S6K
+    start: (same as base)
+    final: ER & !Gefitinib & S6K | ER & !Gefitinib & !Lapatinib & PDK1pm | ER & ERtranscription_1 & !Gefitinib | CASP7 & ER & !Lapatinib & S6K | CASP7 & ER & !Lapatinib & PDK1pm | CASP7 & ER & !Gefitinib & PDK1pm | CASP7 & ER & ERtranscription_1 & !Lapatinib
+
+  MYC_2
+    base:  !AKT & CASP9 & CycECDK2t & ERtranscription_1 & MYC_1 & !NF1 & PIP3_2 & !RB_1
+    start: (same as base)
+    final: !AKT & CycECDK2t & MYC_1 & PIP3_2 & !RB_1 | !AKT & CycECDK2t & MYC_1 & !NF1 & !RB_1 | !AKT & CycECDK2t & MYC_1 & !NF1 & PIP3_2 | !AKT & CycECDK2t & ERtranscription_1 & MYC_1 & PIP3_2 | !AKT & CycECDK2t & ERtranscription_1 & MYC_1 & !NF1 | !AKT & CASP9 & CycECDK2t & MYC_1
+
+  MYCt_1
+    base:  BCL2t & !Dasatinib & ERK_2 & !Navitoclax & PIP3_1 & !Trametinib
+    start: (same as base)
+    final: BCL2t & !Navitoclax & PIP3_1 & !Trametinib | BCL2t & !Dasatinib & ERK_2 & !Navitoclax & !Trametinib
+
+  MYCt_2
+    base:  !BIM & CycD1_1 & !ERK_1 & !GSK3B & MYCt_1 & !PTEN_2 & !RB_3
+    start: (same as base)
+    final: CycD1_1 & !GSK3B & MYCt_1 & !PTEN_2 | CycD1_1 & !ERK_1 & MYCt_1 & !PTEN_2 & !RB_3 | !BIM & CycD1_1 & MYCt_1 & !PTEN_2 & !RB_3 | !BIM & CycD1_1 & !ERK_1 & MYCt_1
+
+  MYCtargets_1
+    base:  !AKT & FOXO3 & RPS6
+    start: (same as base)
+    final: !AKT
+
+  MYCtargets_2
+    base:  !Fulvestrant & !HES1 & MYCtargets_1 & p53
+    start: (same as base)
+    final: MYCtargets_1 & p53 | !Fulvestrant & MYCtargets_1
+
+  MYOD1
+    base:  ERK_1 & ESR1_2 & !MYC_2
+    start: (same as base)
+    final: ERK_1
+
+  MYOG
+    base:  BAK1 & DVL
+    start: (same as base)
+    final: DVL | BAK1
+
+  NEDD4L
+    base:  ABL2 & E2F_3 & ERtranscription_2
+    start: (same as base)
+    final: E2F_3 & ERtranscription_2
+
+  NF1
+    base:  HER3_1 & JUN
+    start: (same as base)
+    final: HER3_1
+
+  NFKB
+    base:  ERtranscription_2 & INS & MYC_1 & PIP3_2
+    start: (same as base)
+    final: INS & MYC_1 | ERtranscription_2 & PIP3_2
+
+  NICD
+    base:  !Lapatinib & SOS
+    start: (same as base)
+    final: SOS | !Lapatinib
+
+  NOS3
+    base:  !ERK_1 & ERtranscription_2
+    start: (same as base)
+    final: !ERK_1
+
+  NOTCH1
+    base:  CycD1CDK46c_2 & IGF1 & RAC1
+    start: (same as base)
+    final: RAC1 | IGF1
+
+  PAK1
+    base:  EGFRHER3c & FOXO3 & HER2_2
+    start: (same as base)
+    final: FOXO3 | EGFRHER3c & HER2_2
+
+  PAX7
+    base:  PRKAA2 & !PTEN_2
+    start: (same as base)
+    final: PRKAA2
+
+  PDK1pm
+    base:  IRS1 & !Lapatinib
+    start: (same as base)
+    final: !Lapatinib
+
+  PI3K_1
+    base:  !AKT & ATF1 & CASP8 & CycECDK2c & HER2_2 & MYCt_1 & PIP3_2 & !PTEN_1 & STAT3 & STK11 & mTORC2ic
+    start: (same as base)
+    final: !AKT & HER2_2 & MYCt_1 & !PTEN_1 & STK11 & mTORC2ic | !AKT & CASP8 & MYCt_1 & PIP3_2 & !PTEN_1 & STK11 & mTORC2ic | !AKT & CASP8 & HER2_2 & MYCt_1 & STK11 & mTORC2ic | !AKT & CASP8 & CycECDK2c & MYCt_1 & !PTEN_1 & STK11 & mTORC2ic | !AKT & ATF1 & CycECDK2c & HER2_2 & MYCt_1 & STAT3 & STK11 & mTORC2ic | !AKT & ATF1 & CASP8 & MYCt_1 & !PTEN_1 & STAT3 & STK11 & mTORC2ic
+
+  PI3K_2
+    base:  E2F_1 & E2F_2 & ERK_2 & FOXO3 & INS & PI3K_1 & RBt & SRC
+    start: (same as base)
+    final: FOXO3 & PI3K_1 & RBt & SRC | FOXO3 & INS & PI3K_1 & RBt | ERK_2 & INS & PI3K_1 & RBt | E2F_2 & INS & PI3K_1 & RBt | E2F_2 & FOXO3 & PI3K_1 & RBt | E2F_1 & PI3K_1 & RBt & SRC | E2F_1 & INS & PI3K_1 & RBt | E2F_1 & E2F_2 & PI3K_1 & RBt
+
+  PIP3_1
+    base:  EGFRHER3c & JUN & NOTCH1 & TEAD
+    start: (same as base)
+    final: JUN & NOTCH1 & TEAD | EGFRHER3c & NOTCH1 & TEAD | EGFRHER3c & JUN & NOTCH1
+
+  PLCg
+    base:  PDK1pm & !PTEN_2
+    start: (same as base)
+    final: PDK1pm
+
+  PPARG
+    base:  ABL2t & Translation
+    start: (same as base)
+    final: ABL2t
+
+  PRAS40
+    base:  EGF & HER2_1 & PRAS40
+    start: (same as base)
+    final: EGF & PRAS40
+
+  PTEN_1
+    base:  !AKT & PTEN_1 & RBt & !Venetoclax
+    start: (same as base)
+    final: !AKT & RBt & !Venetoclax
+
+  PTEN_2
+    base:  EIF4 & HER2_1 & PIP3_2 & PTEN_1
+    start: (same as base)
+    final: PIP3_2 & PTEN_1 | HER2_1 & PTEN_1
+
+  Proliferation_1
+    base:  !AKT & HER3_2 & !MCL1 & PIP3_2 & !RB_3
+    start: (same as base)
+    final: !AKT & HER3_2 & PIP3_2 & !RB_3 | !AKT & HER3_2 & !MCL1 & !RB_3
+
+  Proliferation_2
+    base:  FOXO3 & HRAS & Proliferation_1
+    start: (same as base)
+    final: FOXO3 & Proliferation_1
+
+  Proliferation_3
+    base:  CTNNB1 & JAK1 & MYC_2 & Proliferation_2 & RPS6
+    start: (same as base)
+    final: JAK1 & Proliferation_2 | CTNNB1 & Proliferation_2
+
+  Proliferation_4
+    base:  ERK_2 & PIP3_1 & !PTEN_1 & Proliferation_3
+    start: (same as base)
+    final: PIP3_1 & Proliferation_3
+
+  RAC1
+    base:  BAX & ESR1_1 & FADD & FOXO3
+    start: (same as base)
+    final: ESR1_1 & FADD & FOXO3 | BAX
+
+  RAF1_1
+    base:  !AKT & ATF1 & EGF & GSK3B & !Gefitinib & HER3_1 & MYCit & !Tamoxifen & p21it_2
+    start: (same as base)
+    final: !AKT & GSK3B & !Tamoxifen | !AKT & GSK3B & MYCit & p21it_2 | !AKT & GSK3B & HER3_1 & p21it_2 | !AKT & GSK3B & !Gefitinib & MYCit | !AKT & GSK3B & !Gefitinib & HER3_1 | !AKT & EGF & GSK3B & p21it_2 | !AKT & EGF & GSK3B & !Gefitinib
+
+  RAF1_2
+    base:  ABL1 & CDK46 & E2F_2 & EIF4 & INS & !PTEN_2 & PTENt_1 & RAF1_1 & WNT1
+    start: (same as base)
+    final: CDK46 & PTENt_1 & RAF1_1
+
+  RAS_1
+    base:  BID & ERK_2 & HER3_2 & !PIM & PIP3_2 & RB_2
+    start: (same as base)
+    final: HER3_2 & !PIM & RB_2 | ERK_2 & HER3_2 & !PIM | BID & HER3_2 & !PIM
+
+  RAS_2
+    base:  E2F_1 & ERK_2 & MDM2 & !Neratinib & RAS_1 & SRC & YAP1
+    start: (same as base)
+    final: E2F_1 & !Neratinib & RAS_1 & SRC & YAP1 | E2F_1 & MDM2 & !Neratinib & RAS_1 & YAP1
+
+  RAS_3
+    base:  !CDKN2A & DLL & MEK_2 & MYC_2 & RAC1 & RAS_2 & !S6K
+    start: (same as base)
+    final: !CDKN2A & DLL & RAS_2 & !S6K | !CDKN2A & DLL & MEK_2 & RAC1 & RAS_2
+
+  RB_1
+    base:  E2F_2 & ERtranscription_2
+    start: (same as base)
+    final: ERtranscription_2
+
+  S6K
+    base:  HER2_1 & MYC_1 & pRB_3
+    start: (same as base)
+    final: HER2_1
+
+  SGK1
+    base:  AKT & ERK_1 & !Erlotinib
+    start: (same as base)
+    final: ERK_1 & !Erlotinib
+
+  SRC
+    base:  EGFRc & FOXA1 & PIP3_2
+    start: (same as base)
+    final: FOXA1 & PIP3_2 | EGFRc & PIP3_2 | EGFRc & FOXA1
+
+  STAT1
+    base:  NF2 & PIP3_1 & TCF7L2
+    start: (same as base)
+    final: TCF7L2 | PIP3_1 | NF2
+
+  STAT3
+    base:  EGFRc & ERK_2 & MYCt_2 & RAC1
+    start: (same as base)
+    final: MYCt_2 & RAC1 | EGFRc & RAC1 | EGFRc & ERK_2
+
+  STAT5
+    base:  ERtranscription_1 & !NF1 & !SGK1
+    start: (same as base)
+    final: !NF1 & !SGK1
+
+  STK11
+    base:  !Erlotinib & MYC_2 & NOTCH1
+    start: (same as base)
+    final: !Erlotinib
+
+  TSC2
+    base:  !ABL1 & !AKT & !Apoptosis & BCLXLt & FOXA1it & FOXO3 & HER2_2 & S6K & Translation & !p27 & !pRB_1
+    start: (same as base)
+    final: !AKT & !Apoptosis & BCLXLt & FOXO3 & HER2_2 & S6K & Translation & !p27 & !pRB_1 | !AKT & !Apoptosis & BCLXLt & FOXA1it & FOXO3 & HER2_2 & !p27 & !pRB_1 | !ABL1 & !AKT & !Apoptosis & BCLXLt & HER2_2 & S6K & !p27 & !pRB_1 | !ABL1 & !AKT & !Apoptosis & BCLXLt & FOXO3 & S6K & Translation & !p27 & !pRB_1 | !ABL1 & !AKT & !Apoptosis & BCLXLt & FOXA1it & FOXO3 & S6K & !p27 & !pRB_1
+
+  TWIST1
+    base:  E2F_3 & MYC_1 & !Tamoxifen
+    start: (same as base)
+    final: MYC_1 & !Tamoxifen | E2F_3 & !Tamoxifen | E2F_3 & MYC_1
+
+  Translation
+    base:  !PRKACA & p21it_1
+    start: (same as base)
+    final: p21it_1 | !PRKACA
+
+  mTORC1
+    base:  FAS & PIM & !STAT1
+    start: (same as base)
+    final: PIM | FAS
+
+  mTORC2pm
+    base:  CEBPB & ES
+    start: (same as base)
+    final: ES | CEBPB
+
+  p21
+    base:  !ERK_2 & RB_3
+    start: (same as base)
+    final: RB_3
+
+  p21t
+    base:  !AKT & !AKTinh & IRS1 & PIP3_1 & SGK1 & p53
+    start: (same as base)
+    final: PIP3_1 & p53 | IRS1 & p53 | !AKTinh & PIP3_1 & SGK1 | !AKTinh & IRS1 & PIP3_1 | !AKT & p53 | !AKT & PIP3_1 & SGK1 | !AKT & !AKTinh & PIP3_1 | !AKT & !AKTinh & IRS1
+
+  p27
+    base:  FOXO3 & IL1B & !PIM
+    start: (same as base)
+    final: IL1B & !PIM | FOXO3
+
+  p27t
+    base:  BIMit & IL6R
+    start: (same as base)
+    final: IL6R
+
+  p38
+    base:  IGF1Rit_1 & p38
+    start: (same as base)
+    final: p38 | IGF1Rit_1
+
+  p53
+    base:  E2F_3 & ERK_2 & ESR1_2 & IGF1R_2 & !Ipatasertib & NFKB & YAP1 & p53
+    start: (same as base)
+    final: p53 | IGF1R_2 & !Ipatasertib | ERK_2 & !Ipatasertib & YAP1 | ERK_2 & IGF1R_2 | E2F_3 & NFKB | E2F_3 & IGF1R_2 & YAP1
+
+  pRB_1
+    base:  GRB2 & !PRKACA & RAS_3 & p27t
+    start: (same as base)
+    final: GRB2 & RAS_3 & p27t
+
+  pRB_2
+    base:  !FOXO3ub & HSP90AA1 & PTENt_2 & pRB_1
+    start: (same as base)
+    final: !FOXO3ub & HSP90AA1 & pRB_1
+
+110 out of 212 functions differ among base, best start, and final
