@@ -12,6 +12,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
@@ -31,16 +32,26 @@ CONDITION_MARKS = {
     for name, graph, data in CONDITIONS
 }
 CONDITION_ROWS = ("Scramble graph", "Scramble data")
+# Color by (scramble graph, scramble data): --, -+, +-, ++.
+CONDITION_COLORS = {
+    "real_x_real": "#0072B2",
+    "real_x_scramble_data": "#E69F00",
+    "scramble_x_real": "#009E73",
+    "scramble_x_scramble": "#D55E00",
+}
 # Closer lane spacing, with extra side margin left of the first and right of the last box.
 CONDITION_POSITIONS = (1.2, 1.95, 2.7, 3.45)
 CONDITION_XLIM = (0.55, 4.05)
 BOX_WIDTH = 0.4
 # Keep per-seed dots clustered on the box, independent of seed count.
 DOT_SPAN = 0.26
-DOT_ALPHA = 0.35
+DOT_ALPHA = 0.55
+BOX_FILL_ALPHA = 0.28
 CONTROL_CONDITION = "real_x_real"
 # Two-sided Wilcoxon signed-rank, paired by seed against real × real.
 PVALUE_TEST = "wilcoxon_signed_rank"
+TRAIN_TITLE = "Training score on real/scrambled 80%"
+VALID_TITLE = "Validation score on held-out real 20%"
 
 
 def load_scores(run_dir: Path) -> list[dict[str, str]]:
@@ -213,20 +224,13 @@ def draw_boxplot(
     grouped: dict[str, list[tuple[int, float]]],
     *,
     title: str,
-    ylabel: str,
+    ylabel: str | None,
 ) -> None:
-    """Draw a four-condition box plot with per-seed dots overlaid."""
+    """Draw a four-condition box plot with per-seed dots behind the boxes."""
     data = [
         [score for _seed, score in grouped[condition]]
         for condition in CONDITION_IDS
     ]
-    ax.boxplot(
-        data,
-        positions=CONDITION_POSITIONS,
-        widths=BOX_WIDTH,
-        showfliers=False,
-        medianprops={"color": "black", "linewidth": 1.5},
-    )
     for position, condition in zip(CONDITION_POSITIONS, CONDITION_IDS, strict=True):
         values = grouped[condition]
         n = len(values)
@@ -238,9 +242,43 @@ def draw_boxplot(
                 for i in range(n)
             ]
         ys = [score for _seed, score in values]
-        ax.scatter(xs, ys, color="black", s=22, alpha=DOT_ALPHA, zorder=3)
+        ax.scatter(
+            xs,
+            ys,
+            color=CONDITION_COLORS[condition],
+            s=22,
+            alpha=DOT_ALPHA,
+            zorder=1,
+        )
+    artists = ax.boxplot(
+        data,
+        positions=CONDITION_POSITIONS,
+        widths=BOX_WIDTH,
+        showfliers=False,
+        patch_artist=True,
+        medianprops={"color": "black", "linewidth": 1.5, "zorder": 3},
+        boxprops={"zorder": 2},
+        whiskerprops={"zorder": 2},
+        capprops={"zorder": 2},
+    )
+    for index, condition in enumerate(CONDITION_IDS):
+        color = CONDITION_COLORS[condition]
+        artists["boxes"][index].set_facecolor(to_rgba(color, BOX_FILL_ALPHA))
+        artists["boxes"][index].set_edgecolor(color)
+        artists["boxes"][index].set_linewidth(1.4)
+        artists["boxes"][index].set_zorder(2)
+        for whisker in artists["whiskers"][2 * index : 2 * index + 2]:
+            whisker.set_color(color)
+            whisker.set_linewidth(1.2)
+            whisker.set_zorder(2)
+        for cap in artists["caps"][2 * index : 2 * index + 2]:
+            cap.set_color(color)
+            cap.set_linewidth(1.2)
+            cap.set_zorder(2)
+        artists["medians"][index].set_zorder(3)
     ax.set_title(title)
-    ax.set_ylabel(ylabel, labelpad=2)
+    if ylabel is not None:
+        ax.set_ylabel(ylabel, labelpad=2)
     ax.set_xlim(*CONDITION_XLIM)
     ax.set_xticks(CONDITION_POSITIONS)
     ax.tick_params(axis="x", labelbottom=False, length=0)
@@ -249,11 +287,14 @@ def draw_boxplot(
 def annotate_control_brackets(
     ax: plt.Axes,
     comparisons: Sequence[dict[str, str]],
-) -> None:
+    *,
+    set_ylim: bool = True,
+    ylim: tuple[float, float] | None = None,
+) -> float:
     """Draw nested brackets from real × real to each other condition."""
     positions = dict(zip(CONDITION_IDS, CONDITION_POSITIONS, strict=True))
     x_control = positions[CONTROL_CONDITION]
-    ymin, ymax = ax.get_ylim()
+    ymin, ymax = ylim if ylim is not None else ax.get_ylim()
     span = ymax - ymin if ymax > ymin else 1.0
     bracket_height = 0.028 * span
     bracket_step = 0.11 * span
@@ -278,31 +319,36 @@ def annotate_control_brackets(
             clip_on=False,
         )
     top = y0 + (len(comparisons) - 1) * bracket_step + bracket_height + 0.12 * span
-    ax.set_ylim(ymin, top)
+    if set_ylim:
+        ax.set_ylim(ymin, top)
+    return top
 
 
-def annotate_condition_table(ax: plt.Axes) -> None:
-    """Draw biology-style +/- condition labels under the shared x axis."""
+def annotate_condition_table(ax: plt.Axes, *, show_row_labels: bool = True) -> None:
+    """Draw biology-style +/- condition labels under a condition axis."""
     ax.set_xlabel("")
     y0 = -0.10
     row_gap = 0.09
-    # Align the row labels with the left edge of the y-axis title.
-    fig = ax.figure
-    fig.canvas.draw()
-    ylabel_box = ax.yaxis.label.get_window_extent(fig.canvas.get_renderer())
-    label_x = ax.transAxes.inverted().transform((ylabel_box.x0, ylabel_box.y0))[0]
+    label_x = 0.0
+    if show_row_labels:
+        # Align the row labels with the left edge of the y-axis title.
+        fig = ax.figure
+        fig.canvas.draw()
+        ylabel_box = ax.yaxis.label.get_window_extent(fig.canvas.get_renderer())
+        label_x = ax.transAxes.inverted().transform((ylabel_box.x0, ylabel_box.y0))[0]
     for row_index, row_name in enumerate(CONDITION_ROWS):
         y = y0 - row_index * row_gap
-        ax.text(
-            label_x,
-            y,
-            row_name,
-            transform=ax.transAxes,
-            ha="left",
-            va="center",
-            fontsize=9,
-            clip_on=False,
-        )
+        if show_row_labels:
+            ax.text(
+                label_x,
+                y,
+                row_name,
+                transform=ax.transAxes,
+                ha="left",
+                va="center",
+                fontsize=9,
+                clip_on=False,
+            )
         for position, condition in zip(CONDITION_POSITIONS, CONDITION_IDS, strict=True):
             ax.text(
                 position,
@@ -315,6 +361,31 @@ def annotate_condition_table(ax: plt.Axes) -> None:
                 fontweight="bold",
                 clip_on=False,
             )
+
+
+def draw_score_panels(
+    train_ax: plt.Axes,
+    valid_ax: plt.Axes,
+    train: dict[str, list[tuple[int, float]]],
+    valid: dict[str, list[tuple[int, float]]],
+    train_comparisons: Sequence[dict[str, str]],
+    valid_comparisons: Sequence[dict[str, str]],
+) -> None:
+    """Draw training and validation box plots with control-comparison brackets."""
+    draw_boxplot(
+        train_ax,
+        train,
+        title=TRAIN_TITLE,
+        ylabel="Training score (%)",
+    )
+    annotate_control_brackets(train_ax, train_comparisons)
+    draw_boxplot(
+        valid_ax,
+        valid,
+        title=VALID_TITLE,
+        ylabel="Validation score (%)",
+    )
+    annotate_control_brackets(valid_ax, valid_comparisons)
 
 
 def plot_boxplots(
@@ -331,22 +402,62 @@ def plot_boxplots(
         figsize=(7.4, 8.4),
         sharex=True,
     )
+    draw_score_panels(
+        train_ax,
+        valid_ax,
+        train,
+        valid,
+        train_comparisons,
+        valid_comparisons,
+    )
+    fig.subplots_adjust(left=0.18, right=0.98, top=0.94, bottom=0.12, hspace=0.22)
+    annotate_condition_table(valid_ax)
+    fig.savefig(path, dpi=150, bbox_inches="tight", pad_inches=0.05)
+    plt.close(fig)
+    return path
+
+
+def plot_boxplots_side(
+    path: Path,
+    train: dict[str, list[tuple[int, float]]],
+    valid: dict[str, list[tuple[int, float]]],
+    train_comparisons: Sequence[dict[str, str]],
+    valid_comparisons: Sequence[dict[str, str]],
+) -> Path:
+    """Write train/validation box plots as left and right subplots."""
+    fig, (train_ax, valid_ax) = plt.subplots(
+        1,
+        2,
+        figsize=(11.4, 5.6),
+        sharey=True,
+    )
     draw_boxplot(
         train_ax,
         train,
-        title="Training score by condition",
-        ylabel="Training score (%)",
+        title=TRAIN_TITLE,
+        ylabel="Score (%)",
     )
-    annotate_control_brackets(train_ax, train_comparisons)
     draw_boxplot(
         valid_ax,
         valid,
-        title="Validation score on held-out real 20%",
-        ylabel="Validation score (%)",
+        title=VALID_TITLE,
+        ylabel=None,
     )
-    annotate_control_brackets(valid_ax, valid_comparisons)
-    fig.subplots_adjust(left=0.18, right=0.98, top=0.94, bottom=0.12, hspace=0.22)
-    annotate_condition_table(valid_ax)
+    valid_ax.tick_params(axis="y", labelleft=False, length=0)
+    # Freeze the data range so bracket lines do not autoscale one panel at a time.
+    train_ax.set_autoscaley_on(False)
+    valid_ax.set_autoscaley_on(False)
+    data_ylim = train_ax.get_ylim()
+    train_top = annotate_control_brackets(
+        train_ax, train_comparisons, set_ylim=False, ylim=data_ylim
+    )
+    valid_top = annotate_control_brackets(
+        valid_ax, valid_comparisons, set_ylim=False, ylim=data_ylim
+    )
+    train_ax.set_ylim(data_ylim[0], max(train_top, valid_top))
+    fig.subplots_adjust(left=0.14, right=0.98, top=0.90, bottom=0.18, wspace=0.02)
+    annotate_condition_table(train_ax)
+    annotate_condition_table(valid_ax, show_row_labels=False)
     fig.savefig(path, dpi=150, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
     return path
@@ -367,6 +478,13 @@ def plot_run(run_dir: Path) -> dict[str, Path]:
     outputs = {
         "plot": plot_boxplots(
             out / "score_boxplots.png",
+            train_pct,
+            valid_pct,
+            train_comparisons,
+            valid_comparisons,
+        ),
+        "plot_side": plot_boxplots_side(
+            out / "score_boxplots_side.png",
             train_pct,
             valid_pct,
             train_comparisons,

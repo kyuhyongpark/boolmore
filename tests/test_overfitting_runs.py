@@ -149,6 +149,7 @@ def test_plot_overfitting_writes_plots_and_tables(tmp_path: Path):
     assert "real_x_real" in table
     assert "median" in table
     assert (run_dir / "score_boxplots.png").is_file()
+    assert (run_dir / "score_boxplots_side.png").is_file()
     pvalues = (run_dir / "pvalues_vs_real_x_real.csv").read_text(encoding="utf-8")
     assert "wilcoxon_signed_rank" in pvalues
     assert "real_x_scramble_data" in pvalues
