@@ -39,9 +39,8 @@
 # ## WSL CUDA setup (required for method 1)
 #
 # 1. Windows: NVIDIA driver with WSL2 GPU support (`nvidia-smi` in PowerShell)
-# 2. WSL: CUDA toolkit matching the driver major version
-# 3. `pip install cupy-cuda12x` (or `cupy-cuda11x`) and
-#    `pip install git+https://github.com/jcrozum/cubewalkers`
+# 2. WSL: GPU visible (`nvidia-smi`)
+# 3. `pip install 'boolmore[cubewalkers]'`
 #
 # This notebook **fails fast** if CuPy / cubewalkers / a CUDA device is missing
 # (see ``boolmore.backends.cubewalkers.require_cubewalkers``).

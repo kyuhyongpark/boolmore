@@ -3,7 +3,6 @@
 Cubewalkers / CuPy are imported lazily inside call sites. Install with::
 
     pip install 'boolmore[cubewalkers]'
-    # plus a matching CuPy wheel, e.g. cupy-cuda12x
 
 Usage::
 
@@ -36,11 +35,9 @@ Cubewalkers requires CUDA + CuPy inside WSL2.
 
 Setup checklist:
   1. Windows: NVIDIA driver with WSL2 GPU support (`nvidia-smi` in PowerShell)
-  2. WSL: CUDA toolkit matching the driver major version
-  3. pip install cupy-cuda12x   # or cupy-cuda11x
-  4. pip install 'boolmore[cubewalkers]'
-     # or: pip install git+https://github.com/jcrozum/cubewalkers
-  5. Re-run nvidia-smi / cupy device count / tiny cubewalkers smoke test
+  2. WSL: GPU visible (`nvidia-smi`)
+  3. pip install 'boolmore[cubewalkers]'
+  4. Re-run nvidia-smi / cupy device count / tiny cubewalkers smoke test
 """.strip()
 
 DEFAULT_THREADS_PER_BLOCK: tuple[int, int] = (16, 16)
@@ -73,8 +70,7 @@ def require_cubewalkers():
     except ImportError as exc:
         raise SystemExit(
             "cubewalkers is not installed.\n"
-            "  pip install 'boolmore[cubewalkers]'\n"
-            "  # or: pip install git+https://github.com/jcrozum/cubewalkers\n\n"
+            "  pip install 'boolmore[cubewalkers]'\n\n"
             f"{_CUDA_HELP}\n\nOriginal error: {exc}"
         ) from exc
 

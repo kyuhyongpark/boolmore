@@ -27,6 +27,7 @@ notebook = [
 ]
 cubewalkers = [
     "cubewalkers @ git+https://github.com/jcrozum/cubewalkers",
+    "cupy-cuda12x[ctk]",
 ]
 cana = [
     "cana @ git+https://github.com/CASCI-lab/CANA.git@chores/python314",
