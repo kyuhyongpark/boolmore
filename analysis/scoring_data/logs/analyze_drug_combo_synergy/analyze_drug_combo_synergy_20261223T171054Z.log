@@ -1,0 +1,193 @@
+config: /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/config.json
+data:   /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/data.csv
+base:   /home/kyuhyongpark/Boolmore/boolmore/case_study/breast_cancer/parsimonious.pkl
+log:    /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_drug_combo_synergy/analyze_drug_combo_synergy_20261223T171054Z.log
+experiments: 908
+constant-off nodes (18): AKTinh, Alpelisib, Dasatinib, Erlotinib, Everolimus, Fulvestrant, Gefitinib, Ipatasertib, Lapatinib, Navitoclax, Neratinib, Palbociclib, Pertuzumab, S63845, Tamoxifen, Trametinib, Trastuzumab, Venetoclax
+theoretical quadruples per context: 306 (C(18,2)=153 pairs x 2 phenotypes)
+apoptosis / proliferation rows: 417
+exact two-drug apoptosis/proliferation rows: 77
+contexts with a two-drug phenotype row: 14
+unique drug pairs studied: 15
+unique (pair, context) combinations: 41
+phenotype quadruples: 47
+
+classification counts:
+  synergy: 38
+  no synergy: 8
+  undetermined: 1
+
+classification by phenotype:
+  Apoptosis: n=9  synergy=8  no synergy=1  undetermined=0
+  Proliferation: n=38  synergy=30  no synergy=7  undetermined=1
+
+complete quadruples (all four members present): 31 / 47
+quadruples with conflict flags: 2
+
+unique drug pairs:
+  AKTinh + Palbociclib
+  Alpelisib + Everolimus
+  Alpelisib + Fulvestrant
+  Alpelisib + Ipatasertib
+  Alpelisib + Navitoclax
+  Alpelisib + Palbociclib
+  Alpelisib + S63845
+  Alpelisib + Trastuzumab
+  Dasatinib + Fulvestrant
+  Everolimus + Trametinib
+  Fulvestrant + Gefitinib
+  Fulvestrant + Ipatasertib
+  Fulvestrant + Trastuzumab
+  Navitoclax + S63845
+  Pertuzumab + Trastuzumab
+
+unique pairs with synergy in at least one quadruple: 13
+  AKTinh + Palbociclib
+  Alpelisib + Everolimus
+  Alpelisib + Fulvestrant
+  Alpelisib + Ipatasertib
+  Alpelisib + Navitoclax
+  Alpelisib + Palbociclib
+  Alpelisib + S63845
+  Alpelisib + Trastuzumab
+  Dasatinib + Fulvestrant
+  Everolimus + Trametinib
+  Fulvestrant + Ipatasertib
+  Navitoclax + S63845
+  Pertuzumab + Trastuzumab
+
+(cell_line, culture, culture_notes, pair) categories:
+  1. synergy in at least one of apoptosis or proliferation: 33
+    BT474, 2D culture, full, Alpelisib+Trastuzumab  (Apoptosis=undetermined, Proliferation=synergy)
+    BT474, 2D culture, full, Pertuzumab+Trastuzumab  (Apoptosis=synergy, Proliferation=synergy)
+    BT474, mouse xenograft, -, AKTinh+Palbociclib  (Apoptosis=undetermined, Proliferation=synergy)
+    ER+HER2-, general, general, Alpelisib+Everolimus  (Apoptosis=synergy, Proliferation=synergy)
+    ER+HER2-, general, general, Alpelisib+Fulvestrant  (Apoptosis=synergy, Proliferation=synergy)
+    ER+HER2-, general, general, Alpelisib+Navitoclax  (Apoptosis=synergy, Proliferation=synergy)
+    ER+HER2-, general, general, Alpelisib+Palbociclib  (Apoptosis=undetermined, Proliferation=synergy)
+    HCC1954, 2D culture, full, Alpelisib+Everolimus  (Apoptosis=synergy, Proliferation=synergy)
+    HCC1954, 2D culture, full, Alpelisib+Trastuzumab  (Apoptosis=undetermined, Proliferation=synergy)
+    HCC1954, mouse xenograft, -, Alpelisib+Everolimus  (Apoptosis=undetermined, Proliferation=synergy)
+    HCC1954, mouse xenograft, -, Alpelisib+Trastuzumab  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full, Alpelisib+Everolimus  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full, Alpelisib+Fulvestrant  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full, Alpelisib+Ipatasertib  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full, Alpelisib+Navitoclax  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full, Alpelisib+Palbociclib  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full, Everolimus+Trametinib  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full, Fulvestrant+Ipatasertib  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full +IGF1, Alpelisib+Everolimus  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, 2D culture, full +NRG1, Alpelisib+Everolimus  (Apoptosis=undetermined, Proliferation=synergy)
+    MCF7, mouse xenograft, +ES, Alpelisib+Fulvestrant  (Apoptosis=synergy, Proliferation=undetermined)
+    SKBR3, 2D culture, full, Alpelisib+Trastuzumab  (Apoptosis=undetermined, Proliferation=synergy)
+    SKBR3, 2D culture, full, Pertuzumab+Trastuzumab  (Apoptosis=no synergy, Proliferation=synergy)
+    T47D, 2D culture, full, Alpelisib+Everolimus  (Apoptosis=undetermined, Proliferation=synergy)
+    T47D, 2D culture, full, Alpelisib+Fulvestrant  (Apoptosis=undetermined, Proliferation=synergy)
+    T47D, 2D culture, full, Alpelisib+Navitoclax  (Apoptosis=undetermined, Proliferation=synergy)
+    T47D, 2D culture, full, Alpelisib+S63845  (Apoptosis=undetermined, Proliferation=synergy)
+    T47D, 2D culture, full, Dasatinib+Fulvestrant  (Apoptosis=undetermined, Proliferation=synergy)
+    T47D, 2D culture, full, Fulvestrant+Ipatasertib  (Apoptosis=undetermined, Proliferation=synergy)
+    T47D, 2D culture, full, Navitoclax+S63845  (Apoptosis=synergy, Proliferation=undetermined)
+    T47D, 2D culture, full +IGF1, Alpelisib+Everolimus  (Apoptosis=undetermined, Proliferation=synergy)
+    T47D, 2D culture, full +NRG1, Alpelisib+Everolimus  (Apoptosis=undetermined, Proliferation=synergy)
+    T47D, mouse xenograft, +ES, Alpelisib+Fulvestrant  (Apoptosis=synergy, Proliferation=undetermined)
+  2. unknown in both: 1
+    MCF7, 2D culture, full, Navitoclax+S63845  (Apoptosis=undetermined, Proliferation=undetermined)
+  3. rest (both no synergy, or no synergy + unknown): 7
+    HCC1954, 2D culture, full, Pertuzumab+Trastuzumab  (Apoptosis=undetermined, Proliferation=no synergy)
+    MCF7, 2D culture, full, Fulvestrant+Gefitinib  (Apoptosis=undetermined, Proliferation=no synergy)
+    MCF7, 2D culture, full, Fulvestrant+Trastuzumab  (Apoptosis=undetermined, Proliferation=no synergy)
+    MCF7, 2D culture, full, Pertuzumab+Trastuzumab  (Apoptosis=undetermined, Proliferation=no synergy)
+    T47D, 2D culture, full, Alpelisib+Ipatasertib  (Apoptosis=undetermined, Proliferation=no synergy)
+    T47D, 2D culture, full, Alpelisib+Palbociclib  (Apoptosis=undetermined, Proliferation=no synergy)
+    T47D, 2D culture, full, Pertuzumab+Trastuzumab  (Apoptosis=undetermined, Proliferation=no synergy)
+
+per-quadruple table (A/B are the alphabetically first/second drug in pair):
+cell_line         culture culture_notes                    pair     phenotype none   A   B  AB vs_none    vs_A    vs_B        class conflict
+    BT474      2D culture          full   Alpelisib+Trastuzumab Proliferation  yes yes yes yes  better  better  better      synergy       no
+    BT474      2D culture          full  Pertuzumab+Trastuzumab     Apoptosis  yes yes yes yes  better  better  better      synergy       no
+    BT474      2D culture          full  Pertuzumab+Trastuzumab Proliferation  yes yes yes yes  better unknown unknown      synergy       no
+  HCC1954      2D culture          full    Alpelisib+Everolimus     Apoptosis  yes yes yes yes  better  better  better      synergy       no
+  HCC1954      2D culture          full    Alpelisib+Everolimus Proliferation  yes yes yes yes  better  better  better      synergy       no
+  HCC1954      2D culture          full   Alpelisib+Trastuzumab Proliferation  yes yes yes yes  better  better  better      synergy      yes
+  HCC1954      2D culture          full  Pertuzumab+Trastuzumab Proliferation  yes yes yes yes    same    same unknown   no synergy      yes
+     MCF7      2D culture          full    Alpelisib+Everolimus Proliferation  yes yes yes yes  better  better  better      synergy       no
+     MCF7      2D culture          full   Alpelisib+Fulvestrant Proliferation  yes yes yes yes  better  better  better      synergy       no
+     MCF7      2D culture          full   Alpelisib+Ipatasertib Proliferation  yes yes yes yes  better  better  better      synergy       no
+     MCF7      2D culture          full    Alpelisib+Navitoclax Proliferation  yes yes yes yes  better  better  better      synergy       no
+     MCF7      2D culture          full   Alpelisib+Palbociclib Proliferation  yes yes yes yes  better  better  better      synergy       no
+     MCF7      2D culture          full   Everolimus+Trametinib Proliferation  yes yes yes yes  better  better  better      synergy       no
+     MCF7      2D culture          full   Fulvestrant+Gefitinib Proliferation  yes yes  no yes  better    same unknown   no synergy       no
+     MCF7      2D culture          full Fulvestrant+Ipatasertib Proliferation  yes yes yes yes  better  better  better      synergy       no
+     MCF7      2D culture          full Fulvestrant+Trastuzumab Proliferation  yes yes yes yes  better    same unknown   no synergy       no
+     MCF7      2D culture          full       Navitoclax+S63845 Proliferation  yes yes  no yes unknown unknown unknown undetermined       no
+     MCF7      2D culture          full  Pertuzumab+Trastuzumab Proliferation  yes yes yes yes    same   worse   worse   no synergy       no
+    SKBR3      2D culture          full   Alpelisib+Trastuzumab Proliferation  yes yes yes yes  better  better  better      synergy       no
+    SKBR3      2D culture          full  Pertuzumab+Trastuzumab     Apoptosis  yes yes yes yes    same    same    same   no synergy       no
+    SKBR3      2D culture          full  Pertuzumab+Trastuzumab Proliferation  yes yes yes yes  better  better unknown      synergy       no
+     T47D      2D culture          full    Alpelisib+Everolimus Proliferation  yes yes yes yes  better  better  better      synergy       no
+     T47D      2D culture          full   Alpelisib+Fulvestrant Proliferation  yes yes yes yes  better  better  better      synergy       no
+     T47D      2D culture          full   Alpelisib+Ipatasertib Proliferation  yes yes yes yes  better    same  better   no synergy       no
+     T47D      2D culture          full    Alpelisib+Navitoclax Proliferation  yes yes yes yes  better  better  better      synergy       no
+     T47D      2D culture          full   Alpelisib+Palbociclib Proliferation  yes yes yes yes  better    same  better   no synergy       no
+     T47D      2D culture          full        Alpelisib+S63845 Proliferation  yes yes yes yes  better  better  better      synergy       no
+     T47D      2D culture          full   Dasatinib+Fulvestrant Proliferation  yes yes yes yes unknown  better  better      synergy       no
+     T47D      2D culture          full Fulvestrant+Ipatasertib Proliferation  yes yes yes yes unknown  better  better      synergy       no
+     T47D      2D culture          full       Navitoclax+S63845     Apoptosis   no yes yes yes unknown  better  better      synergy       no
+     T47D      2D culture          full  Pertuzumab+Trastuzumab Proliferation  yes yes yes yes  better    same unknown   no synergy       no
+     MCF7      2D culture    full +IGF1    Alpelisib+Everolimus Proliferation   no yes  no yes unknown  better unknown      synergy       no
+     T47D      2D culture    full +IGF1    Alpelisib+Everolimus Proliferation   no yes  no yes unknown  better unknown      synergy       no
+     MCF7      2D culture    full +NRG1    Alpelisib+Everolimus Proliferation   no yes  no yes unknown  better unknown      synergy       no
+     T47D      2D culture    full +NRG1    Alpelisib+Everolimus Proliferation   no yes  no yes unknown  better unknown      synergy       no
+ ER+HER2-         general       general    Alpelisib+Everolimus     Apoptosis   no yes  no yes unknown  better unknown      synergy       no
+ ER+HER2-         general       general    Alpelisib+Everolimus Proliferation  yes yes  no yes  better  better unknown      synergy       no
+ ER+HER2-         general       general   Alpelisib+Fulvestrant     Apoptosis   no yes  no yes unknown  better unknown      synergy       no
+ ER+HER2-         general       general   Alpelisib+Fulvestrant Proliferation  yes yes  no yes  better  better unknown      synergy       no
+ ER+HER2-         general       general    Alpelisib+Navitoclax     Apoptosis   no yes  no yes unknown  better unknown      synergy       no
+ ER+HER2-         general       general    Alpelisib+Navitoclax Proliferation  yes yes  no yes  better  better unknown      synergy       no
+ ER+HER2-         general       general   Alpelisib+Palbociclib Proliferation  yes yes  no yes  better  better unknown      synergy       no
+    BT474 mouse xenograft             -      AKTinh+Palbociclib Proliferation  yes yes yes yes  better  better  better      synergy       no
+  HCC1954 mouse xenograft             -    Alpelisib+Everolimus Proliferation  yes yes yes yes  better  better  better      synergy       no
+  HCC1954 mouse xenograft             -   Alpelisib+Trastuzumab Proliferation  yes yes yes yes  better  better  better      synergy       no
+     MCF7 mouse xenograft           +ES   Alpelisib+Fulvestrant     Apoptosis   no yes yes yes unknown  better  better      synergy       no
+     T47D mouse xenograft           +ES   Alpelisib+Fulvestrant     Apoptosis   no yes yes yes unknown  better  better      synergy       no
+
+conflict details:
+  HCC1954 | 2D culture | full  Alpelisib+Trastuzumab  Proliferation  class=synergy
+    none vs B: B>none, none=B
+  HCC1954 | 2D culture | full  Pertuzumab+Trastuzumab  Proliferation  class=no synergy
+    none vs B: B>none, none=B
+
+apoptosis vs proliferation conflict (one synergy, the other no synergy): 1
+  SKBR3 | 2D culture | full  Pertuzumab+Trastuzumab  Apoptosis=no synergy  Proliferation=synergy
+
+apoptosis vs proliferation mixed synergy/undetermined: 27
+  BT474 | 2D culture | full  Alpelisib+Trastuzumab  Apoptosis=undetermined  Proliferation=synergy
+  HCC1954 | 2D culture | full  Alpelisib+Trastuzumab  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | 2D culture | full  Alpelisib+Everolimus  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | 2D culture | full  Alpelisib+Fulvestrant  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | 2D culture | full  Alpelisib+Ipatasertib  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | 2D culture | full  Alpelisib+Navitoclax  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | 2D culture | full  Alpelisib+Palbociclib  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | 2D culture | full  Everolimus+Trametinib  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | 2D culture | full  Fulvestrant+Ipatasertib  Apoptosis=undetermined  Proliferation=synergy
+  SKBR3 | 2D culture | full  Alpelisib+Trastuzumab  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full  Alpelisib+Everolimus  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full  Alpelisib+Fulvestrant  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full  Alpelisib+Navitoclax  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full  Alpelisib+S63845  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full  Dasatinib+Fulvestrant  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full  Fulvestrant+Ipatasertib  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full  Navitoclax+S63845  Apoptosis=synergy  Proliferation=undetermined
+  MCF7 | 2D culture | full +IGF1  Alpelisib+Everolimus  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full +IGF1  Alpelisib+Everolimus  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | 2D culture | full +NRG1  Alpelisib+Everolimus  Apoptosis=undetermined  Proliferation=synergy
+  T47D | 2D culture | full +NRG1  Alpelisib+Everolimus  Apoptosis=undetermined  Proliferation=synergy
+  ER+HER2- | general | general  Alpelisib+Palbociclib  Apoptosis=undetermined  Proliferation=synergy
+  BT474 | mouse xenograft | -  AKTinh+Palbociclib  Apoptosis=undetermined  Proliferation=synergy
+  HCC1954 | mouse xenograft | -  Alpelisib+Everolimus  Apoptosis=undetermined  Proliferation=synergy
+  HCC1954 | mouse xenograft | -  Alpelisib+Trastuzumab  Apoptosis=undetermined  Proliferation=synergy
+  MCF7 | mouse xenograft | +ES  Alpelisib+Fulvestrant  Apoptosis=synergy  Proliferation=undetermined
+  T47D | mouse xenograft | +ES  Alpelisib+Fulvestrant  Apoptosis=synergy  Proliferation=undetermined
+
+wrote log: /home/kyuhyongpark/Boolmore/boolmore/analysis/scoring_data/logs/analyze_drug_combo_synergy/analyze_drug_combo_synergy_20261223T171054Z.log

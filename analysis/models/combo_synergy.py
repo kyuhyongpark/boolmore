@@ -1,27 +1,31 @@
 #!/usr/bin/env python3
-"""Best cell-line models, delayed full-media combo trajectories, synergy.
+"""Best cell-line models, delayed combo trajectories, synergy labels.
 
 For a batch:
 
 1. Read cached partial NAV scores and keep the best model for each cell line.
-2. Simulate that model in full media: untreated, each of 18 drugs, and every
-   drug pair. Drugs are delayed until ``PHASE_STEPS``, as in the other
-   trajectory scripts. Trajectories are loaded from / written to the shared
-   ``traj_cache``.
-3. For every pair, form the quadruple untreated / A / B / A+B. Average the
-   last ``NAV_STEPS`` of Apoptosis and Proliferation, then compare to the
-   training experiments. Coverage is out of 10 slots (4 absolute + 6
-   pairwise); a slot counts if either phenotype has a matching entry.
-4. Plot pairs where the model is synergistic: A+B proliferation at least
-   ``SYNERGY_THRESHOLD`` below both singles, or A+B apoptosis at least
-   ``SYNERGY_THRESHOLD`` above both singles.
+2. Load delayed trajectories for untreated, each of 18 drugs, and every
+   drug pair in full media. Also load the studied experimental combo
+   cultures so predictions can be checked in the same culture. Drugs are
+   delayed until ``PHASE_STEPS``. Trajectories come from the shared
+   ``traj_cache``. ``CACHE_ONLY`` (default on) skips missing files instead
+   of simulating.
+3. For every loaded quadruple untreated / A / B / A+B, average the last
+   ``NAV_STEPS`` of Apoptosis and Proliferation, score coverage against
+   matching training rows, and classify each phenotype as synergy /
+   no synergy / undetermined. Combo better / same / worse uses
+   ``SYNERGY_THRESHOLD``. Real labels use the same ranking rules as
+   ``analyze_drug_combo_synergy.py``.
+4. Write a confusion matrix of real vs predicted labels, plus a plot of
+   predictions the experiment cannot classify. Plot trajectories for pairs
+   the model calls synergistic on either phenotype.
 
 Writes under
 ``analysis/models/logs/combo_synergy/<batch_run_id>/``:
-console log, best-model CSV, per-quadruple CSV, and synergy PNGs under
-each ``<cell_line>/``. Partial scores use
-``analysis/models/logs/score_cache/<batch_run_id>/``. Trajectories use
-``analysis/models/logs/traj_cache/<batch_run_id>/``.
+console log, best-model CSV, per-quadruple CSV, confusion-matrix CSV,
+evaluation PNG, and synergy PNGs under each ``<cell_line>/``. Partial
+scores use ``analysis/models/logs/score_cache/<batch_run_id>/``.
+Trajectories use ``analysis/models/logs/traj_cache/<batch_run_id>/``.
 
 Edit the knobs below, then::
 
@@ -33,9 +37,13 @@ Smoke two MCF7 pairs with full walker / step counts::
     PAIR_FILTER=Everolimus+Fulvestrant,Everolimus+Trametinib \\
     python boolmore/analysis/models/combo_synergy.py
 
-Force re-simulation::
+Allow simulation of cache misses::
 
-    OVERWRITE_TRAJ=1 python boolmore/analysis/models/combo_synergy.py
+    CACHE_ONLY=0 python boolmore/analysis/models/combo_synergy.py
+
+Force re-simulation (requires ``CACHE_ONLY=0``)::
+
+    CACHE_ONLY=0 OVERWRITE_TRAJ=1 python boolmore/analysis/models/combo_synergy.py
 """
 
 from __future__ import annotations
@@ -48,7 +56,9 @@ import math
 import os
 import re
 import sys
+from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
@@ -94,15 +104,20 @@ INCLUDE_STARTS = True
 INCLUDE_SEEDS = True
 PLOT = True
 # True / OVERWRITE_TRAJ=1: ignore traj_cache and re-simulate full trajectories.
+# Ignored while CACHE_ONLY is on.
 OVERWRITE_TRAJ = os.environ.get("OVERWRITE_TRAJ") == "1"
 # True / OVERWRITE_SCORES=1: ignore shared score_cache and re-score.
 OVERWRITE_SCORES = os.environ.get("OVERWRITE_SCORES") == "1"
+# Default on. CACHE_ONLY=0 allows simulation of cache misses.
+CACHE_ONLY = os.environ.get("CACHE_ONLY", "1") != "0"
 
 GROUP_COLUMN = "Cell line"
+CULTURE_COLUMN = "Culture"
 CULTURE_NOTES_COLUMN = "Culture notes"
 CULTURE_SIGNALS_COLUMN = "Culture Signals"
 PROFILE_COLUMN = "Cell line characteristic profile"
 DRUG_COLUMN = "Drug treatment/intervention"
+FULL_MEDIA_CULTURE = "2D culture"
 FULL_MEDIA_NOTES = "full"
 FULL_MEDIA_SIGNALS = "ES=1,INS=0,NRG1=0"
 
@@ -135,7 +150,7 @@ PAIR_FILTER: set[tuple[str, str]] | None = None
 # Delayed-drug horizon: PHASE_STEPS before + PHASE_STEPS after drug onset.
 PHASE_STEPS = 100
 NAV_STEPS = 50
-# A+B must differ from both A and B by at least this NAV amount to plot.
+# Combo vs untreated / A / B: a NAV gap below this counts as same.
 SYNERGY_THRESHOLD = 0.1
 N_WALKERS = 2048
 THREADS_PER_BLOCK: tuple[int, int] = (16, 16)
@@ -146,6 +161,12 @@ SET_UPDATE_PROB = 0.5
 _SCRIPT_NAME = "combo_synergy"
 _SEED_DIR_RE = re.compile(r"^seed_(\d+)$")
 _DRUG_SET = frozenset(DRUGS)
+_PROLIF_RE = re.compile(r"^Proliferation(?:_\d+)?$")
+CLASS_LABELS: tuple[str, ...] = ("synergy", "no synergy", "undetermined")
+CONFUSION_LABELS: tuple[str, ...] = ("synergy", "no synergy")
+QUAD_ROLES: tuple[str, ...] = ("none", "A", "B", "AB")
+OTHER_ROLES: tuple[str, ...] = ("none", "A", "B")
+CultureContext = tuple[str, str, str]
 
 
 def _parse_csv_filter(raw: str | None) -> set[str] | None:
@@ -492,11 +513,13 @@ def _merge_clamps(
 def _clamps_fingerprint(
     permanent: Sequence[tuple[str, int]],
     delayed: Sequence[tuple[str, int]],
+    *,
+    media: str = "full",
 ) -> str:
     payload = {
         "permanent": [(n, int(v)) for n, v in permanent],
         "delayed": [(n, int(v)) for n, v in delayed],
-        "media": "full",
+        "media": media,
     }
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
     return hashlib.sha1(raw).hexdigest()[:12]
@@ -511,14 +534,35 @@ def _condition_label(drugs: Sequence[str]) -> str:
     return "none" if not key else "+".join(key)
 
 
-def _traj_tag(cell_line: str, drugs: Sequence[str]) -> str:
-    label = "nodrug" if not drugs else "_".join(_condition_key(drugs))
-    return f"{_slug(cell_line)}_full_{_slug(label)}"
+def _is_full_media_context(context: CultureContext) -> bool:
+    culture, notes, _cell_line = context
+    return culture == FULL_MEDIA_CULTURE and notes == FULL_MEDIA_NOTES
 
 
-def _kernel_tag(cell_line: str, drugs: Sequence[str]) -> str:
+def _full_media_context(cell_line: str) -> CultureContext:
+    return (FULL_MEDIA_CULTURE, FULL_MEDIA_NOTES, cell_line)
+
+
+def _media_tag(culture: str, notes: str) -> str:
+    if culture == FULL_MEDIA_CULTURE and notes == FULL_MEDIA_NOTES:
+        return "full"
+    notes_part = notes if notes else "none"
+    return f"{_slug(culture)}_{_slug(notes_part)}"
+
+
+def _fmt_context(context: CultureContext) -> str:
+    culture, notes, cell_line = context
+    return f"{cell_line} | {culture} | {notes or '-'}"
+
+
+def _traj_tag(cell_line: str, drugs: Sequence[str], *, media: str = "full") -> str:
     label = "nodrug" if not drugs else "_".join(_condition_key(drugs))
-    return f"{_kernel_slug(cell_line)}_full_{_kernel_slug(label)}"
+    return f"{_slug(cell_line)}_{_slug(media)}_{_slug(label)}"
+
+
+def _kernel_tag(cell_line: str, drugs: Sequence[str], *, media: str = "full") -> str:
+    label = "nodrug" if not drugs else "_".join(_condition_key(drugs))
+    return f"{_kernel_slug(cell_line)}_{_kernel_slug(media)}_{_kernel_slug(label)}"
 
 
 def _discover_cell_lines(data_path: Path) -> list[str]:
@@ -617,14 +661,37 @@ def _permanent_clamps(
     cell_line: str,
     profiles: Mapping[str, str],
     primes: Mapping[str, Any],
+    *,
+    culture_signals: str = FULL_MEDIA_SIGNALS,
 ) -> list[tuple[str, int]]:
     if cell_line not in profiles:
         raise SystemExit(f"missing {PROFILE_COLUMN} for {cell_line!r}")
     merged = _merge_clamps(
-        _parse_assignment(FULL_MEDIA_SIGNALS),
+        _parse_assignment(culture_signals),
         _parse_assignment(profiles[cell_line]),
     )
     return [(n, v) for n, v in merged if n in primes]
+
+
+def _culture_signals_by_context(data_path: Path) -> dict[CultureContext, str]:
+    signals_by_ctx: dict[CultureContext, str] = {}
+    with data_path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            cell_line = str(row.get(GROUP_COLUMN, "") or "").strip()
+            culture = str(row.get(CULTURE_COLUMN, "") or "").strip()
+            notes = str(row.get(CULTURE_NOTES_COLUMN, "") or "").strip()
+            signals = str(row.get(CULTURE_SIGNALS_COLUMN, "") or "").strip()
+            if not cell_line or not culture:
+                continue
+            key = (culture, notes, cell_line)
+            prev = signals_by_ctx.get(key)
+            if prev is None:
+                signals_by_ctx[key] = signals
+            elif prev != signals:
+                raise SystemExit(
+                    f"inconsistent {CULTURE_SIGNALS_COLUMN} for {_fmt_context(key)}"
+                )
+    return signals_by_ctx
 
 
 def _needed_conditions(pairs: Sequence[tuple[str, str]]) -> list[tuple[str, ...]]:
@@ -681,20 +748,24 @@ def _ensure_condition_traj(
     permanent: Sequence[tuple[str, int]],
     maskfunction,
     next_name,
-) -> tuple[np.ndarray, list[str], Path, Any | None]:
-    """Load or simulate one delayed full-media trajectory."""
+    media: str = "full",
+    culture_label: str = "",
+) -> tuple[np.ndarray, list[str], Path, Any | None] | None:
+    """Load or simulate one delayed trajectory. ``None`` if cache-only miss."""
     delayed = [(name, 1) for name in _condition_key(drugs)]
     missing = [name for name, _ in delayed if name not in primes]
     if missing:
         raise SystemExit(
             f"drug nodes missing from model {model_stem}: {missing}"
         )
-    tag = _traj_tag(cell_line, drugs)
-    fingerprint = _clamps_fingerprint(permanent, delayed)
+    tag = _traj_tag(cell_line, drugs, media=media)
+    fingerprint = _clamps_fingerprint(permanent, delayed, media=media)
     model_digest = traj_cache.file_sha256(model_path)
     npz_path, csv_path = _traj_cache_paths(cache_dir, model_stem, tag)
     drug_label = _condition_label(drugs)
-    if not OVERWRITE_TRAJ:
+    where = culture_label or media
+    use_cache = CACHE_ONLY or not OVERWRITE_TRAJ
+    if use_cache:
         loaded = traj_cache.load_traj_cache(npz_path)
         if loaded is not None:
             traj, varnames, meta = loaded
@@ -711,14 +782,22 @@ def _ensure_condition_traj(
                 model_digest=model_digest,
             ):
                 print(
-                    f"  traj cache hit [{cell_line} {drug_label}]: "
+                    f"  traj cache hit [{cell_line} {where} {drug_label}]: "
                     f"{npz_path.name}  shape={traj.shape}"
                 )
                 return traj, varnames, npz_path, cw_model
             print(f"  traj cache meta mismatch, ignoring {npz_path.name}")
+        if CACHE_ONLY:
+            print(
+                f"  traj cache miss [{cell_line} {where} {drug_label}]: "
+                f"{npz_path.name}"
+            )
+            return None
     elif npz_path.is_file():
-        print(f"  OVERWRITE_TRAJ: re-simulating [{cell_line}] {drug_label}")
+        print(f"  OVERWRITE_TRAJ: re-simulating [{cell_line} {where}] {drug_label}")
 
+    if maskfunction is None or next_name is None:
+        raise SystemExit("simulation requested but CubeWalkers is not initialized")
     if cw_model is None:
         n_time_steps = 2 * int(PHASE_STEPS)
         cw_model = _make_cw_model(
@@ -783,10 +862,17 @@ def _intervention_drugs(
     return frozenset(drugs), extra
 
 
-def _row_is_full_media(row: Mapping[str, str]) -> bool:
-    notes = str(row.get(CULTURE_NOTES_COLUMN, "") or "").strip()
-    signals = str(row.get(CULTURE_SIGNALS_COLUMN, "") or "").strip()
-    return notes == FULL_MEDIA_NOTES and signals == FULL_MEDIA_SIGNALS
+def _row_matches_culture(
+    row: Mapping[str, str],
+    *,
+    culture: str,
+    notes: str,
+    signals: str,
+) -> bool:
+    row_culture = str(row.get(CULTURE_COLUMN, "") or "").strip()
+    row_notes = str(row.get(CULTURE_NOTES_COLUMN, "") or "").strip()
+    row_signals = str(row.get(CULTURE_SIGNALS_COLUMN, "") or "").strip()
+    return row_culture == culture and row_notes == notes and row_signals == signals
 
 
 def _experiment_match(
@@ -794,10 +880,13 @@ def _experiment_match(
     row: Mapping[str, str],
     *,
     cell_line: str,
+    culture: str,
+    notes: str,
+    signals: str,
 ) -> tuple[frozenset[str], str] | None:
     if str(row.get(GROUP_COLUMN, "") or "") != cell_line:
         return None
-    if not _row_is_full_media(row):
+    if not _row_matches_culture(row, culture=culture, notes=notes, signals=signals):
         return None
     observed = str(exp.observed)
     if observed not in PHENOTYPES:
@@ -840,6 +929,9 @@ def _score_quadruple(
     experiments: Sequence[Any],
     rows_by_id: Mapping[int, Mapping[str, str]],
     node_names: Sequence[str],
+    culture: str = FULL_MEDIA_CULTURE,
+    notes: str = FULL_MEDIA_NOTES,
+    signals: str = FULL_MEDIA_SIGNALS,
 ) -> dict[str, Any]:
     """Coverage /10 and mean agreement for one quadruple."""
     conds = _quad_conditions(drug_a, drug_b)
@@ -851,7 +943,14 @@ def _score_quadruple(
         row = rows_by_id.get(int(exp.id))
         if row is None:
             continue
-        hit = _experiment_match(exp, row, cell_line=cell_line)
+        hit = _experiment_match(
+            exp,
+            row,
+            cell_line=cell_line,
+            culture=culture,
+            notes=notes,
+            signals=signals,
+        )
         if hit is None:
             continue
         drugs, observed = hit
@@ -887,7 +986,14 @@ def _score_quadruple(
         other_row = rows_by_id.get(int(other.id))
         if other_row is None:
             continue
-        other_hit = _experiment_match(other, other_row, cell_line=cell_line)
+        other_hit = _experiment_match(
+            other,
+            other_row,
+            cell_line=cell_line,
+            culture=culture,
+            notes=notes,
+            signals=signals,
+        )
         if other_hit is None:
             continue
         other_drugs, other_observed = other_hit
@@ -931,26 +1037,357 @@ def _score_quadruple(
     }
 
 
-def _is_synergy(
+def _phenotype_of(observed: str) -> str | None:
+    if observed == "Apoptosis" or re.fullmatch(r"Apoptosis_\d+", observed):
+        return "Apoptosis"
+    if observed == "Proliferation" or _PROLIF_RE.fullmatch(observed):
+        return "Proliferation"
+    return None
+
+
+def _exp_context(exp, row: Mapping[str, str] | None = None) -> CultureContext:
+    meta = getattr(exp, "metadata", {}) or {}
+    culture = str(meta.get(CULTURE_COLUMN, "") or "").strip()
+    notes = str(meta.get(CULTURE_NOTES_COLUMN, "") or "").strip()
+    cell_line = str(meta.get(GROUP_COLUMN, "") or "").strip()
+    if row is not None:
+        culture = culture or str(row.get(CULTURE_COLUMN, "") or "").strip()
+        notes = notes or str(row.get(CULTURE_NOTES_COLUMN, "") or "").strip()
+        cell_line = cell_line or str(row.get(GROUP_COLUMN, "") or "").strip()
+    return (culture, notes, cell_line)
+
+
+def _exact_drugs(intervention: Sequence[tuple[str, int]]) -> tuple[str, ...] | None:
+    if not intervention:
+        return tuple()
+    mapping = dict(intervention)
+    if any(node not in _DRUG_SET or int(value) != 1 for node, value in mapping.items()):
+        return None
+    return tuple(sorted(mapping))
+
+
+def _numeric_outcome(outcome) -> float | None:
+    if isinstance(outcome, bool):
+        return None
+    if isinstance(outcome, (int, float)):
+        return float(outcome)
+    return None
+
+
+def _unique_numeric(values: Sequence[float]) -> float | None | str:
+    if not values:
+        return None
+    uniq = {float(v) for v in values}
+    if len(uniq) == 1:
+        return next(iter(uniq))
+    return "conflict"
+
+
+def _role_intervention(pair: tuple[str, str], role: str) -> tuple[tuple[str, int], ...]:
+    a, b = pair
+    if role == "none":
+        return ()
+    if role == "A":
+        return ((a, 1),)
+    if role == "B":
+        return ((b, 1),)
+    if role == "AB":
+        return tuple(sorted(((a, 1), (b, 1))))
+    raise ValueError(role)
+
+
+def _higher_is_better(phenotype: str) -> bool:
+    return phenotype == "Apoptosis"
+
+
+def _add_better(better: set[tuple[str, str]], winner: str, loser: str) -> None:
+    if winner != loser:
+        better.add((winner, loser))
+
+
+def _pair_conflicted(
+    better: set[tuple[str, str]],
+    same: set[frozenset[str]],
+    left: str,
+    right: str,
+) -> bool:
+    ordered = (left, right) in better or (right, left) in better
+    both_ways = (left, right) in better and (right, left) in better
+    equal = frozenset((left, right)) in same
+    return both_ways or (equal and ordered)
+
+
+def _close_relations(
+    better: set[tuple[str, str]],
+    same: set[frozenset[str]],
+) -> None:
+    changed = True
+    while changed:
+        changed = False
+        usable_better = [
+            (winner, loser)
+            for winner, loser in better
+            if not _pair_conflicted(better, same, winner, loser)
+        ]
+        usable_same = [
+            pair
+            for pair in same
+            if len(pair) == 2 and not _pair_conflicted(better, same, *tuple(pair))
+        ]
+        for winner, loser in usable_better:
+            for winner2, loser2 in usable_better:
+                if loser == winner2 and winner != loser2:
+                    edge = (winner, loser2)
+                    if edge not in better:
+                        better.add(edge)
+                        changed = True
+        for pair in usable_same:
+            x, y = tuple(pair)
+            for winner, loser in usable_better:
+                candidates = []
+                if winner == x:
+                    candidates.append((y, loser))
+                if winner == y:
+                    candidates.append((x, loser))
+                if loser == x:
+                    candidates.append((winner, y))
+                if loser == y:
+                    candidates.append((winner, x))
+                for edge in candidates:
+                    if edge[0] != edge[1] and edge not in better:
+                        better.add(edge)
+                        changed = True
+            for other in usable_same:
+                if pair & other:
+                    union = pair | other
+                    items = list(union)
+                    for i, j in combinations(range(len(items)), 2):
+                        fs = frozenset((items[i], items[j]))
+                        if fs not in same:
+                            same.add(fs)
+                            changed = True
+
+
+def _relation_of_combo(better, same, other: str) -> str:
+    flags = []
+    if ("AB", other) in better:
+        flags.append("better")
+    if (other, "AB") in better:
+        flags.append("worse")
+    if frozenset(("AB", other)) in same:
+        flags.append("same")
+    if not flags:
+        return "unknown"
+    if len(flags) == 1:
+        return flags[0]
+    return "conflict:" + "+".join(flags)
+
+
+def _classify_quad(combo_vs: Mapping[str, str]) -> str:
+    known_block = False
+    known_better = False
+    for rel in combo_vs.values():
+        parts = rel.split(":", 1)[-1].split("+") if rel.startswith("conflict:") else [rel]
+        if "same" in parts or "worse" in parts:
+            known_block = True
+        if "better" in parts:
+            known_better = True
+    if known_block:
+        return "no synergy"
+    if known_better:
+        return "synergy"
+    return "undetermined"
+
+
+@dataclass
+class _ExpQuad:
+    context: CultureContext
+    pair: tuple[str, str]
+    phenotype: str
+    combo_vs: dict[str, str]
+    classification: str
+    conflict: bool
+    conflict_notes: list[str] = field(default_factory=list)
+
+
+def _rank_experimental_quads(
+    experiments: Sequence[Any],
+    rows_by_id: Mapping[int, Mapping[str, str]],
+) -> dict[tuple[CultureContext, tuple[str, str], str], _ExpQuad]:
+    """Classify experimental combo quadruples with the scoring-script rules."""
+    by_id = {int(exp.id): exp for exp in experiments}
+    entity_exps: dict[tuple, list] = defaultdict(list)
+    quad_keys: set[tuple[CultureContext, tuple[str, str], str]] = set()
+    for exp in experiments:
+        phenotype = _phenotype_of(str(exp.observed))
+        if phenotype is None:
+            continue
+        row = rows_by_id.get(int(exp.id))
+        context = _exp_context(exp, row)
+        entity_exps[(context, tuple(exp.intervention), phenotype)].append(exp)
+        drugs = _exact_drugs(exp.intervention)
+        if drugs is not None and len(drugs) == 2:
+            quad_keys.add((context, drugs, phenotype))
+
+    ranked: dict[tuple[CultureContext, tuple[str, str], str], _ExpQuad] = {}
+    for context, pair, phenotype in sorted(quad_keys):
+        members: dict[str, list] = {}
+        for role in QUAD_ROLES:
+            key = (context, _role_intervention(pair, role), phenotype)
+            members[role] = list(entity_exps.get(key, []))
+
+        id_to_role: dict[int, str] = {}
+        for role, exps in members.items():
+            for exp in exps:
+                id_to_role[int(exp.id)] = role
+
+        better: set[tuple[str, str]] = set()
+        same: set[frozenset[str]] = set()
+        conflict_notes: list[str] = []
+        higher_better = _higher_is_better(phenotype)
+
+        seen_pairs: set[frozenset[int]] = set()
+        for role, exps in members.items():
+            for exp in exps:
+                outcome = exp.outcome
+                if isinstance(outcome, str):
+                    try:
+                        outcome = parse_outcome(outcome)
+                    except ValueError:
+                        continue
+                if not isinstance(outcome, ComparativeOutcome):
+                    continue
+                other = by_id.get(int(outcome.other_id))
+                if other is None or int(other.id) not in id_to_role:
+                    continue
+                id_key = frozenset((int(exp.id), int(other.id)))
+                if id_key in seen_pairs:
+                    continue
+                seen_pairs.add(id_key)
+                this_role = id_to_role[int(exp.id)]
+                other_role = id_to_role[int(other.id)]
+                if this_role == other_role:
+                    continue
+                rel = outcome.relation
+                if rel == "same":
+                    same.add(frozenset((this_role, other_role)))
+                    continue
+                this_higher = rel == "higher"
+                if this_higher == higher_better:
+                    _add_better(better, this_role, other_role)
+                else:
+                    _add_better(better, other_role, this_role)
+
+        role_value: dict[str, float] = {}
+        for role, exps in members.items():
+            nums = [
+                v
+                for v in (_numeric_outcome(exp.outcome) for exp in exps)
+                if v is not None
+            ]
+            summary = _unique_numeric(nums)
+            if summary == "conflict":
+                conflict_notes.append(f"{role} has conflicting absolute values {nums}")
+            elif isinstance(summary, float):
+                role_value[role] = summary
+        for left, right in combinations(QUAD_ROLES, 2):
+            if left not in role_value or right not in role_value:
+                continue
+            lv, rv = role_value[left], role_value[right]
+            if lv == rv:
+                same.add(frozenset((left, right)))
+            else:
+                left_higher = lv > rv
+                if left_higher == higher_better:
+                    _add_better(better, left, right)
+                else:
+                    _add_better(better, right, left)
+
+        _close_relations(better, same)
+        for left, right in combinations(QUAD_ROLES, 2):
+            flags = []
+            if (left, right) in better:
+                flags.append(f"{left}>{right}")
+            if (right, left) in better:
+                flags.append(f"{right}>{left}")
+            if frozenset((left, right)) in same:
+                flags.append(f"{left}={right}")
+            if len(flags) > 1:
+                conflict_notes.append(f"{left} vs {right}: {', '.join(flags)}")
+
+        combo_vs = {role: _relation_of_combo(better, same, role) for role in OTHER_ROLES}
+        classification = _classify_quad(combo_vs)
+        ranked[(context, pair, phenotype)] = _ExpQuad(
+            context=context,
+            pair=pair,
+            phenotype=phenotype,
+            combo_vs=combo_vs,
+            classification=classification,
+            conflict=bool(conflict_notes)
+            or any(rel.startswith("conflict:") for rel in combo_vs.values()),
+            conflict_notes=conflict_notes,
+        )
+    return ranked
+
+
+def _combo_vs_partner(
+    phenotype: str,
+    combo: float,
+    partner: float,
+    *,
+    threshold: float = SYNERGY_THRESHOLD,
+) -> str:
+    if phenotype == "Apoptosis":
+        delta = float(combo) - float(partner)
+    else:
+        delta = float(partner) - float(combo)
+    gap = float(threshold)
+    if delta >= gap:
+        return "better"
+    if delta <= -gap:
+        return "worse"
+    return "same"
+
+
+def _classify_model_phenotype(
     navs: Mapping[tuple[str, ...], Mapping[str, float]],
     drug_a: str,
     drug_b: str,
+    phenotype: str,
     *,
     threshold: float = SYNERGY_THRESHOLD,
-) -> tuple[bool, bool, bool]:
-    a = navs[(drug_a,)]
-    b = navs[(drug_b,)]
-    ab = navs[_condition_key((drug_a, drug_b))]
-    gap = float(threshold)
-    prolif = (
-        float(a["Proliferation"]) - float(ab["Proliferation"]) >= gap
-        and float(b["Proliferation"]) - float(ab["Proliferation"]) >= gap
-    )
-    apop = (
-        float(ab["Apoptosis"]) - float(a["Apoptosis"]) >= gap
-        and float(ab["Apoptosis"]) - float(b["Apoptosis"]) >= gap
-    )
-    return prolif or apop, prolif, apop
+) -> tuple[str, dict[str, str]]:
+    none = float(navs[()][phenotype])
+    a = float(navs[(drug_a,)][phenotype])
+    b = float(navs[(drug_b,)][phenotype])
+    ab = float(navs[_condition_key((drug_a, drug_b))][phenotype])
+    combo_vs = {
+        "none": _combo_vs_partner(phenotype, ab, none, threshold=threshold),
+        "A": _combo_vs_partner(phenotype, ab, a, threshold=threshold),
+        "B": _combo_vs_partner(phenotype, ab, b, threshold=threshold),
+    }
+    return _classify_quad(combo_vs), combo_vs
+
+
+def _real_label_for_eval(
+    ranked: Mapping[tuple[CultureContext, tuple[str, str], str], _ExpQuad],
+    context: CultureContext,
+    pair: tuple[str, str],
+    phenotype: str,
+) -> str:
+    item = ranked.get((context, pair, phenotype))
+    if item is None:
+        return "unstudied"
+    return item.classification
+
+
+def _quad_navs_complete(
+    navs: Mapping[tuple[str, ...], Mapping[str, float]],
+    drug_a: str,
+    drug_b: str,
+) -> bool:
+    needed = ((), (drug_a,), (drug_b,), _condition_key((drug_a, drug_b)))
+    return all(key in navs for key in needed)
 
 
 def _write_synergy_plot(
@@ -963,6 +1400,7 @@ def _write_synergy_plot(
     coverage: int,
     agreement: float,
     phase_steps: int,
+    culture_label: str = "",
 ) -> Path:
     fig, axes = plt.subplots(2, 1, figsize=(9.2, 7.4), sharex=True)
     colors = {
@@ -988,11 +1426,102 @@ def _write_synergy_plot(
         ax.legend(loc="best", frameon=False, fontsize=8)
     axes[-1].set_xlabel("time step")
     agr = "n/a" if math.isnan(agreement) else f"{agreement:.3f}"
+    culture_bit = f"  {culture_label}" if culture_label else ""
     fig.suptitle(
-        f"{cell_line}  {drug_a} + {drug_b}    "
+        f"{cell_line}{culture_bit}  {drug_a} + {drug_b}    "
         f"coverage {coverage}/10    agreement {agr}",
         fontsize=11,
     )
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=140)
+    plt.close(fig)
+    return path
+
+
+def _confusion_counts(
+    rows: Sequence[Mapping[str, Any]],
+    phenotype: str,
+) -> dict[tuple[str, str], int]:
+    counts = {(real, pred): 0 for real in CONFUSION_LABELS for pred in CONFUSION_LABELS}
+    for row in rows:
+        if str(row["phenotype"]) != phenotype:
+            continue
+        real = str(row["real_class"])
+        pred = str(row["pred_class"])
+        if real in CONFUSION_LABELS and pred in CONFUSION_LABELS:
+            counts[(real, pred)] += 1
+    return counts
+
+
+def _unlabeled_pred_counts(
+    rows: Sequence[Mapping[str, Any]],
+    phenotype: str,
+) -> dict[str, Counter]:
+    by_line: dict[str, Counter] = defaultdict(Counter)
+    for row in rows:
+        if str(row["phenotype"]) != phenotype:
+            continue
+        real = str(row["real_class"])
+        pred = str(row["pred_class"])
+        if real in CONFUSION_LABELS:
+            continue
+        if pred not in CONFUSION_LABELS:
+            continue
+        by_line[str(row["cell_line"])][pred] += 1
+    return by_line
+
+
+def _write_eval_plot(
+    path: Path,
+    rows: Sequence[Mapping[str, Any]],
+) -> Path:
+    fig, axes = plt.subplots(2, 2, figsize=(11.6, 8.8))
+    for row_i, phenotype in enumerate(PHENOTYPES):
+        ax_cm = axes[row_i, 0]
+        ax_unlab = axes[row_i, 1]
+        counts = _confusion_counts(rows, phenotype)
+        matrix = np.array(
+            [
+                [counts[(real, pred)] for pred in CONFUSION_LABELS]
+                for real in CONFUSION_LABELS
+            ],
+            dtype=float,
+        )
+        im = ax_cm.imshow(matrix, cmap="Blues", vmin=0)
+        ax_cm.set_xticks(range(len(CONFUSION_LABELS)), CONFUSION_LABELS)
+        ax_cm.set_yticks(range(len(CONFUSION_LABELS)), CONFUSION_LABELS)
+        ax_cm.set_xlabel("predicted")
+        ax_cm.set_ylabel("real")
+        ax_cm.set_title(f"{phenotype}: classified experiments")
+        vmax = float(matrix.max()) if matrix.size else 0.0
+        for i, real in enumerate(CONFUSION_LABELS):
+            for j, pred in enumerate(CONFUSION_LABELS):
+                value = int(matrix[i, j])
+                color = "white" if vmax and value > 0.6 * vmax else "black"
+                ax_cm.text(j, i, str(value), ha="center", va="center", color=color)
+        fig.colorbar(im, ax=ax_cm, fraction=0.046, pad=0.04)
+
+        unlabeled = _unlabeled_pred_counts(rows, phenotype)
+        cell_lines = sorted(unlabeled)
+        x = np.arange(len(cell_lines))
+        width = 0.38
+        syn = [unlabeled[cl]["synergy"] for cl in cell_lines]
+        nosyn = [unlabeled[cl]["no synergy"] for cl in cell_lines]
+        if cell_lines:
+            ax_unlab.bar(x - width / 2, syn, width, label="synergy", color="#2a9d8f")
+            ax_unlab.bar(
+                x + width / 2, nosyn, width, label="no synergy", color="#c45c26"
+            )
+            ax_unlab.set_xticks(x, cell_lines, rotation=30, ha="right")
+        else:
+            ax_unlab.text(0.5, 0.5, "none", ha="center", va="center")
+            ax_unlab.set_xticks([])
+        ax_unlab.set_ylabel("predictions")
+        ax_unlab.set_title(f"{phenotype}: experiment cannot classify")
+        if cell_lines:
+            ax_unlab.legend(frameon=False, fontsize=8)
+        ax_unlab.grid(True, axis="y", color="0.88", lw=0.7)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=140)
@@ -1140,6 +1669,7 @@ def main() -> None:
     print(f"traj cache: {traj_cache_dir}")
     print(f"OVERWRITE_TRAJ: {OVERWRITE_TRAJ}")
     print(f"OVERWRITE_SCORES: {OVERWRITE_SCORES}")
+    print(f"CACHE_ONLY: {CACHE_ONLY}")
     print(f"CELL_LINE_FILTER: {CELL_LINE_FILTER}")
     print(f"PAIR_FILTER: {PAIR_FILTER}")
     print(
@@ -1150,7 +1680,10 @@ def main() -> None:
         f"UPDATE_SCHEME={UPDATE_SCHEME}  SET_UPDATE_PROB={SET_UPDATE_PROB}  "
         f"THREADS_PER_BLOCK={THREADS_PER_BLOCK}"
     )
-    print(f"full media: notes={FULL_MEDIA_NOTES!r}  signals={FULL_MEDIA_SIGNALS}")
+    print(
+        f"full media: culture={FULL_MEDIA_CULTURE!r}  "
+        f"notes={FULL_MEDIA_NOTES!r}  signals={FULL_MEDIA_SIGNALS}"
+    )
     print(f"drugs ({len(DRUGS)}): {list(DRUGS)}")
 
     if len(DRUGS) != 18:
@@ -1194,6 +1727,12 @@ def main() -> None:
     print(f"cell lines: {cell_lines}")
     profiles = _cell_line_profiles(data_path)
     rows_by_id = _data_rows_by_id(data_path)
+    culture_signals = _culture_signals_by_context(data_path)
+    real_quads = _rank_experimental_quads(evaluator.experiments, rows_by_id)
+    print(f"experimental combo quadruples: {len(real_quads)}")
+    real_counts = Counter(item.classification for item in real_quads.values())
+    for label in CLASS_LABELS:
+        print(f"  real {label}: {real_counts[label]}")
 
     best_rows = _select_best_models(
         refs=refs,
@@ -1226,41 +1765,77 @@ def main() -> None:
             writer.writerow(out)
     print(f"wrote best models: {best_csv}")
 
-    print("\nchecking CubeWalkers / CUDA …")
-    cw, _cp = require_cubewalkers()
-    try:
-        maskfunction = getattr(cw.update_schemes, UPDATE_SCHEME)
-    except AttributeError as exc:
-        raise SystemExit(f"unknown UPDATE_SCHEME={UPDATE_SCHEME!r}") from exc
-    next_name = make_model_namer()
-    print("CubeWalkers OK")
+    maskfunction = None
+    next_name = None
+    if CACHE_ONLY:
+        print("\nCACHE_ONLY: skipping CubeWalkers / CUDA setup")
+    else:
+        print("\nchecking CubeWalkers / CUDA …")
+        cw, _cp = require_cubewalkers()
+        try:
+            maskfunction = getattr(cw.update_schemes, UPDATE_SCHEME)
+        except AttributeError as exc:
+            raise SystemExit(f"unknown UPDATE_SCHEME={UPDATE_SCHEME!r}") from exc
+        next_name = make_model_namer()
+        print("CubeWalkers OK")
+
+    extra_pairs_by_line: dict[str, dict[CultureContext, set[tuple[str, str]]]] = {
+        cell_line: defaultdict(set) for cell_line in cell_lines
+    }
+    for (context, pair, _phenotype), _item in real_quads.items():
+        cell_line = context[2]
+        if cell_line not in extra_pairs_by_line:
+            continue
+        if _is_full_media_context(context):
+            continue
+        if PAIR_FILTER is not None and pair not in PAIR_FILTER:
+            continue
+        extra_pairs_by_line[cell_line][context].add(pair)
 
     quad_rows: list[dict] = []
     n_plots = 0
-    for best in best_rows:
-        cell_line = str(best["cell_line"])
-        model_path = Path(best["path"])
-        cell_dir = log_dir / cell_line
-        cell_dir.mkdir(parents=True, exist_ok=True)
-        print(f"\n{'=' * 72}")
-        print(f"CELL LINE: {cell_line}  model={model_path.stem}")
-        print(f"{'=' * 72}")
+    n_cache_miss = 0
+    n_model_undetermined = 0
 
-        model = load_model(model_path, base=evaluator.base)
-        primes = model.primes
-        rules_safe, name_map = _rules_for_model(model_path, primes)
-        permanent = _permanent_clamps(cell_line, profiles, primes)
+    def _load_culture_navs(
+        *,
+        model_path: Path,
+        cell_line: str,
+        primes: Mapping[str, Any],
+        rules_safe: str,
+        name_map: Mapping[str, str],
+        context: CultureContext,
+        culture_pairs: Sequence[tuple[str, str]],
+        cw_model: Any | None,
+        node_names: Sequence[str],
+    ) -> tuple[
+        dict[tuple[str, ...], dict[str, np.ndarray]],
+        dict[tuple[str, ...], dict[str, float]],
+        Any | None,
+        int,
+    ]:
+        culture, notes, _ = context
+        media = _media_tag(culture, notes)
+        signals = culture_signals.get(context)
+        if signals is None:
+            if _is_full_media_context(context):
+                signals = FULL_MEDIA_SIGNALS
+            else:
+                raise SystemExit(
+                    f"missing {CULTURE_SIGNALS_COLUMN} for {_fmt_context(context)}"
+                )
+        permanent = _permanent_clamps(
+            cell_line, profiles, primes, culture_signals=signals
+        )
+        print(f"culture: {_fmt_context(context)}")
         print(f"permanent clamps: {permanent}")
-
-        needed = _needed_conditions(pairs)
+        needed = _needed_conditions(culture_pairs)
         print(f"conditions to load/simulate: {len(needed)}")
-        trajs: dict[tuple[str, ...], tuple[np.ndarray, list[str]]] = {}
         series: dict[tuple[str, ...], dict[str, np.ndarray]] = {}
         navs: dict[tuple[str, ...], dict[str, float]] = {}
-        cw_model = None
-        node_names = list(primes)
+        misses = 0
         for drugs in needed:
-            traj, varnames, traj_path, cw_model = _ensure_condition_traj(
+            loaded = _ensure_condition_traj(
                 cache_dir=traj_cache_dir,
                 cw_model=cw_model,
                 model_path=model_path,
@@ -1273,9 +1848,14 @@ def main() -> None:
                 permanent=permanent,
                 maskfunction=maskfunction,
                 next_name=next_name,
+                media=media,
+                culture_label=_fmt_context(context),
             )
+            if loaded is None:
+                misses += 1
+                continue
+            traj, varnames, traj_path, cw_model = loaded
             print(f"  source [{_condition_label(drugs)}]: {traj_path.name}")
-            trajs[drugs] = (traj, varnames)
             series[drugs] = _phenotype_series(traj, varnames, node_names)
             navs[drugs] = _nav_from_traj(
                 traj, varnames, node_names, nav_steps=NAV_STEPS
@@ -1285,8 +1865,30 @@ def main() -> None:
                 f"Apoptosis={navs[drugs]['Apoptosis']:.4f}  "
                 f"Proliferation={navs[drugs]['Proliferation']:.4f}"
             )
+        return series, navs, cw_model, misses
 
-        for drug_a, drug_b in pairs:
+    def _eval_pairs(
+        *,
+        cell_line: str,
+        model_stem: str,
+        context: CultureContext,
+        culture_pairs: Sequence[tuple[str, str]],
+        series: Mapping[tuple[str, ...], Mapping[str, np.ndarray]],
+        navs: Mapping[tuple[str, ...], Mapping[str, float]],
+        node_names: Sequence[str],
+        cell_dir: Path,
+        signals: str,
+    ) -> None:
+        nonlocal n_plots, n_model_undetermined
+        culture, notes, _ = context
+        media = _media_tag(culture, notes)
+        for drug_a, drug_b in culture_pairs:
+            if not _quad_navs_complete(navs, drug_a, drug_b):
+                print(
+                    f"\nquadruple {drug_a}+{drug_b} [{_fmt_context(context)}]: "
+                    "skipped, incomplete trajectory cache"
+                )
+                continue
             scored = _score_quadruple(
                 cell_line=cell_line,
                 drug_a=drug_a,
@@ -1295,48 +1897,88 @@ def main() -> None:
                 experiments=evaluator.experiments,
                 rows_by_id=rows_by_id,
                 node_names=node_names,
+                culture=culture,
+                notes=notes,
+                signals=signals,
             )
-            synergistic, prolif_syn, apop_syn = _is_synergy(navs, drug_a, drug_b)
             none = navs[()]
             a = navs[(drug_a,)]
             b = navs[(drug_b,)]
             ab = navs[_condition_key((drug_a, drug_b))]
             agr = scored["mean_agreement"]
+            pred_by_pheno: dict[str, str] = {}
+            combo_by_pheno: dict[str, dict[str, str]] = {}
+            for phenotype in PHENOTYPES:
+                pred, combo_vs = _classify_model_phenotype(
+                    navs, drug_a, drug_b, phenotype
+                )
+                pred_by_pheno[phenotype] = pred
+                combo_by_pheno[phenotype] = combo_vs
+                if pred == "undetermined":
+                    n_model_undetermined += 1
+            synergistic = any(
+                pred_by_pheno[phenotype] == "synergy" for phenotype in PHENOTYPES
+            )
             print(
-                f"\nquadruple {drug_a}+{drug_b}: "
+                f"\nquadruple {drug_a}+{drug_b} [{_fmt_context(context)}]: "
                 f"coverage={scored['coverage']}/10  "
                 f"agreement={agr if not math.isnan(agr) else 'n/a'}  "
                 f"matched_rows={scored['n_matched_rows']}  "
                 f"synergy={synergistic} "
-                f"(prolif={prolif_syn}, apop={apop_syn})"
+                f"(Apoptosis={pred_by_pheno['Apoptosis']}, "
+                f"Proliferation={pred_by_pheno['Proliferation']})"
             )
             print(f"  slots: {scored['coverage_slots']}")
-            row = {
-                "cell_line": cell_line,
-                "model": model_path.stem,
-                "drug_a": drug_a,
-                "drug_b": drug_b,
-                "coverage": scored["coverage"],
-                "coverage_slots": ";".join(scored["coverage_slots"]),
-                "n_matched_rows": scored["n_matched_rows"],
-                "mean_agreement": agr,
-                "synergy": synergistic,
-                "synergy_proliferation": prolif_syn,
-                "synergy_apoptosis": apop_syn,
-                "nav_none_apoptosis": none["Apoptosis"],
-                "nav_none_proliferation": none["Proliferation"],
-                "nav_a_apoptosis": a["Apoptosis"],
-                "nav_a_proliferation": a["Proliferation"],
-                "nav_b_apoptosis": b["Apoptosis"],
-                "nav_b_proliferation": b["Proliferation"],
-                "nav_ab_apoptosis": ab["Apoptosis"],
-                "nav_ab_proliferation": ab["Proliferation"],
-            }
-            quad_rows.append(row)
+            for phenotype in PHENOTYPES:
+                real_class = _real_label_for_eval(
+                    real_quads, context, (drug_a, drug_b), phenotype
+                )
+                combo_vs = combo_by_pheno[phenotype]
+                real_item = real_quads.get((context, (drug_a, drug_b), phenotype))
+                quad_rows.append(
+                    {
+                        "cell_line": cell_line,
+                        "culture": culture,
+                        "culture_notes": notes or "-",
+                        "model": model_stem,
+                        "drug_a": drug_a,
+                        "drug_b": drug_b,
+                        "phenotype": phenotype,
+                        "coverage": scored["coverage"],
+                        "coverage_slots": ";".join(scored["coverage_slots"]),
+                        "n_matched_rows": scored["n_matched_rows"],
+                        "mean_agreement": agr,
+                        "pred_class": pred_by_pheno[phenotype],
+                        "real_class": real_class,
+                        "pred_vs_none": combo_vs["none"],
+                        "pred_vs_A": combo_vs["A"],
+                        "pred_vs_B": combo_vs["B"],
+                        "real_vs_none": (
+                            "" if real_item is None else real_item.combo_vs["none"]
+                        ),
+                        "real_vs_A": (
+                            "" if real_item is None else real_item.combo_vs["A"]
+                        ),
+                        "real_vs_B": (
+                            "" if real_item is None else real_item.combo_vs["B"]
+                        ),
+                        "nav_none_apoptosis": none["Apoptosis"],
+                        "nav_none_proliferation": none["Proliferation"],
+                        "nav_a_apoptosis": a["Apoptosis"],
+                        "nav_a_proliferation": a["Proliferation"],
+                        "nav_b_apoptosis": b["Apoptosis"],
+                        "nav_b_proliferation": b["Proliferation"],
+                        "nav_ab_apoptosis": ab["Apoptosis"],
+                        "nav_ab_proliferation": ab["Proliferation"],
+                    }
+                )
             if PLOT and synergistic:
                 fig_path = _write_synergy_plot(
                     cell_dir
-                    / f"synergy_{_slug(drug_a)}_{_slug(drug_b)}_{stamp}.png",
+                    / (
+                        f"synergy_{_slug(media)}_{_slug(drug_a)}_"
+                        f"{_slug(drug_b)}_{stamp}.png"
+                    ),
                     cell_line=cell_line,
                     drug_a=drug_a,
                     drug_b=drug_b,
@@ -1344,23 +1986,100 @@ def main() -> None:
                     coverage=int(scored["coverage"]),
                     agreement=float(agr),
                     phase_steps=PHASE_STEPS,
+                    culture_label=_fmt_context(context),
                 )
                 n_plots += 1
                 print(f"  wrote plot: {fig_path}")
 
+    for best in best_rows:
+        cell_line = str(best["cell_line"])
+        model_path = Path(best["path"])
+        cell_dir = log_dir / cell_line
+        cell_dir.mkdir(parents=True, exist_ok=True)
+        print(f"\n{'=' * 72}")
+        print(f"CELL LINE: {cell_line}  model={model_path.stem}")
+        print(f"{'=' * 72}")
+
+        model = load_model(model_path, base=evaluator.base)
+        primes = model.primes
+        rules_safe, name_map = _rules_for_model(model_path, primes)
+        node_names = list(primes)
+        cw_model = None
+
+        full_context = _full_media_context(cell_line)
+        full_signals = culture_signals.get(full_context, FULL_MEDIA_SIGNALS)
+        series, navs, cw_model, misses = _load_culture_navs(
+            model_path=model_path,
+            cell_line=cell_line,
+            primes=primes,
+            rules_safe=rules_safe,
+            name_map=name_map,
+            context=full_context,
+            culture_pairs=pairs,
+            cw_model=cw_model,
+            node_names=node_names,
+        )
+        n_cache_miss += misses
+        _eval_pairs(
+            cell_line=cell_line,
+            model_stem=model_path.stem,
+            context=full_context,
+            culture_pairs=pairs,
+            series=series,
+            navs=navs,
+            node_names=node_names,
+            cell_dir=cell_dir,
+            signals=full_signals,
+        )
+
+        for context, pair_set in sorted(extra_pairs_by_line[cell_line].items()):
+            culture_pairs = sorted(pair_set)
+            extra_signals = culture_signals[context]
+            extra_series, extra_navs, cw_model, misses = _load_culture_navs(
+                model_path=model_path,
+                cell_line=cell_line,
+                primes=primes,
+                rules_safe=rules_safe,
+                name_map=name_map,
+                context=context,
+                culture_pairs=culture_pairs,
+                cw_model=cw_model,
+                node_names=node_names,
+            )
+            n_cache_miss += misses
+            _eval_pairs(
+                cell_line=cell_line,
+                model_stem=model_path.stem,
+                context=context,
+                culture_pairs=culture_pairs,
+                series=extra_series,
+                navs=extra_navs,
+                node_names=node_names,
+                cell_dir=cell_dir,
+                signals=extra_signals,
+            )
+
     quad_csv = log_dir / f"quadruple_scores_{stamp}.csv"
     fields = [
         "cell_line",
+        "culture",
+        "culture_notes",
         "model",
         "drug_a",
         "drug_b",
+        "phenotype",
         "coverage",
         "coverage_slots",
         "n_matched_rows",
         "mean_agreement",
-        "synergy",
-        "synergy_proliferation",
-        "synergy_apoptosis",
+        "pred_class",
+        "real_class",
+        "pred_vs_none",
+        "pred_vs_A",
+        "pred_vs_B",
+        "real_vs_none",
+        "real_vs_A",
+        "real_vs_B",
         "nav_none_apoptosis",
         "nav_none_proliferation",
         "nav_a_apoptosis",
@@ -1375,6 +2094,60 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(quad_rows)
     print(f"\nwrote quadruple CSV: {quad_csv}")
+
+    confusion_csv = log_dir / f"confusion_matrix_{stamp}.csv"
+    with confusion_csv.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(
+            f, fieldnames=["phenotype", "real_class", "pred_class", "count"]
+        )
+        writer.writeheader()
+        print("\nconfusion matrix (real x predicted):")
+        for phenotype in PHENOTYPES:
+            counts = _confusion_counts(quad_rows, phenotype)
+            print(f"  {phenotype}:")
+            print("    real\\pred    synergy    no synergy")
+            for real in CONFUSION_LABELS:
+                print(
+                    f"    {real:<12}  {counts[(real, 'synergy')]:>7}  "
+                    f"{counts[(real, 'no synergy')]:>11}"
+                )
+                for pred in CONFUSION_LABELS:
+                    writer.writerow(
+                        {
+                            "phenotype": phenotype,
+                            "real_class": real,
+                            "pred_class": pred,
+                            "count": counts[(real, pred)],
+                        }
+                    )
+            unlabeled = _unlabeled_pred_counts(quad_rows, phenotype)
+            n_unlab_syn = sum(item["synergy"] for item in unlabeled.values())
+            n_unlab_nosyn = sum(item["no synergy"] for item in unlabeled.values())
+            print(
+                f"    experiment cannot classify: "
+                f"pred synergy={n_unlab_syn}  pred no synergy={n_unlab_nosyn}"
+            )
+    print(f"wrote confusion CSV: {confusion_csv}")
+
+    pred_counts = Counter(str(row["pred_class"]) for row in quad_rows)
+    print("\nmodel prediction counts:")
+    for label in CLASS_LABELS:
+        print(f"  {label}: {pred_counts[label]}")
+    if n_model_undetermined:
+        print(
+            f"warning: model undetermined predictions: {n_model_undetermined} "
+            "(expected none with complete NAV quadruples)"
+        )
+    else:
+        print("model undetermined: 0")
+    print(f"trajectory cache misses: {n_cache_miss}")
+
+    if PLOT:
+        eval_path = _write_eval_plot(
+            log_dir / f"synergy_eval_{stamp}.png",
+            quad_rows,
+        )
+        print(f"wrote evaluation plot: {eval_path}")
     print(f"synergy plots: {n_plots}")
     print(
         f"score cache: hits={scores.hits}  misses={scores.misses}  "
