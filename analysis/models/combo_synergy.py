@@ -15,15 +15,21 @@ For a batch:
    matching training rows, and classify each phenotype as synergy /
    no synergy / undetermined. Combo better / same / worse uses
    ``SYNERGY_THRESHOLD``. Real labels use the same ranking rules as
-   ``analyze_drug_combo_synergy.py``.
-4. Write a confusion matrix of real vs predicted labels, plus a plot of
-   predictions the experiment cannot classify. Plot trajectories for pairs
-   the model calls synergistic on either phenotype.
+   ``analyze_drug_combo_synergy.py``. A pair is synergy when either
+   phenotype is synergy.
+4. Write information-matched and strict-complete confusion matrices of
+   merged pair labels, with prediction True/False as rows. The
+   information-matched matrix hides model comparisons the experiment did
+   not resolve. The strict matrix keeps only experiments that know all
+   three combo comparisons. A right-hand column extends each matrix with
+   pairs the experiment cannot classify. Plot trajectories for pairs the
+   model calls synergistic on either phenotype.
 
 Writes under
 ``analysis/models/logs/combo_synergy/<batch_run_id>/``:
-console log, best-model CSV, per-quadruple CSV, confusion-matrix CSV,
-evaluation PNG, and synergy PNGs under each ``<cell_line>/``. Partial
+console log, best-model CSV, per-quadruple CSV, per-pair CSV,
+confusion-matrix CSV, evaluation PNG, and synergy PNGs under each
+``<cell_line>/``. Partial
 scores use ``analysis/models/logs/score_cache/<batch_run_id>/``.
 Trajectories use ``analysis/models/logs/traj_cache/<batch_run_id>/``.
 
@@ -164,6 +170,9 @@ _DRUG_SET = frozenset(DRUGS)
 _PROLIF_RE = re.compile(r"^Proliferation(?:_\d+)?$")
 CLASS_LABELS: tuple[str, ...] = ("synergy", "no synergy", "undetermined")
 CONFUSION_LABELS: tuple[str, ...] = ("synergy", "no synergy")
+PRED_TRUE_FALSE: tuple[str, ...] = ("True", "False")
+REAL_TRUE_FALSE: tuple[str, ...] = ("True", "False")
+UNKNOWN_REAL_LABEL = "unknown"
 QUAD_ROLES: tuple[str, ...] = ("none", "A", "B", "AB")
 OTHER_ROLES: tuple[str, ...] = ("none", "A", "B")
 CultureContext = tuple[str, str, str]
@@ -1381,6 +1390,126 @@ def _real_label_for_eval(
     return item.classification
 
 
+def _relation_is_known(rel: str) -> bool:
+    return bool(rel) and rel != "unknown"
+
+
+def _combo_relations_complete(combo_vs: Mapping[str, str]) -> bool:
+    return all(_relation_is_known(str(combo_vs.get(role, ""))) for role in OTHER_ROLES)
+
+
+def _mask_combo_vs(
+    pred_vs: Mapping[str, str],
+    real_vs: Mapping[str, str],
+) -> dict[str, str]:
+    """Keep model relations only where the experiment resolved that comparison."""
+    masked: dict[str, str] = {}
+    for role in OTHER_ROLES:
+        if _relation_is_known(str(real_vs.get(role, ""))):
+            masked[role] = str(pred_vs[role])
+        else:
+            masked[role] = "unknown"
+    return masked
+
+
+def _merge_phenotype_classes(labels: Sequence[str]) -> str:
+    """Pair label: synergy if either phenotype is synergy."""
+    normalized = []
+    for label in labels:
+        if label in {"", "unstudied", "undetermined"}:
+            normalized.append("undetermined")
+        else:
+            normalized.append(label)
+    if "synergy" in normalized:
+        return "synergy"
+    if "no synergy" in normalized:
+        return "no synergy"
+    return "undetermined"
+
+
+def _class_to_true_false(label: str) -> str:
+    if label == "synergy":
+        return "True"
+    if label == "no synergy":
+        return "False"
+    return label
+
+
+def _pair_key(row: Mapping[str, Any]) -> tuple[str, str, str, str, str]:
+    return (
+        str(row["cell_line"]),
+        str(row["culture"]),
+        str(row["culture_notes"]),
+        str(row["drug_a"]),
+        str(row["drug_b"]),
+    )
+
+
+def _pair_rows_from_quads(quad_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Collapse phenotype rows to one pair row; synergy if either phenotype is."""
+    grouped: dict[tuple[str, str, str, str, str], dict[str, Mapping[str, Any]]] = {}
+    order: list[tuple[str, str, str, str, str]] = []
+    for row in quad_rows:
+        key = _pair_key(row)
+        if key not in grouped:
+            grouped[key] = {}
+            order.append(key)
+        grouped[key][str(row["phenotype"])] = row
+
+    pair_rows: list[dict[str, Any]] = []
+    for key in order:
+        by_pheno = grouped[key]
+        sample = next(iter(by_pheno.values()))
+        real_labels = []
+        pred_labels = []
+        matched_labels = []
+        studied_complete = []
+        out: dict[str, Any] = {
+            "cell_line": sample["cell_line"],
+            "culture": sample["culture"],
+            "culture_notes": sample["culture_notes"],
+            "model": sample["model"],
+            "drug_a": sample["drug_a"],
+            "drug_b": sample["drug_b"],
+        }
+        for phenotype in PHENOTYPES:
+            item = by_pheno.get(phenotype)
+            suffix = phenotype.lower()
+            if item is None:
+                real_class = "unstudied"
+                pred_class = "undetermined"
+                matched_class = "undetermined"
+                complete = False
+                studied = False
+            else:
+                real_class = str(item["real_class"])
+                pred_class = str(item["pred_class"])
+                real_vs = {
+                    role: str(item.get(f"real_vs_{role}", "") or "")
+                    for role in OTHER_ROLES
+                }
+                pred_vs = {
+                    role: str(item[f"pred_vs_{role}"]) for role in OTHER_ROLES
+                }
+                matched_class = _classify_quad(_mask_combo_vs(pred_vs, real_vs))
+                studied = real_class not in {"", "unstudied"}
+                complete = studied and _combo_relations_complete(real_vs)
+            real_labels.append(real_class)
+            pred_labels.append(pred_class)
+            matched_labels.append(matched_class)
+            if studied:
+                studied_complete.append(complete)
+            out[f"real_{suffix}"] = real_class
+            out[f"pred_{suffix}"] = pred_class
+            out[f"matched_{suffix}"] = matched_class
+        out["real_class"] = _merge_phenotype_classes(real_labels)
+        out["pred_class"] = _merge_phenotype_classes(pred_labels)
+        out["matched_class"] = _merge_phenotype_classes(matched_labels)
+        out["strict_complete"] = bool(studied_complete) and all(studied_complete)
+        pair_rows.append(out)
+    return pair_rows
+
+
 def _quad_navs_complete(
     navs: Mapping[tuple[str, ...], Mapping[str, float]],
     drug_a: str,
@@ -1441,87 +1570,144 @@ def _write_synergy_plot(
 
 def _confusion_counts(
     rows: Sequence[Mapping[str, Any]],
-    phenotype: str,
+    *,
+    pred_key: str,
+    strict_only: bool = False,
 ) -> dict[tuple[str, str], int]:
-    counts = {(real, pred): 0 for real in CONFUSION_LABELS for pred in CONFUSION_LABELS}
+    """Counts keyed by ``(pred, real)`` so prediction is the row axis."""
+    counts = {
+        (pred, real): 0 for pred in CONFUSION_LABELS for real in CONFUSION_LABELS
+    }
     for row in rows:
-        if str(row["phenotype"]) != phenotype:
+        if strict_only and not bool(row["strict_complete"]):
             continue
         real = str(row["real_class"])
-        pred = str(row["pred_class"])
+        pred = str(row[pred_key])
         if real in CONFUSION_LABELS and pred in CONFUSION_LABELS:
-            counts[(real, pred)] += 1
+            counts[(pred, real)] += 1
     return counts
 
 
-def _unlabeled_pred_counts(
+def _unknown_real_counts(
     rows: Sequence[Mapping[str, Any]],
-    phenotype: str,
-) -> dict[str, Counter]:
-    by_line: dict[str, Counter] = defaultdict(Counter)
+    *,
+    pred_key: str,
+    strict_only: bool = False,
+) -> dict[str, int]:
+    counts = {pred: 0 for pred in CONFUSION_LABELS}
     for row in rows:
-        if str(row["phenotype"]) != phenotype:
+        if strict_only and not bool(row["strict_complete"]):
             continue
         real = str(row["real_class"])
-        pred = str(row["pred_class"])
+        pred = str(row[pred_key])
         if real in CONFUSION_LABELS:
             continue
         if pred not in CONFUSION_LABELS:
             continue
-        by_line[str(row["cell_line"])][pred] += 1
-    return by_line
+        counts[pred] += 1
+    return counts
+
+
+def _annotate_heatmap(
+    ax,
+    matrix: np.ndarray,
+    *,
+    vmax: float,
+) -> None:
+    for i in range(matrix.shape[0]):
+        for j in range(matrix.shape[1]):
+            value = int(matrix[i, j])
+            color = "white" if vmax and value > 0.6 * vmax else "black"
+            ax.text(j, i, str(value), ha="center", va="center", color=color)
+
+
+def _draw_eval_row(
+    fig,
+    ax_cm,
+    ax_unlab,
+    *,
+    counts: Mapping[tuple[str, str], int],
+    unknown_counts: Mapping[str, int],
+    title: str,
+    unknown_title: str,
+) -> None:
+    matrix = np.array(
+        [
+            [counts[(pred, real)] for real in CONFUSION_LABELS]
+            for pred in CONFUSION_LABELS
+        ],
+        dtype=float,
+    )
+    unknown = np.array(
+        [[unknown_counts[pred]] for pred in CONFUSION_LABELS],
+        dtype=float,
+    )
+    vmax = float(matrix.max()) if matrix.size else 0.0
+    im = ax_cm.imshow(matrix, cmap="Blues", vmin=0, vmax=vmax or 1.0)
+    ax_cm.set_xticks(range(len(REAL_TRUE_FALSE)), REAL_TRUE_FALSE)
+    ax_cm.set_yticks(range(len(PRED_TRUE_FALSE)), PRED_TRUE_FALSE)
+    ax_cm.set_xlabel("real")
+    ax_cm.set_ylabel("predicted")
+    ax_cm.set_title(title)
+    _annotate_heatmap(ax_cm, matrix, vmax=vmax)
+    fig.colorbar(im, ax=ax_cm, fraction=0.046, pad=0.04)
+
+    unknown_vmax = float(unknown.max()) if unknown.size else 0.0
+    im_unlab = ax_unlab.imshow(
+        unknown, cmap="Blues", vmin=0, vmax=unknown_vmax or 1.0, aspect="equal"
+    )
+    ax_unlab.set_xticks([0], [UNKNOWN_REAL_LABEL])
+    ax_unlab.set_yticks(range(len(PRED_TRUE_FALSE)), PRED_TRUE_FALSE)
+    ax_unlab.set_xlabel("real")
+    ax_unlab.set_ylabel("predicted")
+    ax_unlab.set_title(unknown_title)
+    _annotate_heatmap(ax_unlab, unknown, vmax=unknown_vmax)
+    fig.colorbar(im_unlab, ax=ax_unlab, fraction=0.046, pad=0.04)
 
 
 def _write_eval_plot(
     path: Path,
-    rows: Sequence[Mapping[str, Any]],
+    pair_rows: Sequence[Mapping[str, Any]],
 ) -> Path:
-    fig, axes = plt.subplots(2, 2, figsize=(11.6, 8.8))
-    for row_i, phenotype in enumerate(PHENOTYPES):
-        ax_cm = axes[row_i, 0]
-        ax_unlab = axes[row_i, 1]
-        counts = _confusion_counts(rows, phenotype)
-        matrix = np.array(
-            [
-                [counts[(real, pred)] for pred in CONFUSION_LABELS]
-                for real in CONFUSION_LABELS
-            ],
-            dtype=float,
+    fig, axes = plt.subplots(
+        2,
+        2,
+        figsize=(10.8, 8.6),
+        gridspec_kw={"width_ratios": [2.2, 1.0]},
+    )
+    schemes = (
+        (
+            "matched_class",
+            False,
+            "information-matched: classified experiments",
+            "real unknown: full prediction",
+            "pred_class",
+        ),
+        (
+            "pred_class",
+            True,
+            "strict complete: classified experiments",
+            "strict complete: real unknown",
+            "pred_class",
+        ),
+    )
+    for row_i, (pred_key, strict_only, title, unknown_title, unknown_pred_key) in enumerate(
+        schemes
+    ):
+        _draw_eval_row(
+            fig,
+            axes[row_i, 0],
+            axes[row_i, 1],
+            counts=_confusion_counts(
+                pair_rows, pred_key=pred_key, strict_only=strict_only
+            ),
+            unknown_counts=_unknown_real_counts(
+                pair_rows, pred_key=unknown_pred_key, strict_only=strict_only
+            ),
+            title=title,
+            unknown_title=unknown_title,
         )
-        im = ax_cm.imshow(matrix, cmap="Blues", vmin=0)
-        ax_cm.set_xticks(range(len(CONFUSION_LABELS)), CONFUSION_LABELS)
-        ax_cm.set_yticks(range(len(CONFUSION_LABELS)), CONFUSION_LABELS)
-        ax_cm.set_xlabel("predicted")
-        ax_cm.set_ylabel("real")
-        ax_cm.set_title(f"{phenotype}: classified experiments")
-        vmax = float(matrix.max()) if matrix.size else 0.0
-        for i, real in enumerate(CONFUSION_LABELS):
-            for j, pred in enumerate(CONFUSION_LABELS):
-                value = int(matrix[i, j])
-                color = "white" if vmax and value > 0.6 * vmax else "black"
-                ax_cm.text(j, i, str(value), ha="center", va="center", color=color)
-        fig.colorbar(im, ax=ax_cm, fraction=0.046, pad=0.04)
-
-        unlabeled = _unlabeled_pred_counts(rows, phenotype)
-        cell_lines = sorted(unlabeled)
-        x = np.arange(len(cell_lines))
-        width = 0.38
-        syn = [unlabeled[cl]["synergy"] for cl in cell_lines]
-        nosyn = [unlabeled[cl]["no synergy"] for cl in cell_lines]
-        if cell_lines:
-            ax_unlab.bar(x - width / 2, syn, width, label="synergy", color="#2a9d8f")
-            ax_unlab.bar(
-                x + width / 2, nosyn, width, label="no synergy", color="#c45c26"
-            )
-            ax_unlab.set_xticks(x, cell_lines, rotation=30, ha="right")
-        else:
-            ax_unlab.text(0.5, 0.5, "none", ha="center", va="center")
-            ax_unlab.set_xticks([])
-        ax_unlab.set_ylabel("predictions")
-        ax_unlab.set_title(f"{phenotype}: experiment cannot classify")
-        if cell_lines:
-            ax_unlab.legend(frameon=False, fontsize=8)
-        ax_unlab.grid(True, axis="y", color="0.88", lw=0.7)
+    fig.suptitle("True = synergy, False = no synergy", fontsize=11)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=140)
@@ -1935,6 +2121,14 @@ def main() -> None:
                 )
                 combo_vs = combo_by_pheno[phenotype]
                 real_item = real_quads.get((context, (drug_a, drug_b), phenotype))
+                real_vs = {
+                    role: (
+                        "" if real_item is None else real_item.combo_vs[role]
+                    )
+                    for role in OTHER_ROLES
+                }
+                matched_vs = _mask_combo_vs(combo_vs, real_vs)
+                matched_class = _classify_quad(matched_vs)
                 quad_rows.append(
                     {
                         "cell_line": cell_line,
@@ -1949,19 +2143,17 @@ def main() -> None:
                         "n_matched_rows": scored["n_matched_rows"],
                         "mean_agreement": agr,
                         "pred_class": pred_by_pheno[phenotype],
+                        "matched_class": matched_class,
                         "real_class": real_class,
                         "pred_vs_none": combo_vs["none"],
                         "pred_vs_A": combo_vs["A"],
                         "pred_vs_B": combo_vs["B"],
-                        "real_vs_none": (
-                            "" if real_item is None else real_item.combo_vs["none"]
-                        ),
-                        "real_vs_A": (
-                            "" if real_item is None else real_item.combo_vs["A"]
-                        ),
-                        "real_vs_B": (
-                            "" if real_item is None else real_item.combo_vs["B"]
-                        ),
+                        "matched_vs_none": matched_vs["none"],
+                        "matched_vs_A": matched_vs["A"],
+                        "matched_vs_B": matched_vs["B"],
+                        "real_vs_none": real_vs["none"],
+                        "real_vs_A": real_vs["A"],
+                        "real_vs_B": real_vs["B"],
                         "nav_none_apoptosis": none["Apoptosis"],
                         "nav_none_proliferation": none["Proliferation"],
                         "nav_a_apoptosis": a["Apoptosis"],
@@ -2073,10 +2265,14 @@ def main() -> None:
         "n_matched_rows",
         "mean_agreement",
         "pred_class",
+        "matched_class",
         "real_class",
         "pred_vs_none",
         "pred_vs_A",
         "pred_vs_B",
+        "matched_vs_none",
+        "matched_vs_A",
+        "matched_vs_B",
         "real_vs_none",
         "real_vs_A",
         "real_vs_B",
@@ -2095,57 +2291,124 @@ def main() -> None:
         writer.writerows(quad_rows)
     print(f"\nwrote quadruple CSV: {quad_csv}")
 
+    pair_rows = _pair_rows_from_quads(quad_rows)
+    pair_csv = log_dir / f"pair_scores_{stamp}.csv"
+    pair_fields = [
+        "cell_line",
+        "culture",
+        "culture_notes",
+        "model",
+        "drug_a",
+        "drug_b",
+        "real_apoptosis",
+        "real_proliferation",
+        "pred_apoptosis",
+        "pred_proliferation",
+        "matched_apoptosis",
+        "matched_proliferation",
+        "real_class",
+        "pred_class",
+        "matched_class",
+        "strict_complete",
+    ]
+    with pair_csv.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=pair_fields)
+        writer.writeheader()
+        writer.writerows(pair_rows)
+    print(f"wrote pair CSV: {pair_csv}")
+
+    def _print_eval_block(
+        title: str,
+        *,
+        pred_key: str,
+        strict_only: bool,
+        unknown_pred_key: str,
+    ) -> tuple[dict[tuple[str, str], int], dict[str, int]]:
+        counts = _confusion_counts(
+            pair_rows, pred_key=pred_key, strict_only=strict_only
+        )
+        unknown = _unknown_real_counts(
+            pair_rows, pred_key=unknown_pred_key, strict_only=strict_only
+        )
+        print(f"\n{title} (predicted x real; True = synergy):")
+        print("    pred\\real     True    False    unknown")
+        for pred in CONFUSION_LABELS:
+            print(
+                f"    {_class_to_true_false(pred):<12}  "
+                f"{counts[(pred, 'synergy')]:>5}  "
+                f"{counts[(pred, 'no synergy')]:>7}  "
+                f"{unknown[pred]:>9}"
+            )
+        return counts, unknown
+
+    matched_counts, matched_unknown = _print_eval_block(
+        "information-matched confusion matrix",
+        pred_key="matched_class",
+        strict_only=False,
+        unknown_pred_key="pred_class",
+    )
+    strict_counts, strict_unknown = _print_eval_block(
+        "strict complete confusion matrix",
+        pred_key="pred_class",
+        strict_only=True,
+        unknown_pred_key="pred_class",
+    )
+
     confusion_csv = log_dir / f"confusion_matrix_{stamp}.csv"
     with confusion_csv.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
-            f, fieldnames=["phenotype", "real_class", "pred_class", "count"]
+            f,
+            fieldnames=["scheme", "pred_class", "real_class", "count"],
         )
         writer.writeheader()
-        print("\nconfusion matrix (real x predicted):")
-        for phenotype in PHENOTYPES:
-            counts = _confusion_counts(quad_rows, phenotype)
-            print(f"  {phenotype}:")
-            print("    real\\pred    synergy    no synergy")
-            for real in CONFUSION_LABELS:
-                print(
-                    f"    {real:<12}  {counts[(real, 'synergy')]:>7}  "
-                    f"{counts[(real, 'no synergy')]:>11}"
-                )
-                for pred in CONFUSION_LABELS:
+        for scheme, counts, unknown in (
+            ("information_matched", matched_counts, matched_unknown),
+            ("strict_complete", strict_counts, strict_unknown),
+        ):
+            for pred in CONFUSION_LABELS:
+                for real in CONFUSION_LABELS:
                     writer.writerow(
                         {
-                            "phenotype": phenotype,
-                            "real_class": real,
+                            "scheme": scheme,
                             "pred_class": pred,
-                            "count": counts[(real, pred)],
+                            "real_class": real,
+                            "count": counts[(pred, real)],
                         }
                     )
-            unlabeled = _unlabeled_pred_counts(quad_rows, phenotype)
-            n_unlab_syn = sum(item["synergy"] for item in unlabeled.values())
-            n_unlab_nosyn = sum(item["no synergy"] for item in unlabeled.values())
-            print(
-                f"    experiment cannot classify: "
-                f"pred synergy={n_unlab_syn}  pred no synergy={n_unlab_nosyn}"
-            )
+                writer.writerow(
+                    {
+                        "scheme": scheme,
+                        "pred_class": pred,
+                        "real_class": "unknown",
+                        "count": unknown[pred],
+                    }
+                )
     print(f"wrote confusion CSV: {confusion_csv}")
 
-    pred_counts = Counter(str(row["pred_class"]) for row in quad_rows)
-    print("\nmodel prediction counts:")
+    pred_counts = Counter(str(row["pred_class"]) for row in pair_rows)
+    matched_pred_counts = Counter(str(row["matched_class"]) for row in pair_rows)
+    real_counts = Counter(str(row["real_class"]) for row in pair_rows)
+    print("\npair label counts:")
     for label in CLASS_LABELS:
-        print(f"  {label}: {pred_counts[label]}")
+        print(
+            f"  {label}: real={real_counts[label]}  "
+            f"pred={pred_counts[label]}  matched={matched_pred_counts[label]}"
+        )
+    n_strict = sum(1 for row in pair_rows if row["strict_complete"])
+    print(f"strict complete pairs: {n_strict} / {len(pair_rows)}")
     if n_model_undetermined:
         print(
-            f"warning: model undetermined predictions: {n_model_undetermined} "
+            f"warning: model undetermined phenotype predictions: {n_model_undetermined} "
             "(expected none with complete NAV quadruples)"
         )
     else:
-        print("model undetermined: 0")
+        print("model undetermined phenotype predictions: 0")
     print(f"trajectory cache misses: {n_cache_miss}")
 
     if PLOT:
         eval_path = _write_eval_plot(
             log_dir / f"synergy_eval_{stamp}.png",
-            quad_rows,
+            pair_rows,
         )
         print(f"wrote evaluation plot: {eval_path}")
     print(f"synergy plots: {n_plots}")
