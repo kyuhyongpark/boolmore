@@ -21,9 +21,10 @@ For a batch:
    merged pair labels, with prediction True/False as rows. The
    information-matched matrix hides model comparisons the experiment did
    not resolve. The strict matrix keeps only experiments that know all
-   three combo comparisons. A right-hand column extends each matrix with
-   pairs the experiment cannot classify. Plot trajectories for pairs the
-   model calls synergistic on either phenotype.
+   three combo comparisons. The evaluation figure shows the
+   information-matched matrix, with a right-hand column for pairs the
+   experiment cannot classify, using the model's full prediction. Plot
+   trajectories for pairs the model calls synergistic on either phenotype.
 
 Writes under
 ``analysis/models/logs/combo_synergy/<batch_run_id>/``:
@@ -32,6 +33,8 @@ confusion-matrix CSV, evaluation PNG, and synergy PNGs under each
 ``<cell_line>/``. Partial
 scores use ``analysis/models/logs/score_cache/<batch_run_id>/``.
 Trajectories use ``analysis/models/logs/traj_cache/<batch_run_id>/``.
+The pair CSV and confusion-matrix CSV keep every label and count needed
+to remake the evaluation figure.
 
 Edit the knobs below, then::
 
@@ -50,6 +53,15 @@ Allow simulation of cache misses::
 Force re-simulation (requires ``CACHE_ONLY=0``)::
 
     CACHE_ONLY=0 OVERWRITE_TRAJ=1 python boolmore/analysis/models/combo_synergy.py
+
+Remake only the evaluation figure from a previous run's CSVs::
+
+    PLOT_EVAL_ONLY=1 python boolmore/analysis/models/combo_synergy.py
+
+    python boolmore/analysis/models/combo_synergy.py --plot-eval-only
+
+    python boolmore/analysis/models/combo_synergy.py --plot-eval-only \\
+        --eval-stamp 20261223T182138Z
 """
 
 from __future__ import annotations
@@ -116,6 +128,12 @@ OVERWRITE_TRAJ = os.environ.get("OVERWRITE_TRAJ") == "1"
 OVERWRITE_SCORES = os.environ.get("OVERWRITE_SCORES") == "1"
 # Default on. CACHE_ONLY=0 allows simulation of cache misses.
 CACHE_ONLY = os.environ.get("CACHE_ONLY", "1") != "0"
+# True / PLOT_EVAL_ONLY=1 / --plot-eval-only: remake the evaluation PNG
+# from pair_scores_*.csv or confusion_matrix_*.csv and skip scoring.
+PLOT_EVAL_ONLY = os.environ.get("PLOT_EVAL_ONLY") == "1"
+# Optional stamp of the CSV run to remake, e.g. 20261223T182138Z.
+# Empty / EVAL_STAMP= uses the latest pair_scores or confusion_matrix CSV.
+EVAL_STAMP = os.environ.get("EVAL_STAMP") or None
 
 GROUP_COLUMN = "Cell line"
 CULTURE_COLUMN = "Culture"
@@ -208,6 +226,34 @@ if _env_lines is not None:
 _env_pairs = _parse_pair_filter(os.environ.get("PAIR_FILTER"))
 if _env_pairs is not None:
     PAIR_FILTER = _env_pairs
+
+
+def _parse_cli(argv: Sequence[str]) -> tuple[str, bool, str | None]:
+    """Return ``(run_dir, plot_eval_only, eval_stamp)``."""
+    plot_eval_only = PLOT_EVAL_ONLY
+    eval_stamp = EVAL_STAMP
+    rest: list[str] = []
+    args = list(argv)
+    while args:
+        token = args.pop(0)
+        if token in {"--plot-eval-only", "--remake-eval"}:
+            plot_eval_only = True
+            continue
+        if token == "--eval-stamp":
+            if not args:
+                raise SystemExit("--eval-stamp needs a timestamp such as 20261223T182138Z")
+            eval_stamp = args.pop(0)
+            continue
+        if token.startswith("--eval-stamp="):
+            eval_stamp = token.split("=", 1)[1]
+            continue
+        if token.startswith("-"):
+            raise SystemExit(f"unknown flag {token}")
+        rest.append(token)
+    run_dir = rest[0] if rest else RUN_DIR
+    if eval_stamp is not None:
+        eval_stamp = eval_stamp.strip() or None
+    return run_dir, plot_eval_only, eval_stamp
 
 
 def _load_score_cache_module():
@@ -1618,18 +1664,61 @@ def _annotate_heatmap(
         for j in range(matrix.shape[1]):
             value = int(matrix[i, j])
             color = "white" if vmax and value > 0.6 * vmax else "black"
-            ax.text(j, i, str(value), ha="center", va="center", color=color)
+            ax.text(
+                j,
+                i,
+                str(value),
+                ha="center",
+                va="center",
+                color=color,
+                fontsize=16,
+            )
 
 
-def _draw_eval_row(
-    fig,
+def _ratio(num: int, den: int) -> str:
+    if den <= 0:
+        return "n/a"
+    return f"{num / den:.3f}"
+
+
+def _synergy_precision_recall(
+    counts: Mapping[tuple[str, str], int],
+) -> tuple[str, str]:
+    """Precision and recall with synergy as the positive class."""
+    tp = int(counts[("synergy", "synergy")])
+    fp = int(counts[("synergy", "no synergy")])
+    fn = int(counts[("no synergy", "synergy")])
+    return _ratio(tp, tp + fp), _ratio(tp, tp + fn)
+
+
+def _match_eval_cell_sizes(fig, ax_cm, ax_unlab) -> None:
+    """Make every heatmap cell the same square size."""
+    fig.canvas.draw()
+    pos_cm = ax_cm.get_position()
+    fig_w, fig_h = fig.get_size_inches()
+    # Keep the left matrix square in display inches, then size the
+    # unknown column to one of those cells.
+    side = min(pos_cm.width * fig_w, pos_cm.height * fig_h, 2.3)
+    cm_w = side / fig_w
+    cm_h = side / fig_h
+    cell_w = cm_w / 2.0
+    gap = 0.045
+    group_w = cm_w + gap + cell_w
+    group_x = 0.5 - group_w / 2.0
+    cm_x = group_x
+    cm_y = pos_cm.y0 + (pos_cm.height - cm_h) / 2.0
+    ax_cm.set_position([cm_x, cm_y, cm_w, cm_h])
+    ax_unlab.set_position([cm_x + cm_w + gap, cm_y, cell_w, cm_h])
+    ax_cm.set_aspect("auto")
+    ax_unlab.set_aspect("auto")
+
+
+def _draw_eval_panels(
     ax_cm,
     ax_unlab,
     *,
     counts: Mapping[tuple[str, str], int],
     unknown_counts: Mapping[str, int],
-    title: str,
-    unknown_title: str,
 ) -> None:
     matrix = np.array(
         [
@@ -1643,76 +1732,191 @@ def _draw_eval_row(
         dtype=float,
     )
     vmax = float(matrix.max()) if matrix.size else 0.0
-    im = ax_cm.imshow(matrix, cmap="Blues", vmin=0, vmax=vmax or 1.0)
+    ax_cm.imshow(matrix, cmap="Blues", vmin=0, vmax=vmax or 1.0, aspect="auto")
     ax_cm.set_xticks(range(len(REAL_TRUE_FALSE)), REAL_TRUE_FALSE)
     ax_cm.set_yticks(range(len(PRED_TRUE_FALSE)), PRED_TRUE_FALSE)
-    ax_cm.set_xlabel("real")
-    ax_cm.set_ylabel("predicted")
-    ax_cm.set_title(title)
+    ax_cm.xaxis.tick_top()
+    ax_cm.xaxis.set_label_position("top")
+    ax_cm.tick_params(pad=2)
+    ax_cm.set_xlabel("real", labelpad=4)
+    ax_cm.set_ylabel("predicted", labelpad=4)
     _annotate_heatmap(ax_cm, matrix, vmax=vmax)
-    fig.colorbar(im, ax=ax_cm, fraction=0.046, pad=0.04)
 
     unknown_vmax = float(unknown.max()) if unknown.size else 0.0
-    im_unlab = ax_unlab.imshow(
-        unknown, cmap="Blues", vmin=0, vmax=unknown_vmax or 1.0, aspect="equal"
+    ax_unlab.imshow(
+        unknown, cmap="Blues", vmin=0, vmax=unknown_vmax or 1.0, aspect="auto"
     )
     ax_unlab.set_xticks([0], [UNKNOWN_REAL_LABEL])
     ax_unlab.set_yticks(range(len(PRED_TRUE_FALSE)), PRED_TRUE_FALSE)
-    ax_unlab.set_xlabel("real")
-    ax_unlab.set_ylabel("predicted")
-    ax_unlab.set_title(unknown_title)
+    ax_unlab.xaxis.tick_top()
+    ax_unlab.xaxis.set_label_position("top")
+    ax_unlab.yaxis.tick_right()
+    ax_unlab.yaxis.set_label_position("right")
+    ax_unlab.tick_params(pad=2)
+    ax_unlab.set_xlabel("real", labelpad=4)
+    ax_unlab.set_ylabel("predicted", labelpad=4)
     _annotate_heatmap(ax_unlab, unknown, vmax=unknown_vmax)
-    fig.colorbar(im_unlab, ax=ax_unlab, fraction=0.046, pad=0.04)
+
+
+def _eval_plot_payload(
+    pair_rows: Sequence[Mapping[str, Any]],
+) -> tuple[dict[tuple[str, str], int], dict[str, int]]:
+    return (
+        _confusion_counts(pair_rows, pred_key="matched_class", strict_only=False),
+        _unknown_real_counts(pair_rows, pred_key="pred_class", strict_only=False),
+    )
 
 
 def _write_eval_plot(
     path: Path,
     pair_rows: Sequence[Mapping[str, Any]],
 ) -> Path:
+    return _write_eval_plot_from_payload(path, _eval_plot_payload(pair_rows))
+
+
+def _write_eval_plot_from_payload(
+    path: Path,
+    payload: tuple[Mapping[tuple[str, str], int], Mapping[str, int]],
+) -> Path:
+    counts, unknown_counts = payload
     fig, axes = plt.subplots(
+        1,
         2,
-        2,
-        figsize=(10.8, 8.6),
-        gridspec_kw={"width_ratios": [2.2, 1.0]},
+        figsize=(5.8, 3.7),
+        gridspec_kw={"width_ratios": [2.0, 1.0]},
     )
-    schemes = (
-        (
-            "matched_class",
-            False,
-            "information-matched: classified experiments",
-            "real unknown: full prediction",
-            "pred_class",
-        ),
-        (
-            "pred_class",
-            True,
-            "strict complete: classified experiments",
-            "strict complete: real unknown",
-            "pred_class",
-        ),
+    _draw_eval_panels(
+        axes[0],
+        axes[1],
+        counts=counts,
+        unknown_counts=unknown_counts,
     )
-    for row_i, (pred_key, strict_only, title, unknown_title, unknown_pred_key) in enumerate(
-        schemes
-    ):
-        _draw_eval_row(
-            fig,
-            axes[row_i, 0],
-            axes[row_i, 1],
-            counts=_confusion_counts(
-                pair_rows, pred_key=pred_key, strict_only=strict_only
-            ),
-            unknown_counts=_unknown_real_counts(
-                pair_rows, pred_key=unknown_pred_key, strict_only=strict_only
-            ),
-            title=title,
-            unknown_title=unknown_title,
-        )
-    fig.suptitle("True = synergy, False = no synergy", fontsize=11)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0.02, 0.08, 0.98, 0.90))
+    _match_eval_cell_sizes(fig, axes[0], axes[1])
+    title_y = min(0.98, axes[0].get_position().y1 + 0.175)
+    fig.suptitle("Predicted vs experimental combo synergy", fontsize=12, y=title_y)
+    precision, recall = _synergy_precision_recall(counts)
+    fig.text(
+        0.5,
+        0.03,
+        "True = synergy, False = no synergy    "
+        f"precision {precision}    recall {recall}",
+        ha="center",
+        va="bottom",
+        fontsize=10,
+    )
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=140)
+    fig.savefig(path, dpi=140, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
     return path
+
+
+def _as_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in {"1", "true", "yes"}
+
+
+def _csv_stamp(path: Path, prefix: str) -> str | None:
+    name = path.name
+    if not name.startswith(prefix) or not name.endswith(".csv"):
+        return None
+    stamp = name[len(prefix) : -len(".csv")]
+    return stamp or None
+
+
+def _latest_csv(log_dir: Path, prefix: str) -> Path | None:
+    matches = sorted(log_dir.glob(f"{prefix}*.csv"))
+    return matches[-1] if matches else None
+
+
+def _resolve_eval_csv(log_dir: Path, stamp: str | None) -> tuple[Path, str, str]:
+    """Return ``(csv_path, stamp, kind)`` for remaking the evaluation figure."""
+    if stamp:
+        pair_path = log_dir / f"pair_scores_{stamp}.csv"
+        confusion_path = log_dir / f"confusion_matrix_{stamp}.csv"
+        if pair_path.is_file():
+            return pair_path, stamp, "pair"
+        if confusion_path.is_file():
+            return confusion_path, stamp, "confusion"
+        raise SystemExit(
+            f"no pair_scores_{stamp}.csv or confusion_matrix_{stamp}.csv in {log_dir}"
+        )
+    pair_path = _latest_csv(log_dir, "pair_scores_")
+    if pair_path is not None:
+        found = _csv_stamp(pair_path, "pair_scores_")
+        if found:
+            return pair_path, found, "pair"
+    confusion_path = _latest_csv(log_dir, "confusion_matrix_")
+    if confusion_path is not None:
+        found = _csv_stamp(confusion_path, "confusion_matrix_")
+        if found:
+            return confusion_path, found, "confusion"
+    raise SystemExit(
+        f"no pair_scores_*.csv or confusion_matrix_*.csv in {log_dir}"
+    )
+
+
+def _load_pair_rows(path: Path) -> list[dict[str, Any]]:
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    needed = {"real_class", "pred_class", "matched_class", "strict_complete"}
+    if not rows:
+        raise SystemExit(f"empty pair CSV: {path}")
+    missing = needed - set(rows[0])
+    if missing:
+        raise SystemExit(f"{path} missing columns: {sorted(missing)}")
+    loaded: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        item["strict_complete"] = _as_bool(row["strict_complete"])
+        loaded.append(item)
+    return loaded
+
+
+def _load_eval_payload_from_confusion(
+    path: Path,
+) -> tuple[dict[tuple[str, str], int], dict[str, int]]:
+    counts = {
+        (pred, real): 0 for pred in CONFUSION_LABELS for real in CONFUSION_LABELS
+    }
+    unknown_counts = {pred: 0 for pred in CONFUSION_LABELS}
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        raise SystemExit(f"empty confusion CSV: {path}")
+    needed = {"scheme", "pred_class", "real_class", "count"}
+    missing = needed - set(rows[0])
+    if missing:
+        raise SystemExit(f"{path} missing columns: {sorted(missing)}")
+    for row in rows:
+        if str(row["scheme"]) != "information_matched":
+            continue
+        pred = str(row["pred_class"])
+        real = str(row["real_class"])
+        count = int(row["count"])
+        if pred not in CONFUSION_LABELS:
+            continue
+        if real == "unknown":
+            unknown_counts[pred] = count
+        elif real in CONFUSION_LABELS:
+            counts[(pred, real)] = count
+    return counts, unknown_counts
+
+
+def _remake_eval_plot(log_dir: Path, stamp: str | None) -> Path:
+    csv_path, source_stamp, kind = _resolve_eval_csv(log_dir, stamp)
+    print(f"PLOT_EVAL_ONLY: reading {csv_path}")
+    if kind == "pair":
+        pair_rows = _load_pair_rows(csv_path)
+        payload = _eval_plot_payload(pair_rows)
+        print(f"pair rows: {len(pair_rows)}")
+    else:
+        payload = _load_eval_payload_from_confusion(csv_path)
+    eval_path = log_dir / f"synergy_eval_{source_stamp}.png"
+    _write_eval_plot_from_payload(eval_path, payload)
+    print(f"wrote evaluation plot: {eval_path}")
+    return eval_path
 
 
 def _select_best_models(
@@ -1830,19 +2034,22 @@ def _select_best_models(
 
 
 def main() -> None:
-    run_dir = _resolve_run_dir(sys.argv[1] if len(sys.argv) > 1 else RUN_DIR)
+    run_dir_arg, plot_eval_only, eval_stamp = _parse_cli(sys.argv[1:])
+    run_dir = _resolve_run_dir(run_dir_arg)
     config_path = run_dir / "config.json"
     data_path = run_dir / "data.csv"
-    for path, label in ((config_path, "config"), (data_path, "data")):
-        if not path.is_file():
-            raise SystemExit(f"missing {label}: {path}")
+    if not plot_eval_only:
+        for path, label in ((config_path, "config"), (data_path, "data")):
+            if not path.is_file():
+                raise SystemExit(f"missing {label}: {path}")
 
     log_dir = (
         Path(__file__).resolve().parent / "logs" / _SCRIPT_NAME / run_dir.name
     )
     log_dir.mkdir(parents=True, exist_ok=True)
     traj_cache_dir = traj_cache.cache_dir_for_batch(run_dir.name)
-    traj_cache_dir.mkdir(parents=True, exist_ok=True)
+    if not plot_eval_only:
+        traj_cache_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     log_path = log_dir / f"{_SCRIPT_NAME}_{stamp}.log"
     log_file = open(log_path, "w", encoding="utf-8")
@@ -1853,6 +2060,14 @@ def main() -> None:
     print(f"data:    {data_path}")
     print(f"log:     {log_path}")
     print(f"traj cache: {traj_cache_dir}")
+    print(f"PLOT_EVAL_ONLY: {plot_eval_only}")
+    print(f"EVAL_STAMP: {eval_stamp}")
+    if plot_eval_only:
+        _remake_eval_plot(log_dir, eval_stamp)
+        print("done.")
+        log_file.close()
+        sys.stdout = sys.__stdout__
+        return
     print(f"OVERWRITE_TRAJ: {OVERWRITE_TRAJ}")
     print(f"OVERWRITE_SCORES: {OVERWRITE_SCORES}")
     print(f"CACHE_ONLY: {CACHE_ONLY}")
