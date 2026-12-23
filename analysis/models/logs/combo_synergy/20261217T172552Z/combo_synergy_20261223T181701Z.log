@@ -1,0 +1,331 @@
+run_dir: /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z
+config:  /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/config.json
+data:    /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/data.csv
+log:     /home/troonmel/Boolmore/boolmore/analysis/models/logs/combo_synergy/20261217T172552Z/combo_synergy_20261223T181701Z.log
+traj cache: /home/troonmel/Boolmore/boolmore/analysis/models/logs/traj_cache/20261217T172552Z
+OVERWRITE_TRAJ: False
+OVERWRITE_SCORES: False
+CACHE_ONLY: False
+CELL_LINE_FILTER: None
+PAIR_FILTER: None
+PHASE_STEPS=100  NAV_STEPS=50  N_WALKERS=2048  SYNERGY_THRESHOLD=0.1
+UPDATE_SCHEME=asynchronous_set  SET_UPDATE_PROB=0.5  THREADS_PER_BLOCK=(16, 16)
+full media: culture='2D culture'  notes='full'  signals=ES=1,INS=0,NRG1=0
+drugs (18): ['AKTinh', 'Alpelisib', 'Dasatinib', 'Erlotinib', 'Everolimus', 'Fulvestrant', 'Gefitinib', 'Ipatasertib', 'Lapatinib', 'Navitoclax', 'Neratinib', 'Palbociclib', 'Pertuzumab', 'S63845', 'Tamoxifen', 'Trametinib', 'Trastuzumab', 'Venetoclax']
+pairs: 153
+building full evaluator …
+Loading base model from /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/base.pkl
+Base model loaded.
+Loading experimental data from /home/troonmel/Boolmore/boolmore/case_study/breast_cancer/runs/20261217T172552Z/data.csv
+Experimental data loaded.
+experiments: 908
+total weight: 670.0
+distinct interventions: 229
+outcomes: {'1.0': 99, '0.0': 59, '0.1': 1, '0.25': 4, '0.5': 2, '0.75': 1, '0.8': 2, '0.2': 1, '0.6': 1, '0.02': 3, '0.04': 2, '0.32': 1, '0.06': 1, '0.28': 1}
+comparative outcomes: 730
+
+score cache: loaded /home/troonmel/Boolmore/boolmore/analysis/models/logs/score_cache/20261217T172552Z/scores.json  models=32  whole=32  partial=224
+models: 32
+cell lines: ['BT474', 'ER+HER2+', 'ER+HER2-', 'HCC1954', 'MCF7', 'SKBR3', 'T47D']
+experimental combo quadruples: 47
+  real synergy: 38
+  real no synergy: 8
+  real undetermined: 1
+
+=== score [1/32] base seed=—  base.pkl ===
+  BT474: cache hit  32.58 / 122 (26.7%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  3 / 55 (5.5%)
+  HCC1954: cache hit  29.7 / 85 (34.9%)
+  MCF7: cache hit  38.5 / 170 (22.6%)
+  SKBR3: cache hit  23.78 / 75 (31.7%)
+  T47D: cache hit  40.33 / 137 (29.4%)
+
+=== score [2/32] start seed=—  start.pkl ===
+  BT474: cache hit  32.58 / 122 (26.7%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  3 / 55 (5.5%)
+  HCC1954: cache hit  29.7 / 85 (34.9%)
+  MCF7: cache hit  38.5 / 170 (22.6%)
+  SKBR3: cache hit  23.78 / 75 (31.7%)
+  T47D: cache hit  40.33 / 137 (29.4%)
+
+=== score [3/32] seed seed=000  seed_000_9816_gen104.pkl ===
+  BT474: cache hit  58.13 / 122 (47.6%)
+  ER+HER2+: cache hit  2 / 2 (100.0%)
+  ER+HER2-: cache hit  25.62 / 55 (46.6%)
+  HCC1954: cache hit  63.46 / 85 (74.7%)
+  MCF7: cache hit  111 / 170 (65.3%)
+  SKBR3: cache hit  47.14 / 75 (62.9%)
+  T47D: cache hit  91.99 / 137 (67.1%)
+
+=== score [4/32] seed seed=001  seed_001_9908_gen115.pkl ===
+  BT474: cache hit  62.79 / 122 (51.5%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  23.62 / 55 (43.0%)
+  HCC1954: cache hit  55.5 / 85 (65.3%)
+  MCF7: cache hit  118.7 / 170 (69.9%)
+  SKBR3: cache hit  48.82 / 75 (65.1%)
+  T47D: cache hit  98.43 / 137 (71.8%)
+
+=== score [5/32] seed seed=002  seed_002_9924_gen114.pkl ===
+  BT474: cache hit  58.43 / 122 (47.9%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  35.12 / 55 (63.9%)
+  HCC1954: cache hit  57.03 / 85 (67.1%)
+  MCF7: cache hit  119.6 / 170 (70.4%)
+  SKBR3: cache hit  58.13 / 75 (77.5%)
+  T47D: cache hit  104 / 137 (75.9%)
+
+=== score [6/32] seed seed=003  seed_003_9911_gen111.pkl ===
+  BT474: cache hit  70.42 / 122 (57.7%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  33.88 / 55 (61.6%)
+  HCC1954: cache hit  62.13 / 85 (73.1%)
+  MCF7: cache hit  118.2 / 170 (69.5%)
+  SKBR3: cache hit  53.24 / 75 (71.0%)
+  T47D: cache hit  98.02 / 137 (71.5%)
+
+=== score [7/32] seed seed=004  seed_004_9417_gen108.pkl ===
+  BT474: cache hit  57.95 / 122 (47.5%)
+  ER+HER2+: cache hit  2 / 2 (100.0%)
+  ER+HER2-: cache hit  36.62 / 55 (66.6%)
+  HCC1954: cache hit  57.53 / 85 (67.7%)
+  MCF7: cache hit  109.2 / 170 (64.2%)
+  SKBR3: cache hit  36.03 / 75 (48.0%)
+  T47D: cache hit  96.98 / 137 (70.8%)
+
+=== score [8/32] seed seed=005  seed_005_9818_gen109.pkl ===
+  BT474: cache hit  65.7 / 122 (53.9%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  34.5 / 55 (62.7%)
+  HCC1954: cache hit  58.03 / 85 (68.3%)
+  MCF7: cache hit  107.6 / 170 (63.3%)
+  SKBR3: cache hit  40.95 / 75 (54.6%)
+  T47D: cache hit  86.35 / 137 (63.0%)
+
+=== score [9/32] seed seed=006  seed_006_9512_gen107.pkl ===
+  BT474: cache hit  54.83 / 122 (44.9%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  35.25 / 55 (64.1%)
+  HCC1954: cache hit  55.83 / 85 (65.7%)
+  MCF7: cache hit  126.5 / 170 (74.4%)
+  SKBR3: cache hit  47.58 / 75 (63.4%)
+  T47D: cache hit  102.3 / 137 (74.7%)
+
+=== score [10/32] seed seed=007  seed_007_9901_gen113.pkl ===
+  BT474: cache hit  70.16 / 122 (57.5%)
+  ER+HER2+: cache hit  2 / 2 (100.0%)
+  ER+HER2-: cache hit  29.75 / 55 (54.1%)
+  HCC1954: cache hit  56.03 / 85 (65.9%)
+  MCF7: cache hit  120.2 / 170 (70.7%)
+  SKBR3: cache hit  36.28 / 75 (48.4%)
+  T47D: cache hit  102.1 / 137 (74.5%)
+
+=== score [11/32] seed seed=008  seed_008_9914_gen96.pkl ===
+  BT474: cache hit  79.22 / 122 (64.9%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  35.12 / 55 (63.9%)
+  HCC1954: cache hit  63.16 / 85 (74.3%)
+  MCF7: cache hit  119.1 / 170 (70.1%)
+  SKBR3: cache hit  54.11 / 75 (72.1%)
+  T47D: cache hit  101.6 / 137 (74.2%)
+
+=== score [12/32] seed seed=009  seed_009_9120_gen115.pkl ===
+  BT474: cache hit  74.09 / 122 (60.7%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  39.5 / 55 (71.8%)
+  HCC1954: cache hit  59.73 / 85 (70.3%)
+  MCF7: cache hit  116.5 / 170 (68.5%)
+  SKBR3: cache hit  55.59 / 75 (74.1%)
+  T47D: cache hit  100.4 / 137 (73.3%)
+
+=== score [13/32] seed seed=010  seed_010_8612_gen101.pkl ===
+  BT474: cache hit  60.13 / 122 (49.3%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  37.88 / 55 (68.9%)
+  HCC1954: cache hit  61.63 / 85 (72.5%)
+  MCF7: cache hit  113.5 / 170 (66.8%)
+  SKBR3: cache hit  49.59 / 75 (66.1%)
+  T47D: cache hit  99.88 / 137 (72.9%)
+
+=== score [14/32] seed seed=011  seed_011_9913_gen116.pkl ===
+  BT474: cache hit  63.41 / 122 (52.0%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  36 / 55 (65.5%)
+  HCC1954: cache hit  60.03 / 85 (70.6%)
+  MCF7: cache hit  115.6 / 170 (68.0%)
+  SKBR3: cache hit  39.78 / 75 (53.0%)
+  T47D: cache hit  104.8 / 137 (76.5%)
+
+=== score [15/32] seed seed=012  seed_012_9913_gen99.pkl ===
+  BT474: cache hit  65.29 / 122 (53.5%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  27.88 / 55 (50.7%)
+  HCC1954: cache hit  64.37 / 85 (75.7%)
+  MCF7: cache hit  119.7 / 170 (70.4%)
+  SKBR3: cache hit  45.41 / 75 (60.5%)
+  T47D: cache hit  101.1 / 137 (73.8%)
+
+=== score [16/32] seed seed=013  seed_013_9910_gen96.pkl ===
+  BT474: cache hit  59.37 / 122 (48.7%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  26 / 55 (47.3%)
+  HCC1954: cache hit  55.7 / 85 (65.5%)
+  MCF7: cache hit  114.3 / 170 (67.2%)
+  SKBR3: cache hit  49.62 / 75 (66.2%)
+  T47D: cache hit  91.91 / 137 (67.1%)
+
+=== score [17/32] seed seed=014  seed_014_9902_gen109.pkl ===
+  BT474: cache hit  57.48 / 122 (47.1%)
+  ER+HER2+: cache hit  2 / 2 (100.0%)
+  ER+HER2-: cache hit  37.25 / 55 (67.7%)
+  HCC1954: cache hit  66.73 / 85 (78.5%)
+  MCF7: cache hit  106 / 170 (62.4%)
+  SKBR3: cache hit  48.78 / 75 (65.0%)
+  T47D: cache hit  97.12 / 137 (70.9%)
+
+=== score [18/32] seed seed=015  seed_015_9816_gen117.pkl ===
+  BT474: cache hit  67.54 / 122 (55.4%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  37.5 / 55 (68.2%)
+  HCC1954: cache hit  62.26 / 85 (73.2%)
+  MCF7: cache hit  117.2 / 170 (68.9%)
+  SKBR3: cache hit  51.44 / 75 (68.6%)
+  T47D: cache hit  106.3 / 137 (77.6%)
+
+=== score [19/32] seed seed=016  seed_016_9928_gen101.pkl ===
+  BT474: cache hit  71.79 / 122 (58.8%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  33.12 / 55 (60.2%)
+  HCC1954: cache hit  61.68 / 85 (72.6%)
+  MCF7: cache hit  111.1 / 170 (65.4%)
+  SKBR3: cache hit  51.09 / 75 (68.1%)
+  T47D: cache hit  95.76 / 137 (69.9%)
+
+=== score [20/32] seed seed=017  seed_017_9903_gen110.pkl ===
+  BT474: cache hit  72.75 / 122 (59.6%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  32.62 / 55 (59.3%)
+  HCC1954: cache hit  60.99 / 85 (71.8%)
+  MCF7: cache hit  119.4 / 170 (70.2%)
+  SKBR3: cache hit  53.19 / 75 (70.9%)
+  T47D: cache hit  96.68 / 137 (70.6%)
+
+=== score [21/32] seed seed=018  seed_018_7408_gen69.pkl ===
+  BT474: cache hit  67.04 / 122 (54.9%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  38 / 55 (69.1%)
+  HCC1954: cache hit  40.2 / 85 (47.3%)
+  MCF7: cache hit  120.8 / 170 (71.0%)
+  SKBR3: cache hit  35.47 / 75 (47.3%)
+  T47D: cache hit  99.48 / 137 (72.6%)
+
+=== score [22/32] seed seed=019  seed_019_8702_gen88.pkl ===
+  BT474: cache hit  62.42 / 122 (51.2%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  25.5 / 55 (46.4%)
+  HCC1954: cache hit  60.96 / 85 (71.7%)
+  MCF7: cache hit  106.6 / 170 (62.7%)
+  SKBR3: cache hit  54.49 / 75 (72.7%)
+  T47D: cache hit  89.61 / 137 (65.4%)
+
+=== score [23/32] seed seed=020  seed_020_9905_gen100.pkl ===
+  BT474: cache hit  68.75 / 122 (56.4%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  23.88 / 55 (43.4%)
+  HCC1954: cache hit  64.23 / 85 (75.6%)
+  MCF7: cache hit  102.9 / 170 (60.5%)
+  SKBR3: cache hit  51.34 / 75 (68.5%)
+  T47D: cache hit  87.93 / 137 (64.2%)
+
+=== score [24/32] seed seed=021  seed_021_9919_gen107.pkl ===
+  BT474: cache hit  67.79 / 122 (55.6%)
+  ER+HER2+: cache hit  2 / 2 (100.0%)
+  ER+HER2-: cache hit  29.62 / 55 (53.9%)
+  HCC1954: cache hit  55.2 / 85 (64.9%)
+  MCF7: cache hit  118.5 / 170 (69.7%)
+  SKBR3: cache hit  37.45 / 75 (49.9%)
+  T47D: cache hit  104.5 / 137 (76.3%)
+
+=== score [25/32] seed seed=022  seed_022_9805_gen111.pkl ===
+  BT474: cache hit  64.63 / 122 (53.0%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  38 / 55 (69.1%)
+  HCC1954: cache hit  52.96 / 85 (62.3%)
+  MCF7: cache hit  121.3 / 170 (71.4%)
+  SKBR3: cache hit  45.26 / 75 (60.3%)
+  T47D: cache hit  104.4 / 137 (76.2%)
+
+=== score [26/32] seed seed=023  seed_023_9909_gen118.pkl ===
+  BT474: cache hit  69.29 / 122 (56.8%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  25.5 / 55 (46.4%)
+  HCC1954: cache hit  63.43 / 85 (74.6%)
+  MCF7: cache hit  121.6 / 170 (71.5%)
+  SKBR3: cache hit  49.09 / 75 (65.5%)
+  T47D: cache hit  96.93 / 137 (70.8%)
+
+=== score [27/32] seed seed=024  seed_024_9916_gen95.pkl ===
+  BT474: cache hit  66.42 / 122 (54.4%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  34.38 / 55 (62.5%)
+  HCC1954: cache hit  61.93 / 85 (72.9%)
+  MCF7: cache hit  118.5 / 170 (69.7%)
+  SKBR3: cache hit  51.59 / 75 (68.8%)
+  T47D: cache hit  98.65 / 137 (72.0%)
+
+=== score [28/32] seed seed=025  seed_025_9924_gen105.pkl ===
+  BT474: cache hit  59.04 / 122 (48.4%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  39.5 / 55 (71.8%)
+  HCC1954: cache hit  51.2 / 85 (60.2%)
+  MCF7: cache hit  111.7 / 170 (65.7%)
+  SKBR3: cache hit  36.11 / 75 (48.2%)
+  T47D: cache hit  95.4 / 137 (69.6%)
+
+=== score [29/32] seed seed=026  seed_026_9915_gen121.pkl ===
+  BT474: cache hit  71.05 / 122 (58.2%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  33.88 / 55 (61.6%)
+  HCC1954: cache hit  61.11 / 85 (71.9%)
+  MCF7: cache hit  125.7 / 170 (73.9%)
+  SKBR3: cache hit  54.49 / 75 (72.7%)
+  T47D: cache hit  102.7 / 137 (75.0%)
+
+=== score [30/32] seed seed=027  seed_027_9617_gen118.pkl ===
+  BT474: cache hit  67.17 / 122 (55.1%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  29.75 / 55 (54.1%)
+  HCC1954: cache hit  64.16 / 85 (75.5%)
+  MCF7: cache hit  112.5 / 170 (66.2%)
+  SKBR3: cache hit  55.87 / 75 (74.5%)
+  T47D: cache hit  86.37 / 137 (63.0%)
+
+=== score [31/32] seed seed=028  seed_028_9902_gen116.pkl ===
+  BT474: cache hit  68.46 / 122 (56.1%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  25.12 / 55 (45.7%)
+  HCC1954: cache hit  69.46 / 85 (81.7%)
+  MCF7: cache hit  105.9 / 170 (62.3%)
+  SKBR3: cache hit  54.76 / 75 (73.0%)
+  T47D: cache hit  89.24 / 137 (65.1%)
+
+=== score [32/32] seed seed=029  seed_029_8602_gen81.pkl ===
+  BT474: cache hit  50.91 / 122 (41.7%)
+  ER+HER2+: cache hit  0 / 2 (0.0%)
+  ER+HER2-: cache hit  33.5 / 55 (60.9%)
+  HCC1954: cache hit  61.49 / 85 (72.3%)
+  MCF7: cache hit  107.4 / 170 (63.2%)
+  SKBR3: cache hit  52.67 / 75 (70.2%)
+  T47D: cache hit  90.93 / 137 (66.4%)
+best [BT474]: seed_008_9914_gen96  79.22/122.0 (64.9%)
+best [ER+HER2+]: seed_007_9901_gen113  2/2.0 (100.0%)
+best [ER+HER2-]: seed_009_9120_gen115  39.5/55.0 (71.8%)
+best [HCC1954]: seed_028_9902_gen116  69.46/85.0 (81.7%)
+best [MCF7]: seed_006_9512_gen107  126.5/170.0 (74.4%)
+best [SKBR3]: seed_002_9924_gen114  58.13/75.0 (77.5%)
+best [T47D]: seed_015_9816_gen117  106.3/137.0 (77.6%)
+wrote best models: /home/troonmel/Boolmore/boolmore/analysis/models/logs/combo_synergy/20261217T172552Z/best_models_20261223T181701Z.csv
+
+checking CubeWalkers / CUDA …
